@@ -1,0 +1,4227 @@
+{
+ "surah": "Al-Kahf",
+ "number": 18,
+ "versesCount": 110,
+ "reciter": "Mahmoud Ali Al-Banna",
+ "riwaya": "Hafs 'an 'Asim, Murattal",
+ "verses": [
+  {
+   "n": 1,
+   "ar": "ٱلۡحَمۡدُ لِلَّهِ ٱلَّذِیۤ أَنزَلَ عَلَىٰ عَبۡدِهِ ٱلۡكِتَـٰبَ وَلَمۡ یَجۡعَل لَّهُۥ عِوَجَاۜ\n",
+   "en": "[All] praise is [due] to Allah, who has sent down upon His Servant the Book and has not made therein any deviance.",
+   "tafsirAr": "الثناء على الله بصفاته التي كلُّها أوصاف كمال، وبنعمه الظاهرة والباطنة، الدينية والدنيوية، الذي تفضَّل فأنزل على عبده ورسوله محمد صلى الله عليه وسلم القرآن، ولم يجعل فيه شيئًا من الميل عن الحق.",
+   "tafsirEn": "All praise belongs to Allah, whose attributes are all perfect, and whose blessings are manifest and hidden, religious and worldly; He graciously sent down the Qur'an to His servant and Messenger Muhammad, and placed in it no crookedness or deviation from the truth.",
+   "meanings": [
+    {
+     "ar": "ميلا وانحرافا عن الحق",
+     "en": "crookedness; deviation from the truth",
+     "w": "عوجا"
+    }
+   ],
+   "commands": [
+    {
+     "ar": "الحمد لله على إنزال الكتاب قيما لا عوج فيه، والتمسك به",
+     "en": "Praise Allah for sending down the Book, straight with no crookedness, and hold fast to it"
+    }
+   ],
+   "irab": [
+    {
+     "ar": "مبتدأ مرفوع وعلامة رفعه الضمة",
+     "en": "subject (mubtada'), nominative case",
+     "word": "الحمد"
+    },
+    {
+     "ar": "اللام حرف جر، ولفظ الجلالة اسم مجرور، والجار والمجرور خبر المبتدأ",
+     "en": "prepositional phrase 'to Allah', functioning as the predicate (khabar)",
+     "word": "لله"
+    },
+    {
+     "ar": "اسم موصول مبني في محل جر صفة للفظ الجلالة",
+     "en": "relative pronoun, genitive case, as an adjective describing Allah",
+     "word": "الذي"
+    },
+    {
+     "ar": "فعل ماض مبني على الفتح",
+     "en": "past-tense verb",
+     "word": "أنزل"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "ar": "قَیِّمࣰا لِّیُنذِرَ بَأۡسࣰا شَدِیدࣰا مِّن لَّدُنۡهُ وَیُبَشِّرَ ٱلۡمُؤۡمِنِینَ ٱلَّذِینَ یَعۡمَلُونَ ٱلصَّـٰلِحَـٰتِ أَنَّ لَهُمۡ أَجۡرًا حَسَنࣰا\n",
+   "en": "[He has made it] straight, to warn of severe punishment from Him and to give good tidings to the believers who do righteous deeds that they will have a good reward",
+   "tafsirAr": "جعله الله كتابًا مستقيمًا، لا اختلاف فيه ولا تناقض؛ لينذر الكافرين من عذاب شديد من عنده، ويبشر المصدقين بالله ورسوله الذين يعملون الأعمال الصالحات، بأن لهم ثوابًا جزيلا هو الجنة، يقيمون في هذا النعيم لا يفارقونه أبدًا.",
+   "tafsirEn": "Allah made it an upright Book, with no disagreement or contradiction in it, to warn the disbelievers of a severe punishment from Him, and to give glad tidings to the believers in Allah and His Messenger who do righteous deeds that they will have a great reward, which is Paradise, where they will abide in bliss and never leave it.",
+   "meanings": [
+    {
+     "ar": "مستقيما معتدلا لا اختلاف فيه",
+     "en": "straight and upright, without inconsistency",
+     "w": "قيما"
+    }
+   ],
+   "commands": [
+    {
+     "ar": "الحمد لله على إنزال الكتاب قيما لا عوج فيه، والتمسك به",
+     "en": "Praise Allah for sending down the Book, straight with no crookedness, and hold fast to it"
+    }
+   ],
+   "irab": [
+    {
+     "ar": "حال منصوبة وعلامة نصبها الفتحة",
+     "en": "circumstantial accusative (hal), describing the Book as straight",
+     "word": "قيما"
+    },
+    {
+     "ar": "اللام لام التعليل، وينذر فعل مضارع منصوب بأن مضمرة",
+     "en": "lam of purpose; the verb is in the subjunctive (mansub) after an implied 'an'",
+     "word": "لينذر"
+    },
+    {
+     "ar": "مفعول به منصوب وعلامة نصبه الفتحة",
+     "en": "direct object, accusative case",
+     "word": "بأسا"
+    },
+    {
+     "ar": "مفعول به منصوب وعلامة نصبه الياء لأنه جمع مذكر سالم",
+     "en": "direct object, accusative case, marked by the ya as it is a sound masculine plural",
+     "word": "المؤمنين"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "ar": "مَّـٰكِثِینَ فِیهِ أَبَدࣰا\n",
+   "en": "In which they will remain forever",
+   "tafsirAr": "يقيمون في هذا النعيم لا يفارقونه أبدًا.",
+   "tafsirEn": "They will remain in this bliss forever, never leaving it.",
+   "meanings": [],
+   "commands": [],
+   "irab": [
+    {
+     "ar": "حال منصوبة وعلامة نصبها الياء لأنها جمع مذكر سالم",
+     "en": "circumstantial accusative (hal), accusative case marked by the ya as it is a sound masculine plural",
+     "word": "ماكثين"
+    },
+    {
+     "ar": "جار ومجرور",
+     "en": "prepositional phrase, 'in it'",
+     "word": "فيه"
+    },
+    {
+     "ar": "ظرف زمان منصوب وعلامة نصبه الفتحة",
+     "en": "adverb of time, accusative case, meaning 'forever'",
+     "word": "أبدا"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "ar": "وَیُنذِرَ ٱلَّذِینَ قَالُوا۟ ٱتَّخَذَ ٱللَّهُ وَلَدࣰا\n",
+   "en": "And to warn those who say, \"Allah has taken a son.\"",
+   "tafsirAr": "وينذر به المشركين الذين قالوا: اتخذ الله ولدا.",
+   "tafsirEn": "And to warn by it the polytheists who said: Allah has taken a son.",
+   "meanings": [],
+   "commands": [
+    {
+     "ar": "النهي عن القول على الله بغير علم، ومنه قول: اتخذ الله ولدا",
+     "en": "Do not speak about Allah without knowledge — including saying He has taken a son"
+    }
+   ],
+   "irab": [
+    {
+     "ar": "فعل مضارع منصوب معطوف على لينذر",
+     "en": "present-tense verb in the subjunctive, conjoined to 'li-yundhira'",
+     "word": "ينذر"
+    },
+    {
+     "ar": "اسم موصول مبني في محل نصب مفعول به",
+     "en": "relative pronoun, direct object, accusative case",
+     "word": "الذين"
+    },
+    {
+     "ar": "فعل ماض مبني على الفتح",
+     "en": "past-tense verb",
+     "word": "اتخذ"
+    },
+    {
+     "ar": "مفعول به منصوب وعلامة نصبه الفتحة",
+     "en": "direct object, accusative case",
+     "word": "ولدا"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "ar": "مَّا لَهُم بِهِۦ مِنۡ عِلۡمࣲ وَلَا لِـَٔابَاۤىِٕهِمۡۚ كَبُرَتۡ كَلِمَةࣰ تَخۡرُجُ مِنۡ أَفۡوَ ٰ⁠هِهِمۡۚ إِن یَقُولُونَ إِلَّا كَذِبࣰا\n",
+   "en": "They have no knowledge of it, nor had their fathers. Grave is the word that comes out of their mouths; they speak not except a lie.",
+   "tafsirAr": "ليس عند هؤلاء المشركين شيء من العلم على ما يَدَّعونه لله من اتخاذ الولد، كما لم يكن عند أسلافهم الذين قلَّدوهم، عَظُمت هذه المقالة الشنيعة التي تخرج من أفواههم، ما يقولون إلا قولا كاذبًا.",
+   "tafsirEn": "These polytheists have no knowledge of what they claim about Allah taking a son, just as their forefathers whom they imitated had none. How grave is this foul statement that comes out of their mouths; they say nothing but a lie.",
+   "meanings": [],
+   "commands": [],
+   "irab": [
+    {
+     "ar": "حرف نفي",
+     "en": "negative particle",
+     "word": "ما"
+    },
+    {
+     "ar": "جار ومجرور",
+     "en": "prepositional phrase, 'for them'",
+     "word": "لهم"
+    },
+    {
+     "ar": "فعل ماض مبني على الفتح، والتاء للتأنيث",
+     "en": "past-tense verb, with the ta marking the feminine",
+     "word": "كبرت"
+    },
+    {
+     "ar": "مفعول به منصوب وعلامة نصبه الفتحة",
+     "en": "direct object, accusative case",
+     "word": "كذبا"
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "ar": "فَلَعَلَّكَ بَـٰخِعࣱ نَّفۡسَكَ عَلَىٰۤ ءَاثَـٰرِهِمۡ إِن لَّمۡ یُؤۡمِنُوا۟ بِهَـٰذَا ٱلۡحَدِیثِ أَسَفًا\n",
+   "en": "Then perhaps you would kill yourself through grief over them, [O Muhammad], if they do not believe in this message, [and] out of sorrow.",
+   "tafsirAr": "فلعلك -أيها الرسول- مُهْلِك نفسك غمًّا وحزنًا على أثر تولِّي قومك وإعراضهم عنك، إن لم يصدِّقوا بهذا القرآن ويعملوا به.",
+   "tafsirEn": "Perhaps, O Messenger, you will destroy yourself with grief and sorrow over your people turning away from you, if they do not believe in this Qur'an and act upon it.",
+   "meanings": [
+    {
+     "ar": "مهلك نفسك غما وحزنا",
+     "en": "destroying yourself with grief",
+     "w": "باخع"
+    },
+    {
+     "ar": "حزنا وغما",
+     "en": "grief and sorrow",
+     "w": "أسفا"
+    }
+   ],
+   "commands": [
+    {
+     "ar": "النهي عن إهلاك النفس حزنا على إعراض الكفار",
+     "en": "Do not destroy yourself with grief over the disbelievers turning away"
+    }
+   ],
+   "irab": [
+    {
+     "ar": "لعل حرف ناسخ، والكاف ضمير متصل في محل نصب اسم لعل",
+     "en": "la'alla (particle of hope/expectation); the attached kaf is its subject (ism), accusative",
+     "word": "لعلك"
+    },
+    {
+     "ar": "خبر لعل مرفوع وعلامة رفعه الضمة",
+     "en": "predicate (khabar) of la'alla, nominative case",
+     "word": "باخع"
+    },
+    {
+     "ar": "مفعول به منصوب وعلامة نصبه الفتحة",
+     "en": "direct object, accusative case",
+     "word": "نفسك"
+    },
+    {
+     "ar": "مفعول لأجله منصوب وعلامة نصبه الفتحة",
+     "en": "adverbial of cause (maf'ul li-ajlih), accusative, meaning 'out of sorrow'",
+     "word": "أسفا"
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "ar": "إِنَّا جَعَلۡنَا مَا عَلَى ٱلۡأَرۡضِ زِینَةࣰ لَّهَا لِنَبۡلُوَهُمۡ أَیُّهُمۡ أَحۡسَنُ عَمَلࣰا\n",
+   "en": "Indeed, We have made that which is on the earth adornment for it that We may test them [as to] which of them is best in deed.",
+   "tafsirAr": "إنَّا جعلنا ما على وجه الأرض من المخلوقات جَمالا لها، ومنفعة لأهلها؛ لنختبرهم: أيُّهم أحسن عملا بطاعتنا، وأيهم أسوأ عملا بالمعاصي، ونجزي كلا بما يستحق.",
+   "tafsirEn": "Indeed, We made what is on the face of the earth — its creatures — an adornment for it and a benefit for its people, to test them: which of them does best in deeds by obeying Us, and which does worst in deeds by sinning, and We will reward each according to what he deserves.",
+   "meanings": [],
+   "commands": [
+    {
+     "ar": "العلم بأن الدنيا زينة للابتلاء، وإحسان العمل",
+     "en": "Know that worldly life is an adornment made as a trial; do your deeds in the best way"
+    }
+   ],
+   "irab": [
+    {
+     "ar": "إن حرف ناسخ، ونا ضمير متصل في محل نصب اسم إن",
+     "en": "inna (emphatic particle); the attached na is its subject (ism), accusative",
+     "word": "إنا"
+    },
+    {
+     "ar": "فعل ماض مبني على السكون، ونا ضمير متصل في محل رفع فاعل",
+     "en": "past-tense verb; the attached na is its subject (fa'il), nominative",
+     "word": "جعلنا"
+    },
+    {
+     "ar": "مفعول به ثان منصوب وعلامة نصبه الفتحة",
+     "en": "second direct object, accusative case",
+     "word": "زينة"
+    },
+    {
+     "ar": "مبتدأ مرفوع وعلامة رفعه الضمة",
+     "en": "subject (mubtada') of the embedded question, nominative case",
+     "word": "أيهم"
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "ar": "وَإِنَّا لَجَـٰعِلُونَ مَا عَلَیۡهَا صَعِیدࣰا جُرُزًا\n",
+   "en": "And indeed, We will make that which is upon it [into] a barren ground.",
+   "tafsirAr": "وإنَّا لجاعلون ما على الأرض من تلك الزينة عند انقضاء الدنيا ترابًا، لا نبات فيه.",
+   "tafsirEn": "And indeed, when this world comes to an end, We will surely make what is on the earth of that adornment into barren dust, with no vegetation in it.",
+   "meanings": [
+    {
+     "ar": "أرضا جرداء ترابا لا نبات فيها",
+     "en": "barren land, dust with no plants",
+     "w": "صعيدا جرزا"
+    }
+   ],
+   "commands": [
+    {
+     "ar": "الاعتبار بزوال الدنيا",
+     "en": "Take heed that all that is on earth will become barren dust"
+    }
+   ],
+   "irab": [
+    {
+     "ar": "اللام المزحلقة، وجاعلون خبر إن مرفوع وعلامة رفعه الواو لأنه جمع مذكر سالم",
+     "en": "lam al-muzahlaqa; the word is the predicate (khabar) of inna, nominative, marked by the waw as a sound masculine plural",
+     "word": "لجاعلون"
+    },
+    {
+     "ar": "اسم موصول مبني في محل نصب مفعول به أول",
+     "en": "relative pronoun, first direct object, accusative case",
+     "word": "ما"
+    },
+    {
+     "ar": "مفعول به ثان منصوب وعلامة نصبه الفتحة",
+     "en": "second direct object, accusative case",
+     "word": "صعيدا"
+    },
+    {
+     "ar": "صفة منصوبة وعلامة نصبها الفتحة",
+     "en": "adjective, accusative case",
+     "word": "جرزا"
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "ar": "أَمۡ حَسِبۡتَ أَنَّ أَصۡحَـٰبَ ٱلۡكَهۡفِ وَٱلرَّقِیمِ كَانُوا۟ مِنۡ ءَایَـٰتِنَا عَجَبًا\n",
+   "en": "Or have you thought that the companions of the cave and the inscription were, among Our signs, a wonder?",
+   "tafsirAr": "لا تظن -أيها الرسول- أن قصة أصحاب الكهف واللوح الذي كُتِبت فيه أسماؤهم من آياتنا عجيبة وغريبة؛ فإن خلق السموات والأرض وما فيهما أعجب من ذلك.",
+   "tafsirEn": "Do not think, O Messenger, that the story of the Companions of the Cave and the tablet on which their names were written is among Our signs something strange and wondrous, for the creation of the heavens and the earth and all that is in them is more wondrous than that.",
+   "meanings": [
+    {
+     "ar": "اللوح الذي كتبت فيه أسماؤهم وقصتهم",
+     "en": "the tablet on which their names and story were written",
+     "w": "الرقيم"
+    }
+   ],
+   "commands": [],
+   "irab": [
+    {
+     "ar": "فعل ماض مبني على السكون، والتاء ضمير متصل في محل رفع فاعل",
+     "en": "past-tense verb; the attached ta is its subject (fa'il), nominative",
+     "word": "حسبت"
+    },
+    {
+     "ar": "حرف مصدري ناصب",
+     "en": "masdari particle that puts the following verb phrase in the subjunctive",
+     "word": "أن"
+    },
+    {
+     "ar": "اسم أن منصوب وعلامة نصبه الفتحة",
+     "en": "subject (ism) of anna, accusative case",
+     "word": "أصحاب"
+    },
+    {
+     "ar": "خبر كان منصوب وعلامة نصبه الفتحة",
+     "en": "predicate (khabar) of kana, accusative case",
+     "word": "عجبا"
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "ar": "إِذۡ أَوَى ٱلۡفِتۡیَةُ إِلَى ٱلۡكَهۡفِ فَقَالُوا۟ رَبَّنَاۤ ءَاتِنَا مِن لَّدُنكَ رَحۡمَةࣰ وَهَیِّئۡ لَنَا مِنۡ أَمۡرِنَا رَشَدࣰا\n",
+   "en": "[Mention] when the youths retreated to the cave and said, \"Our Lord, grant us from Yourself mercy and prepare for us from our affair right guidance.\"",
+   "tafsirAr": "اذكر -أيها الرسول- حين لجأ الشبَّان المؤمنون إلى الكهف؛ خشية من فتنة قومهم لهم، وإرغامهم على عبادة الأصنام، فقالوا: ربنا أعطنا مِن عندك رحمة، تثبتنا بها، وتحفظنا من الشر، ويسِّر لنا الطريق الصواب الذي يوصلنا إلى العمل الذي تحب، فنكون راشدين غير ضالين.",
+   "tafsirEn": "Recall, O Messenger, when the believing youths took refuge in the cave, fearing the trial of their people and being forced to worship idols, and they said: Our Lord, grant us mercy from Yourself by which You keep us firm and protect us from evil, and make easy for us the right path that leads us to the deeds You love, so that we are rightly guided and not astray.",
+   "meanings": [
+    {
+     "ar": "التجأ وانضم",
+     "en": "took refuge; resorted to",
+     "w": "أوى"
+    }
+   ],
+   "commands": [
+    {
+     "ar": "الأخذ بالأسباب مع التوكل: الدعاء بالرحمة والرشد",
+     "en": "Take the means while trusting in Allah: pray for mercy and right guidance"
+    }
+   ],
+   "irab": [
+    {
+     "ar": "فعل ماض مبني على الفتح المقدر",
+     "en": "past-tense verb, built on an estimated fatha",
+     "word": "أوى"
+    },
+    {
+     "ar": "فاعل مرفوع وعلامة رفعه الضمة المقدرة",
+     "en": "subject (fa'il), nominative case with an estimated damma",
+     "word": "الفتية"
+    },
+    {
+     "ar": "منادى منصوب وعلامة نصبه الفتحة",
+     "en": "vocative (munada), accusative case",
+     "word": "ربنا"
+    },
+    {
+     "ar": "مفعول به ثان منصوب وعلامة نصبها الفتحة",
+     "en": "second direct object, accusative case",
+     "word": "رحمة"
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "ar": "فَضَرَبۡنَا عَلَىٰۤ ءَاذَانِهِمۡ فِی ٱلۡكَهۡفِ سِنِینَ عَدَدࣰا\n",
+   "en": "So We cast [a cover of sleep] over their ears within the cave for a number of years.",
+   "tafsirAr": "فألقينا عليهم النوم العميق، فبقوا في الكهف سنين كثيرة.",
+   "tafsirEn": "So We cast deep sleep upon them, and they remained in the cave for many years.",
+   "meanings": [
+    {
+     "ar": "ألقينا عليهم النوم العميق الثقيل",
+     "en": "We cast a deep, heavy sleep upon them",
+     "w": "فضربنا على آذانهم"
+    }
+   ],
+   "commands": [],
+   "irab": [
+    {
+     "ar": "فعل ماض مبني على السكون، ونا ضمير متصل في محل رفع فاعل",
+     "en": "past-tense verb; the attached na is its subject (fa'il), nominative",
+     "word": "ضربنا"
+    },
+    {
+     "ar": "جار ومجرور",
+     "en": "prepositional phrase, 'over their ears'",
+     "word": "على آذانهم"
+    },
+    {
+     "ar": "ظرف زمان منصوب وعلامة نصبه الياء لأنه ملحق بجمع المذكر السالم",
+     "en": "adverb of time, accusative case, marked by the ya",
+     "word": "سنين"
+    },
+    {
+     "ar": "صفة منصوبة وعلامة نصبها الفتحة",
+     "en": "adjective, accusative case",
+     "word": "عددا"
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "ar": "ثُمَّ بَعَثۡنَـٰهُمۡ لِنَعۡلَمَ أَیُّ ٱلۡحِزۡبَیۡنِ أَحۡصَىٰ لِمَا لَبِثُوۤا۟ أَمَدࣰا\n",
+   "en": "Then We awakened them that We might show which of the two factions was most precise in calculating what [extent] they had remained in time.",
+   "tafsirAr": "ثم أيقظناهم مِن نومهم؛ لنُظهر للناس ما علمناه في الأزل؛ فتتميَّز أي الطائفتين المتنازعتين في مدة لبثهم أضبط في الإحصاء، وهل لبثوا يومًا أو بعض يوم، أو مدة طويلة؟",
+   "tafsirEn": "Then We awakened them from their sleep, so that it would become manifest to people what We knew from eternity, and the two disputing parties over the length of their stay would be distinguished: which of them was more precise in counting — whether they stayed a day or part of a day, or a long time.",
+   "meanings": [
+    {
+     "ar": "أيقظناهم من نومهم",
+     "en": "We awakened them from their sleep",
+     "w": "بعثناهم"
+    },
+    {
+     "ar": "الطائفتين المتنازعتين في مدة لبثهم",
+     "en": "the two parties who disputed about the length of their stay",
+     "w": "الحزبين"
+    },
+    {
+     "ar": "مدة وغاية",
+     "en": "a period; a limit of time",
+     "w": "أمدا"
+    }
+   ],
+   "commands": [],
+   "irab": [
+    {
+     "ar": "فعل ماض مبني على السكون، ونا فاعل، وهم ضمير متصل في محل نصب مفعول به",
+     "en": "past-tense verb; na is its subject, and hum is its direct object",
+     "word": "بعثناهم"
+    },
+    {
+     "ar": "اللام لام التعليل، ونعلم فعل مضارع منصوب بأن مضمرة",
+     "en": "lam of purpose; the verb is in the subjunctive (mansub) after an implied 'an'",
+     "word": "لنعلم"
+    },
+    {
+     "ar": "مبتدأ مرفوع وعلامة رفعه الضمة",
+     "en": "subject (mubtada') of the embedded clause, nominative case",
+     "word": "أي"
+    },
+    {
+     "ar": "تمييز منصوب وعلامة نصبه الفتحة",
+     "en": "distinguishing noun (tamyiz), accusative case",
+     "word": "أمدا"
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "ar": "نَّحۡنُ نَقُصُّ عَلَیۡكَ نَبَأَهُم بِٱلۡحَقِّۚ إِنَّهُمۡ فِتۡیَةٌ ءَامَنُوا۟ بِرَبِّهِمۡ وَزِدۡنَـٰهُمۡ هُدࣰى\n",
+   "en": "It is We who relate to you, [O Muhammad], their story in truth. Indeed, they were youths who believed in their Lord, and We increased them in guidance.",
+   "tafsirAr": "نحن نقصُّ عليك -أيها الرسول- خبرهم بالصدق. إن أصحاب الكهف شُبَّان صدَّقوا ربهم وامتثلوا أمره، وزِدْناهم هدى وثباتًا على الحق.",
+   "tafsirEn": "We relate to you, O Messenger, their story in truth. Indeed, the Companions of the Cave were youths who believed in their Lord and followed His command, and We increased them in guidance and steadfastness upon the truth.",
+   "meanings": [],
+   "commands": [],
+   "irab": [
+    {
+     "ar": "ضمير منفصل مبني في محل رفع مبتدأ",
+     "en": "detached pronoun, subject (mubtada'), nominative case",
+     "word": "نحن"
+    },
+    {
+     "ar": "فعل مضارع مرفوع وعلامة رفعه الضمة",
+     "en": "present-tense verb, nominative case",
+     "word": "نقص"
+    },
+    {
+     "ar": "مفعول به منصوب وعلامة نصبه الفتحة",
+     "en": "direct object, accusative case",
+     "word": "نبأهم"
+    },
+    {
+     "ar": "خبر إن مرفوع وعلامة رفعه الضمة",
+     "en": "predicate (khabar) of inna, nominative case",
+     "word": "فتية"
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "ar": "وَرَبَطۡنَا عَلَىٰ قُلُوبِهِمۡ إِذۡ قَامُوا۟ فَقَالُوا۟ رَبُّنَا رَبُّ ٱلسَّمَـٰوَ ٰ⁠تِ وَٱلۡأَرۡضِ لَن نَّدۡعُوَا۟ مِن دُونِهِۦۤ إِلَـٰهࣰاۖ لَّقَدۡ قُلۡنَاۤ إِذࣰا شَطَطًا\n",
+   "en": "And We made firm their hearts when they stood up and said, \"Our Lord is the Lord of the heavens and the earth. Never will we invoke besides Him any deity. We would have certainly spoken, then, an excessive transgression.",
+   "tafsirAr": "وقوَّينا قلوبهم بالإيمان، وشددنا عزيمتهم به، حين قاموا بين يدي الملك الكافر، وهو يلومهم على تَرْكِ عبادة الأصنام فقالوا له: ربنا الذي نعبده هو رب السموات والأرض، لن نعبد غيره من الآلهة، لو قلنا غير هذا لكُنَّا قد قلنا قولا جائرًا بعيدًا عن الحق.",
+   "tafsirEn": "And We strengthened their hearts with faith and made their resolve firm when they stood before the disbelieving king, who was blaming them for abandoning the worship of idols, and they said to him: Our Lord whom we worship is the Lord of the heavens and the earth; we will never worship any god besides Him, for if we said otherwise we would have spoken a word unjust and far from the truth.",
+   "meanings": [
+    {
+     "ar": "قولا جائرا بعيدا عن الحق",
+     "en": "a statement far removed from the truth; excessive and unjust",
+     "w": "شططا"
+    }
+   ],
+   "commands": [
+    {
+     "ar": "التوحيد وترك الشرك: لن ندعو من دون الله إلها",
+     "en": "Affirm Allah's oneness and abandon shirk: we will never call upon any god besides Him"
+    },
+    {
+     "ar": "النهي عن قول الشطط على الله",
+     "en": "Do not utter an outrageous statement about Allah"
+    }
+   ],
+   "irab": [
+    {
+     "ar": "فعل ماض مبني على السكون، ونا ضمير متصل في محل رفع فاعل",
+     "en": "past-tense verb; the attached na is its subject (fa'il), nominative",
+     "word": "ربطنا"
+    },
+    {
+     "ar": "اسم مجرور وعلامة جره الكسرة",
+     "en": "genitive noun after the preposition 'ala",
+     "word": "قلوبهم"
+    },
+    {
+     "ar": "مبتدأ مرفوع وعلامة رفعه الضمة",
+     "en": "subject (mubtada'), nominative case",
+     "word": "ربنا"
+    },
+    {
+     "ar": "مفعول به منصوب وعلامة نصبه الفتحة",
+     "en": "direct object, accusative case",
+     "word": "إلها"
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "ar": "هَـٰۤؤُلَاۤءِ قَوۡمُنَا ٱتَّخَذُوا۟ مِن دُونِهِۦۤ ءَالِهَةࣰۖ لَّوۡلَا یَأۡتُونَ عَلَیۡهِم بِسُلۡطَـٰنِۭ بَیِّنࣲۖ فَمَنۡ أَظۡلَمُ مِمَّنِ ٱفۡتَرَىٰ عَلَى ٱللَّهِ كَذِبࣰا\n",
+   "en": "These, our people, have taken besides Him deities. Why do they not bring for [worship of] them a clear authority? And who is more unjust than one who invents about Allah a lie?\"",
+   "tafsirAr": "ثم قال بعضهم لبعض: هؤلاء قومنا اتخذوا لهم آلهة غير الله، فهلا أتَوْا على عبادتهم لها بدليل واضح، فلا أحد أشد ظلمًا ممن اختلق على الله الكذب بنسبة الشريك إليه في عبادته.",
+   "tafsirEn": "Then some of them said to one another: These are our people; they have taken gods besides Allah, so why do they not bring a clear proof for worshipping them? No one is more unjust than one who fabricates a lie against Allah by ascribing a partner to Him in worship.",
+   "meanings": [
+    {
+     "ar": "بحجة واضحة",
+     "en": "with a clear proof",
+     "w": "بسلطان بين"
+    },
+    {
+     "ar": "اختلق وكذب",
+     "en": "fabricated; invented a lie",
+     "w": "افترى"
+    }
+   ],
+   "commands": [
+    {
+     "ar": "النهي عن اتخاذ آلهة من دون الله بغير سلطان بين، والنهي عن الافتراء على الله",
+     "en": "Do not take gods besides Allah without clear proof, and do not invent lies about Allah"
+    }
+   ],
+   "irab": [
+    {
+     "ar": "اسم إشارة مبني في محل رفع مبتدأ",
+     "en": "demonstrative pronoun, subject (mubtada'), nominative case",
+     "word": "هؤلاء"
+    },
+    {
+     "ar": "خبر مرفوع وعلامة رفعه الضمة",
+     "en": "predicate (khabar), nominative case",
+     "word": "قومنا"
+    },
+    {
+     "ar": "مفعول به منصوب وعلامة نصبه الفتحة",
+     "en": "direct object, accusative case",
+     "word": "آلهة"
+    },
+    {
+     "ar": "مفعول به منصوب وعلامة نصبه الفتحة",
+     "en": "direct object, accusative case",
+     "word": "كذبا"
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "ar": "وَإِذِ ٱعۡتَزَلۡتُمُوهُمۡ وَمَا یَعۡبُدُونَ إِلَّا ٱللَّهَ فَأۡوُۥۤا۟ إِلَى ٱلۡكَهۡفِ یَنشُرۡ لَكُمۡ رَبُّكُم مِّن رَّحۡمَتِهِۦ وَیُهَیِّئۡ لَكُم مِّنۡ أَمۡرِكُم مِّرۡفَقࣰا\n",
+   "en": "[The youths said to one another], \"And when you have withdrawn from them and that which they worship other than Allah, retreat to the cave. Your Lord will spread out for you of His mercy and will prepare for you from your affair facility.\"",
+   "tafsirAr": "وحين فارقتم قومكم بدينكم، وتركتم ما يعبدون من الآلهة إلا عبادة الله، فالجؤوا إلى الكهف في الجبل لعبادة ربكم وحده، يَبْسطْ لكم ربكم من رحمته ما يستركم به في الدارين، ويسهل لكم من أمركم ما تنتفعون به في حياتكم من أسباب العيش.",
+   "tafsirEn": "And when you have parted from your people in religion and left what they worship of gods except the worship of Allah, then take refuge in the cave in the mountain to worship your Lord alone; your Lord will spread out for you of His mercy what covers you in both worlds, and will make easy for you from your affair what benefits you in your life, of the means of livelihood.",
+   "meanings": [
+    {
+     "ar": "ما تنتفعون به في حياتكم من أسباب العيش والرزق",
+     "en": "something you benefit from in your life, of the means of living",
+     "w": "مرفقا"
+    }
+   ],
+   "commands": [
+    {
+     "ar": "اعتزال الكفر وأهله والهجرة بالدين عند الخوف عليه",
+     "en": "Withdraw from disbelief and its people, and leave with your faith when it is feared for"
+    }
+   ],
+   "irab": [
+    {
+     "ar": "فعل ماض مبني على السكون، والتاء فاعل، والهاء مفعول به",
+     "en": "past-tense verb; the ta is its subject and the hum is its direct object",
+     "word": "اعتزلتموهم"
+    },
+    {
+     "ar": "إلا أداة استثناء، ولفظ الجلالة مستثنى منصوب",
+     "en": "illa (exception particle); the word Allah is the excepted noun, accusative case",
+     "word": "إلا الله"
+    },
+    {
+     "ar": "فعل أمر مبني على حذف النون، والواو فاعل",
+     "en": "imperative verb, built on the deletion of the nun; the waw is its subject",
+     "word": "فأووا"
+    },
+    {
+     "ar": "مفعول به منصوب وعلامة نصبه الفتحة",
+     "en": "direct object, accusative case",
+     "word": "مرفقا"
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "ar": "۞ وَتَرَى ٱلشَّمۡسَ إِذَا طَلَعَت تَّزَ ٰ⁠وَرُ عَن كَهۡفِهِمۡ ذَاتَ ٱلۡیَمِینِ وَإِذَا غَرَبَت تَّقۡرِضُهُمۡ ذَاتَ ٱلشِّمَالِ وَهُمۡ فِی فَجۡوَةࣲ مِّنۡهُۚ ذَ ٰ⁠لِكَ مِنۡ ءَایَـٰتِ ٱللَّهِۗ مَن یَهۡدِ ٱللَّهُ فَهُوَ ٱلۡمُهۡتَدِۖ وَمَن یُضۡلِلۡ فَلَن تَجِدَ لَهُۥ وَلِیࣰّا مُّرۡشِدࣰا\n",
+   "en": "And [had you been present], you would see the sun when it rose, inclining away from their cave on the right, and when it set, passing away from them on the left, while they were [laying] within an open space thereof. That was from the signs of Allah. He whom Allah guides is the [rightly] guided, but he whom He leaves astray - never will you find for him a protecting guide.",
+   "tafsirAr": "فلما فعلوا ذلك ألقى الله عليهم النوم وحَفِظهم. وترى -أيها المشاهد لهم- الشمس إذا طلعت من المشرق تميل عن مكانهم إلى جهة اليمين، وإذا غربت تتركهم إلى جهة اليسار، وهم في متسع من الكهف، فلا تؤذيهم حرارة الشمس ولا ينقطع عنهم الهواء، ذلك الذي فعلناه بهؤلاء الفتية من دلائل قدرة الله. من يوفقه الله للاهتداء بآياته فهو الموفَّق إلى الحق، ومن لم يوفقه لذلك فلن تجد له معينًا يرشده لإصابة الحق؛ لأن التوفيق والخِذْلان بيد الله وحده.",
+   "tafsirEn": "When they did that, Allah cast sleep upon them and protected them. And you — O observer of them — would see the sun when it rose from the east incline away from their place to the right, and when it set leave them to the left, while they were in a spacious part of the cave, so the sun's heat did not harm them and air was not cut off from them. That which We did for these youths is among the signs of Allah's power: whoever Allah guides to be guided by His signs is the one guided to the truth, and whoever He does not guide, you will never find for him a helper to guide him to the truth, for guidance and forsaking are in Allah's hand alone.",
+   "meanings": [
+    {
+     "ar": "تميل وتنحرف",
+     "en": "inclines away; turns aside",
+     "w": "تزاور"
+    },
+    {
+     "ar": "تتركهم وتتجاوز عنهم",
+     "en": "leaves them aside; passes them by",
+     "w": "تقرضهم"
+    },
+    {
+     "ar": "متسع من الكهف",
+     "en": "a spacious, open part of the cave",
+     "w": "فجوة"
+    }
+   ],
+   "commands": [],
+   "irab": [
+    {
+     "ar": "فعل مضارع مرفوع وعلامة رفعه الضمة المقدرة",
+     "en": "present-tense verb, nominative case with an estimated damma",
+     "word": "ترى"
+    },
+    {
+     "ar": "مفعول به منصوب وعلامة نصبه الفتحة",
+     "en": "direct object, accusative case",
+     "word": "الشمس"
+    },
+    {
+     "ar": "ظرف مكان منصوب وعلامة نصبه الفتحة",
+     "en": "adverb of place, accusative case, meaning 'to the right'",
+     "word": "ذات اليمين"
+    },
+    {
+     "ar": "خبر مرفوع وعلامة رفعه الضمة",
+     "en": "predicate (khabar), nominative case",
+     "word": "المهتد"
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "ar": "وَتَحۡسَبُهُمۡ أَیۡقَاظࣰا وَهُمۡ رُقُودࣱۚ وَنُقَلِّبُهُمۡ ذَاتَ ٱلۡیَمِینِ وَذَاتَ ٱلشِّمَالِۖ وَكَلۡبُهُم بَـٰسِطࣱ ذِرَاعَیۡهِ بِٱلۡوَصِیدِۚ لَوِ ٱطَّلَعۡتَ عَلَیۡهِمۡ لَوَلَّیۡتَ مِنۡهُمۡ فِرَارࣰا وَلَمُلِئۡتَ مِنۡهُمۡ رُعۡبࣰا\n",
+   "en": "And you would think them awake, while they were asleep. And We turned them to the right and to the left, while their dog stretched his forelegs at the entrance. If you had looked at them, you would have turned from them in flight and been filled by them with terror.",
+   "tafsirAr": "وتظن -أيها الناظر- أهل الكهف أيقاظًا، وهم في الواقع نيام، ونتعهدهم بالرعاية، فنُقَلِّبهم حال نومهم مرة للجنب الأيمن ومرة للجنب الأيسر؛ لئلا تأكلهم الأرض، وكلبهم الذي صاحَبهم مادٌّ ذراعيه بفناء الكهف، لو عاينتهم لأدبرت عنهم هاربًا، ولَمُلِئَتْ نفسك منهم فزعًا.",
+   "tafsirEn": "And you would think, O onlooker, that the People of the Cave are awake, while in reality they are asleep, and We attend to them with care, turning them in their sleep once to the right side and once to the left, so that the earth does not consume them, and their dog that accompanied them stretches out its forelegs at the entrance of the cave. If you had seen them you would have turned away from them fleeing, and your soul would have been filled with terror of them.",
+   "meanings": [
+    {
+     "ar": "فناء الكهف وعتبة بابه",
+     "en": "the entrance / courtyard of the cave",
+     "w": "الوصيد"
+    },
+    {
+     "ar": "هربا",
+     "en": "in flight; fleeing",
+     "w": "فرارا"
+    }
+   ],
+   "commands": [],
+   "irab": [
+    {
+     "ar": "فعل مضارع مرفوع، والهاء ضمير متصل في محل نصب مفعول به أول",
+     "en": "present-tense verb, nominative; the attached ha is its first direct object",
+     "word": "تحسبهم"
+    },
+    {
+     "ar": "مفعول به ثان منصوب وعلامة نصبه الفتحة",
+     "en": "second direct object, accusative case",
+     "word": "أيقاظا"
+    },
+    {
+     "ar": "خبر مرفوع وعلامة رفعه الضمة",
+     "en": "predicate (khabar), nominative case",
+     "word": "رقود"
+    },
+    {
+     "ar": "حال منصوبة وعلامة نصبها الفتحة",
+     "en": "circumstantial accusative (hal), accusative case, meaning 'in flight'",
+     "word": "فرارا"
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "ar": "وَكَذَ ٰ⁠لِكَ بَعَثۡنَـٰهُمۡ لِیَتَسَاۤءَلُوا۟ بَیۡنَهُمۡۚ قَالَ قَاۤىِٕلࣱ مِّنۡهُمۡ كَمۡ لَبِثۡتُمۡۖ قَالُوا۟ لَبِثۡنَا یَوۡمًا أَوۡ بَعۡضَ یَوۡمࣲۚ قَالُوا۟ رَبُّكُمۡ أَعۡلَمُ بِمَا لَبِثۡتُمۡ فَٱبۡعَثُوۤا۟ أَحَدَكُم بِوَرِقِكُمۡ هَـٰذِهِۦۤ إِلَى ٱلۡمَدِینَةِ فَلۡیَنظُرۡ أَیُّهَاۤ أَزۡكَىٰ طَعَامࣰا فَلۡیَأۡتِكُم بِرِزۡقࣲ مِّنۡهُ وَلۡیَتَلَطَّفۡ وَلَا یُشۡعِرَنَّ بِكُمۡ أَحَدًا\n",
+   "en": "And similarly, We awakened them that they might question one another. Said a speaker from among them, \"How long have you remained [here]?\" They said, \"We have remained a day or part of a day.\" They said, \"Your Lord is most knowing of how long you remained. So send one of you with this silver coin of yours to the city and let him look to which is the best of food and bring you provision from it and let him be cautious. And let no one be aware of you.",
+   "tafsirAr": "وكما أنمناهم وحفظناهم هذه المدة الطويلة أيقظناهم مِن نومهم على هيئتهم دون تغيُّر؛ لكي يسأل بعضهم بعضًا: كم من الوقت مكثنا نائمين هنا؟ فقال بعضهم: مكثنا يوما أو بعض يوم، وقال آخرون التبس عليهم الأمر: فَوِّضوا عِلْم ذلك لله، فربكم أعلم بالوقت الذي مكثتموه، فأرسِلوا أحدكم بنقودكم الفضية هذه إلى مدينتنا فلينظر: أيَّ أهل المدينة أحلُّ وأطيب طعامًا؟ فليأتكم بقوت منه، وليتلطف في شرائه مع البائع حتى لا ننكشف، ويظهر أمرنا، ولا يُعْلِمَنَّ بكم أحدًا من الناس.",
+   "tafsirEn": "And just as We put them to sleep and protected them for this long time, We awakened them from their sleep in the same state, unchanged, so that they might ask one another: How long have we remained asleep here? Some of them said: We remained a day or part of a day, and others, to whom the matter was unclear, said: Leave the knowledge of that to Allah, for your Lord knows best the time you remained. So send one of you with these silver coins of yours to our city, and let him look: which of the people of the city has the most lawful and wholesome food? Let him bring you provision from it, and let him be gentle in buying with the seller so that we are not exposed and our affair does not become known, and let him not inform anyone about you.",
+   "meanings": [
+    {
+     "ar": "بنقودكم الفضية، دراهمكم",
+     "en": "with your silver coins",
+     "w": "بورقكم"
+    },
+    {
+     "ar": "أحل وأطيب",
+     "en": "purest and best",
+     "w": "أزكى"
+    }
+   ],
+   "commands": [
+    {
+     "ar": "أكل الطعام الطيب الحلال",
+     "en": "Eat of the lawful, wholesome food"
+    },
+    {
+     "ar": "التلطف والحذر من الظالمين الطاغين",
+     "en": "Be gentle and cautious before oppressive tyrants"
+    }
+   ],
+   "irab": [
+    {
+     "ar": "فعل ماض مبني على السكون، ونا فاعل، وهم ضمير متصل في محل نصب مفعول به",
+     "en": "past-tense verb; na is its subject, and hum is its direct object",
+     "word": "بعثناهم"
+    },
+    {
+     "ar": "فاعل مرفوع وعلامة رفعه الضمة",
+     "en": "subject (fa'il), nominative case",
+     "word": "قائل"
+    },
+    {
+     "ar": "اسم استفهام مبني في محل نصب ظرف زمان",
+     "en": "interrogative noun, adverb of time, accusative case, meaning 'how long'",
+     "word": "كم"
+    },
+    {
+     "ar": "ظرف زمان منصوب وعلامة نصبه الفتحة",
+     "en": "adverb of time, accusative case",
+     "word": "يوما"
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "ar": "إِنَّهُمۡ إِن یَظۡهَرُوا۟ عَلَیۡكُمۡ یَرۡجُمُوكُمۡ أَوۡ یُعِیدُوكُمۡ فِی مِلَّتِهِمۡ وَلَن تُفۡلِحُوۤا۟ إِذًا أَبَدࣰا\n",
+   "en": "Indeed, if they come to know of you, they will stone you or return you to their religion. And never would you succeed, then - ever.\"",
+   "tafsirAr": "إن قومكم إن يطَّلعوا عليكم يرجموكم بالحجارة، فيقتلوكم، أو يردوكم إلى دينهم، فتصيروا كفارًا، ولن تفوزوا بمطلبكم مِن دخول الجنة -إن فعلتم ذلك- أبدًا.",
+   "tafsirEn": "If your people discover you, they will stone you to death, or return you to their religion so that you become disbelievers, and you will never attain what you seek — entry into Paradise — if you do that, ever.",
+   "meanings": [
+    {
+     "ar": "يطلعوا عليكم ويظفروا بكم",
+     "en": "they find out about you and overpower you",
+     "w": "يظهروا"
+    }
+   ],
+   "commands": [],
+   "irab": [
+    {
+     "ar": "إن حرف ناسخ، وهم ضمير متصل في محل نصب اسم إن",
+     "en": "inna (emphatic particle); the attached hum is its subject (ism), accusative",
+     "word": "إنهم"
+    },
+    {
+     "ar": "فعل مضارع مجزوم وعلامة جزمه حذف النون",
+     "en": "present-tense verb in the jussive (majzum), marked by the deletion of the nun",
+     "word": "يظهروا"
+    },
+    {
+     "ar": "فعل مضارع مجزوم وعلامة جزمه حذف النون، جواب الشرط",
+     "en": "present-tense verb in the jussive, the apodosis of the conditional",
+     "word": "يرجموكم"
+    },
+    {
+     "ar": "ظرف زمان منصوب وعلامة نصبه الفتحة",
+     "en": "adverb of time, accusative case, meaning 'ever'",
+     "word": "أبدا"
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "ar": "وَكَذَ ٰ⁠لِكَ أَعۡثَرۡنَا عَلَیۡهِمۡ لِیَعۡلَمُوۤا۟ أَنَّ وَعۡدَ ٱللَّهِ حَقࣱّ وَأَنَّ ٱلسَّاعَةَ لَا رَیۡبَ فِیهَاۤ إِذۡ یَتَنَـٰزَعُونَ بَیۡنَهُمۡ أَمۡرَهُمۡۖ فَقَالُوا۟ ٱبۡنُوا۟ عَلَیۡهِم بُنۡیَـٰنࣰاۖ رَّبُّهُمۡ أَعۡلَمُ بِهِمۡۚ قَالَ ٱلَّذِینَ غَلَبُوا۟ عَلَىٰۤ أَمۡرِهِمۡ لَنَتَّخِذَنَّ عَلَیۡهِم مَّسۡجِدࣰا\n",
+   "en": "And similarly, We caused them to be found that they [who found them] would know that the promise of Allah is truth and that of the Hour there is no doubt. [That was] when they disputed among themselves about their affair and [then] said, \"Construct over them a structure. Their Lord is most knowing about them.\" Said those who prevailed in the matter, \"We will surely take [for ourselves] over them a masjid.\"",
+   "tafsirAr": "وكما أنمناهم سنين كثيرة، وأيقظناهم بعدها، أطْلَعنا عليهم أهل ذلك الزمان، بعد أن كشف البائع نوع الدراهم التي جاء بها مبعوثهم؛ ليعلم الناس أنَّ وَعْدَ الله بالبعث حق، وأن القيامة آتية لا شك فيها، إذ يتنازع المطَّلِعون على أصحاب الكهف في أمر القيامة: فمِن مُثْبِتٍ لها ومِن مُنْكِر، فجعل الله إطْلاعهم على أصحاب الكهف حجة للمؤمنين على الكافرين. وبعد أن انكشف أمرهم، وماتوا قال فريق من المطَّلِعين عليهم: ابنوا على باب الكهف بناءً يحجبهم، واتركوهم وشأنهم، ربهم أعلم بحالهم، وقال أصحاب الكلمة والنفوذ فيهم: لنتخذنَّ على مكانهم مسجدًا للعبادة. وقد نهى رسول الله صلى الله عليه وسلم عن اتخاذ قبور الأنبياء والصالحين مساجد، ولعن مَن فَعَلَ ذلك في آخر وصاياه لأمته، كما أنه نهى عن البناء على القبور مطلقًا، وعن تجصيصها والكتابة عليها؛ لأن ذلك من الغلو الذي قد يؤدي إلى عبادة مَن فيها.",
+   "tafsirEn": "And just as We put them to sleep for many years and awakened them after that, We caused the people of that time to find them — after the seller discovered the kind of coins their messenger brought — so that people would know that Allah's promise of resurrection is true and that the Hour is coming without doubt, when those who found the Companions of the Cave disputed about the Hour, some affirming it and some denying it, and Allah made their discovery a proof for the believers against the disbelievers. After their affair was uncovered and they died, a group of those who found them said: Build a structure over the door of the cave to conceal them and leave them alone; their Lord knows best their state, while those of influence among them said: We will surely take a mosque for worship over their place. The Messenger forbade taking the graves of prophets and the righteous as mosques and cursed whoever did so, and he forbade building over graves altogether.",
+   "meanings": [
+    {
+     "ar": "أطلعنا عليهم أهل ذلك الزمان",
+     "en": "We caused the people of that time to find out about them",
+     "w": "أعثرنا عليهم"
+    }
+   ],
+   "commands": [],
+   "irab": [
+    {
+     "ar": "فعل ماض مبني على السكون، ونا ضمير متصل في محل رفع فاعل",
+     "en": "past-tense verb; the attached na is its subject (fa'il), nominative",
+     "word": "أعثرنا"
+    },
+    {
+     "ar": "خبر أن مرفوع وعلامة رفعه الضمة",
+     "en": "predicate (khabar) of anna, nominative case",
+     "word": "حق"
+    },
+    {
+     "ar": "مفعول به منصوب وعلامة نصبه الفتحة",
+     "en": "direct object, accusative case",
+     "word": "بنيانا"
+    },
+    {
+     "ar": "مفعول به منصوب وعلامة نصبه الفتحة",
+     "en": "direct object, accusative case",
+     "word": "مسجدا"
+    }
+   ]
+  },
+  {
+   "n": 22,
+   "ar": "سَیَقُولُونَ ثَلَـٰثَةࣱ رَّابِعُهُمۡ كَلۡبُهُمۡ وَیَقُولُونَ خَمۡسَةࣱ سَادِسُهُمۡ كَلۡبُهُمۡ رَجۡمَۢا بِٱلۡغَیۡبِۖ وَیَقُولُونَ سَبۡعَةࣱ وَثَامِنُهُمۡ كَلۡبُهُمۡۚ قُل رَّبِّیۤ أَعۡلَمُ بِعِدَّتِهِم مَّا یَعۡلَمُهُمۡ إِلَّا قَلِیلࣱۗ فَلَا تُمَارِ فِیهِمۡ إِلَّا مِرَاۤءࣰ ظَـٰهِرࣰا وَلَا تَسۡتَفۡتِ فِیهِم مِّنۡهُمۡ أَحَدࣰا\n",
+   "en": "They will say there were three, the fourth of them being their dog; and they will say there were five, the sixth of them being their dog - guessing at the unseen; and they will say there were seven, and the eighth of them was their dog. Say, [O Muhammad], \"My Lord is most knowing of their number. None knows them except a few. So do not argue about them except with an obvious argument and do not inquire about them among [the speculators] from anyone.\"",
+   "tafsirAr": "سيقول بعض الخائضين في شأنهم من أهل الكتاب: هم ثلاثةٌ، رابعهم كلبهم، ويقول فريق آخر: هم خمسة، سادسهم كلبهم، وكلام الفريقين قول بالظن من غير دليل، وتقول جماعة ثالثة: هم سبعة، وثامنهم كلبهم، قل -أيها الرسول-: ربي هو الأعلم بعددهم، ما يعلم عددهم إلا قليل من خلقه. فلا تجادل أهل الكتاب في عددهم إلا جدالا ظاهرًا لا عمق فيه، بأن تَقُصَّ عليهم ما أخبرك به الوحي فحسب، ولا تسألهم عن عددهم وأحوالهم؛ فإنهم لا يعلمون ذلك.",
+   "tafsirEn": "Some of those who delve into their affair among the People of the Book will say: They were three, the fourth of them their dog; and another group will say: They were five, the sixth of them their dog — the speech of both groups being conjecture without proof; and a third group will say: They were seven, and the eighth of them their dog. Say, O Messenger: My Lord knows best their number; none knows their number except a few of His creation. So do not argue with the People of the Book about their number except with an apparent argument without depth, by telling them only what the revelation has informed you, and do not ask them about their number and their states, for they do not know that.",
+   "meanings": [
+    {
+     "ar": "قولا بالظن من غير دليل",
+     "en": "guessing at the unseen, speaking by conjecture without proof",
+     "w": "رجما بالغيب"
+    }
+   ],
+   "commands": [
+    {
+     "ar": "النهي عن الجدال في الغيب بغير علم، والنهي عن الرجم بالغيب",
+     "en": "Do not argue about the unseen without knowledge, and do not guess at the unseen"
+    }
+   ],
+   "irab": [
+    {
+     "ar": "خبر لمبتدأ محذوف مرفوع وعلامة رفعه الضمة",
+     "en": "predicate (khabar) of an omitted subject, nominative case",
+     "word": "ثلاثة"
+    },
+    {
+     "ar": "مبتدأ مرفوع وعلامة رفعه الضمة",
+     "en": "subject (mubtada'), nominative case",
+     "word": "رابعهم"
+    },
+    {
+     "ar": "مفعول مطلق منصوب وعلامة نصبه الفتحة",
+     "en": "absolute object (maf'ul mutlaq), accusative case",
+     "word": "رجما"
+    },
+    {
+     "ar": "مفعول مطلق منصوب وعلامة نصبه الفتحة",
+     "en": "absolute object (maf'ul mutlaq), accusative case",
+     "word": "مراء"
+    }
+   ]
+  },
+  {
+   "n": 23,
+   "ar": "وَلَا تَقُولَنَّ لِشَا۟یۡءٍ إِنِّی فَاعِلࣱ ذَ ٰ⁠لِكَ غَدًا\n",
+   "en": "And never say of anything, \"Indeed, I will do that tomorrow,\"",
+   "tafsirAr": "ولا تقولنَّ لشيء تعزم على فعله: إني فاعل ذلك الشيء غدًا إلا أن تُعَلِّق قولك بالمشيئة، فتقول: إن شاء الله.",
+   "tafsirEn": "And do not say of anything you resolve to do: Indeed, I will do that thing tomorrow, unless you attach your statement to the will of Allah, saying: If Allah wills.",
+   "meanings": [],
+   "commands": [
+    {
+     "ar": "تقديم المشيئة على أي فعل مستقبلي: إلا أن يشاء الله",
+     "en": "Attach the will of Allah to every future act: say 'if Allah wills'"
+    }
+   ],
+   "irab": [
+    {
+     "ar": "لا ناهية، وتقولن فعل مضارع مبني على الفتح لاتصاله بنون التوكيد الثقيلة",
+     "en": "prohibitive la; the verb is built on fatha because of the attached heavy nun of emphasis",
+     "word": "لا تقولن"
+    },
+    {
+     "ar": "جار ومجرور",
+     "en": "prepositional phrase, 'about anything'",
+     "word": "لشيء"
+    },
+    {
+     "ar": "خبر إن مرفوع وعلامة رفعه الضمة",
+     "en": "predicate (khabar) of inna, nominative case",
+     "word": "فاعل"
+    },
+    {
+     "ar": "ظرف زمان منصوب وعلامة نصبه الفتحة",
+     "en": "adverb of time, accusative case, meaning 'tomorrow'",
+     "word": "غدا"
+    }
+   ]
+  },
+  {
+   "n": 24,
+   "ar": "إِلَّاۤ أَن یَشَاۤءَ ٱللَّهُۚ وَٱذۡكُر رَّبَّكَ إِذَا نَسِیتَ وَقُلۡ عَسَىٰۤ أَن یَهۡدِیَنِ رَبِّی لِأَقۡرَبَ مِنۡ هَـٰذَا رَشَدࣰا\n",
+   "en": "Except [when adding], \"If Allah wills.\" And remember your Lord when you forget [it] and say, \"Perhaps my Lord will guide me to what is nearer than this to right conduct.\"",
+   "tafsirAr": "إلا أن تُعَلِّق قولك بالمشيئة، فتقول: إن شاء الله. واذكر ربك عند النسيان بقول: إن شاء الله، وكلما نسيت فاذكر الله؛ فإن ذِكْرَ الله يُذهِب النسيان، وقل: عسى أن يهديني ربي لأقرب الطرق الموصلة إلى الهدى والرشاد.",
+   "tafsirEn": "Unless you attach your statement to the will of Allah, saying: If Allah wills. And remember your Lord when you forget, saying: If Allah wills, and whenever you forget, remember Allah, for the remembrance of Allah removes forgetfulness; and say: Perhaps my Lord will guide me to the nearest ways leading to guidance and right conduct.",
+   "meanings": [],
+   "commands": [
+    {
+     "ar": "تقديم المشيئة على أي فعل مستقبلي: إلا أن يشاء الله",
+     "en": "Attach the will of Allah to every future act: say 'if Allah wills'"
+    },
+    {
+     "ar": "ذكر الله عند النسيان",
+     "en": "Remember your Lord when you forget"
+    }
+   ],
+   "irab": [
+    {
+     "ar": "فعل مضارع منصوب بأن وعلامة نصبه الفتحة",
+     "en": "present-tense verb in the subjunctive (mansub) after 'an'",
+     "word": "يشاء"
+    },
+    {
+     "ar": "فعل أمر مبني على السكون",
+     "en": "imperative verb, built on sukun",
+     "word": "اذكر"
+    },
+    {
+     "ar": "مفعول به منصوب وعلامة نصبه الفتحة",
+     "en": "direct object, accusative case",
+     "word": "ربك"
+    },
+    {
+     "ar": "تمييز منصوب وعلامة نصبه الفتحة",
+     "en": "distinguishing noun (tamyiz), accusative case",
+     "word": "رشدا"
+    }
+   ]
+  },
+  {
+   "n": 25,
+   "ar": "وَلَبِثُوا۟ فِی كَهۡفِهِمۡ ثَلَـٰثَ مِا۟ئَةࣲ سِنِینَ وَٱزۡدَادُوا۟ تِسۡعࣰا\n",
+   "en": "And they remained in their cave for three hundred years and exceeded by nine.",
+   "tafsirAr": "ومكث الشُّبَّان نيامًا في كهفهم ثلاثمائة سنة وتسع سنين.",
+   "tafsirEn": "And the youths remained asleep in their cave for three hundred years and nine years.",
+   "meanings": [
+    {
+     "ar": "309 سنة",
+     "en": "three hundred years, adding nine — 309 years",
+     "w": "ثلاث مائة سنين وازدادوا تسعا"
+    }
+   ],
+   "commands": [],
+   "irab": [
+    {
+     "ar": "فعل ماض مبني على الضم، والواو ضمير متصل في محل رفع فاعل",
+     "en": "past-tense verb; the waw is its subject (fa'il), nominative",
+     "word": "لبثوا"
+    },
+    {
+     "ar": "ظرف زمان منصوب وعلامة نصبه الفتحة",
+     "en": "adverb of time, accusative case",
+     "word": "ثلاث"
+    },
+    {
+     "ar": "تمييز منصوب وعلامة نصبه الياء لأنه ملحق بجمع المذكر السالم",
+     "en": "distinguishing noun (tamyiz), accusative case, marked by the ya",
+     "word": "سنين"
+    },
+    {
+     "ar": "معطوف منصوب وعلامة نصبه الفتحة",
+     "en": "conjoined noun, accusative case",
+     "word": "تسعا"
+    }
+   ]
+  },
+  {
+   "n": 26,
+   "ar": "قُلِ ٱللَّهُ أَعۡلَمُ بِمَا لَبِثُوا۟ۖ لَهُۥ غَیۡبُ ٱلسَّمَـٰوَ ٰ⁠تِ وَٱلۡأَرۡضِۖ أَبۡصِرۡ بِهِۦ وَأَسۡمِعۡۚ مَا لَهُم مِّن دُونِهِۦ مِن وَلِیࣲّ وَلَا یُشۡرِكُ فِی حُكۡمِهِۦۤ أَحَدࣰا\n",
+   "en": "Say, \"Allah is most knowing of how long they remained. He has [knowledge of] the unseen [aspects] of the heavens and the earth. How Seeing is He and how Hearing! They have not besides Him any protector, and He shares not His legislation with anyone.\"",
+   "tafsirAr": "وإذا سُئلت -أيها الرسول- عن مدة لبثهم في الكهف، وليس عندك علم في ذلك وتوقيف من الله، فلا تتقدم فيه بشيء، بل قل: الله أعلم بمدة لبثهم، له غيب السموات والأرض، أَبْصِرْ به وأسمع، أي: تعجب من كمال بصره وسمعه وإحاطته بكل شيء. ليس للخلق أحد غيره يتولى أمورهم، وليس له شريك في حكمه وقضائه وتشريعه، سبحانه وتعالى.",
+   "tafsirEn": "And if you are asked, O Messenger, about the length of their stay in the cave, and you have no knowledge of it nor instruction from Allah, do not advance anything in it; rather say: Allah knows best the length of their stay. To Him belongs the unseen of the heavens and the earth — how perfect are His sight and hearing, and His encompassing of all things! The creation has no one besides Him to manage their affairs, and He has no partner in His judgment, decree, and legislation, glorified and exalted is He.",
+   "meanings": [
+    {
+     "ar": "ما أبصر الله بكل شيء، تعجب من كمال بصره وسمعه",
+     "en": "how perfect is Allah's sight and hearing",
+     "w": "أبصر به"
+    },
+    {
+     "ar": "ملجأ تلجأ إليه",
+     "en": "a refuge to flee to (see verse 27)",
+     "w": "ملتحدا"
+    }
+   ],
+   "commands": [
+    {
+     "ar": "الإيمان بالقدر، وأن الله وحده أعلم؛ واستحضار مراقبة الله السميع البصير",
+     "en": "Believe in the divine decree — Allah alone knows best; and be mindful that Allah is the All-Hearing, All-Seeing"
+    }
+   ],
+   "irab": [
+    {
+     "ar": "فعل أمر مبني على السكون",
+     "en": "imperative verb, built on sukun",
+     "word": "قل"
+    },
+    {
+     "ar": "مبتدأ مرفوع وعلامة رفعه الضمة",
+     "en": "subject (mubtada'), nominative case",
+     "word": "الله"
+    },
+    {
+     "ar": "خبر مرفوع وعلامة رفعه الضمة",
+     "en": "predicate (khabar), nominative case",
+     "word": "أعلم"
+    },
+    {
+     "ar": "مفعول به منصوب وعلامة نصبه الفتحة",
+     "en": "direct object, accusative case",
+     "word": "أحدا"
+    }
+   ]
+  },
+  {
+   "n": 27,
+   "ar": "وَٱتۡلُ مَاۤ أُوحِیَ إِلَیۡكَ مِن كِتَابِ رَبِّكَۖ لَا مُبَدِّلَ لِكَلِمَـٰتِهِۦ وَلَن تَجِدَ مِن دُونِهِۦ مُلۡتَحَدࣰا\n",
+   "en": "And recite, [O Muhammad], what has been revealed to you of the Book of your Lord. There is no changer of His words, and never will you find in other than Him a refuge.",
+   "tafsirAr": "واتل -أيها الرسول- ما أوحاه الله إليك من القرآن، فإنه الكتاب الذي لا مبدِّل لكلماته لصدقها وعدلها، ولن تجد من دون ربك ملجأً تلجأ إليه، ولا معاذًا تعوذ به.",
+   "tafsirEn": "And recite, O Messenger, what Allah has revealed to you of the Qur'an, for it is the Book whose words none can change, because of their truth and justice, and you will never find besides your Lord a refuge to flee to, nor a shelter to seek protection in.",
+   "meanings": [
+    {
+     "ar": "ملجأ تلجأ إليه",
+     "en": "a refuge to flee to",
+     "w": "ملتحدا"
+    }
+   ],
+   "commands": [
+    {
+     "ar": "الأمر بتلاوة ما أوحي إليك من كتاب ربك واتباعه، والنهي عن تبديل كلمات الله، وأنه لا ملجأ من دونه",
+     "en": "Recite and follow what is revealed to you from your Lord's Book; do not alter His words; there is no refuge besides Him"
+    }
+   ],
+   "irab": [
+    {
+     "ar": "فعل أمر مبني على حذف حرف العلة",
+     "en": "imperative verb, built on the deletion of the weak letter",
+     "word": "اتل"
+    },
+    {
+     "ar": "اسم موصول مبني في محل نصب مفعول به",
+     "en": "relative pronoun, direct object, accusative case",
+     "word": "ما"
+    },
+    {
+     "ar": "اسم لا النافية للجنس مبني على الفتح",
+     "en": "the ism of la (negation of the genus), built on fatha",
+     "word": "مبدل"
+    },
+    {
+     "ar": "مفعول به منصوب وعلامة نصبه الفتحة",
+     "en": "direct object, accusative case",
+     "word": "ملتحدا"
+    }
+   ]
+  },
+  {
+   "n": 28,
+   "ar": "وَٱصۡبِرۡ نَفۡسَكَ مَعَ ٱلَّذِینَ یَدۡعُونَ رَبَّهُم بِٱلۡغَدَوٰةِ وَٱلۡعَشِیِّ یُرِیدُونَ وَجۡهَهُۥۖ وَلَا تَعۡدُ عَیۡنَاكَ عَنۡهُمۡ تُرِیدُ زِینَةَ ٱلۡحَیَوٰةِ ٱلدُّنۡیَاۖ وَلَا تُطِعۡ مَنۡ أَغۡفَلۡنَا قَلۡبَهُۥ عَن ذِكۡرِنَا وَٱتَّبَعَ هَوَىٰهُ وَكَانَ أَمۡرُهُۥ فُرُطࣰا\n",
+   "en": "And keep yourself patient [by being] with those who call upon their Lord in the morning and the evening, seeking His countenance. And let not your eyes pass beyond them, desiring adornments of the worldly life, and do not obey one whose heart We have made heedless of Our remembrance and who follows his desire and whose affair is ever [in] neglect.",
+   "tafsirAr": "واصبر نفسك -أيها النبي- مع أصحابك مِن فقراء المؤمنين الذين يعبدون ربهم وحده، ويدعونه في الصباح والمساء، يريدون بذلك وجهه، واجلس معهم وخالطهم، ولا تصرف نظرك عنهم إلى غيرهم من الكفار لإرادة التمتع بزينة الحياة الدنيا، ولا تُطِعْ من جعلنا قلبه غافلا عن ذكرنا، وآثَرَ هواه على طاعة مولاه، وصار أمره في جميع أعماله ضياعًا وهلاكًا.",
+   "tafsirEn": "And keep yourself patient, O Prophet, with your companions among the poor believers who worship their Lord alone and call upon Him in the morning and evening, seeking thereby His face; sit with them and mix with them, and do not turn your eyes away from them to others among the disbelievers, desiring the adornment of the life of this world. And do not obey one whose heart We have made heedless of Our remembrance, who preferred his desire over obedience to his Master, and whose affair in all his deeds has become loss and ruin.",
+   "meanings": [
+    {
+     "ar": "لا تصرف نظرك عنهم إلى غيرهم",
+     "en": "do not let your eyes turn away from them to others",
+     "w": "لا تعد عيناك"
+    },
+    {
+     "ar": "إسرافا وتفريطا وضياعا",
+     "en": "excess, negligence and waste",
+     "w": "فرطا"
+    }
+   ],
+   "commands": [
+    {
+     "ar": "الصبر مع المؤمنين، وحسن اختيار الصحبة، وعدم صرف النظر عنهم لزينة الدنيا",
+     "en": "Be patient with the believers, choose good companions, and do not turn your eyes from them seeking worldly adornment"
+    },
+    {
+     "ar": "النهي عن طاعة الغافل المتبع هواه",
+     "en": "Do not obey one whose heart is heedless of Allah's remembrance and who follows his desires"
+    }
+   ],
+   "irab": [
+    {
+     "ar": "فعل أمر مبني على السكون",
+     "en": "imperative verb, built on sukun",
+     "word": "اصبر"
+    },
+    {
+     "ar": "مفعول به منصوب وعلامة نصبه الفتحة",
+     "en": "direct object, accusative case",
+     "word": "نفسك"
+    },
+    {
+     "ar": "اسم موصول مبني في محل جر",
+     "en": "relative pronoun, genitive case (after the preposition 'ma'a')",
+     "word": "الذين"
+    },
+    {
+     "ar": "فاعل مرفوع وعلامة رفعه الألف لأنه مثنى",
+     "en": "subject (fa'il), nominative case, marked by the alif as it is dual",
+     "word": "عيناك"
+    }
+   ]
+  },
+  {
+   "n": 29,
+   "ar": "وَقُلِ ٱلۡحَقُّ مِن رَّبِّكُمۡۖ فَمَن شَاۤءَ فَلۡیُؤۡمِن وَمَن شَاۤءَ فَلۡیَكۡفُرۡۚ إِنَّاۤ أَعۡتَدۡنَا لِلظَّـٰلِمِینَ نَارًا أَحَاطَ بِهِمۡ سُرَادِقُهَاۚ وَإِن یَسۡتَغِیثُوا۟ یُغَاثُوا۟ بِمَاۤءࣲ كَٱلۡمُهۡلِ یَشۡوِی ٱلۡوُجُوهَۚ بِئۡسَ ٱلشَّرَابُ وَسَاۤءَتۡ مُرۡتَفَقًا\n",
+   "en": "And say, \"The truth is from your Lord, so whoever wills - let him believe; and whoever wills - let him disbelieve.\" Indeed, We have prepared for the wrongdoers a fire whose walls will surround them. And if they call for relief, they will be relieved with water like murky oil, which scalds [their] faces. Wretched is the drink, and evil is the resting place.",
+   "tafsirAr": "وقل لهؤلاء الغافلين: ما جئتكم به هو الحق من ربكم، فمن أراد منكم أن يصدق ويعمل به، فليفعل فهو خير له، ومن أراد أن يجحد فليفعل، فما ظَلَم إلا نفسه. إنا أعتدنا للكافرين نارًا شديدة أحاط بهم سورها، وإن يستغث هؤلاء الكفار في النار بطلب الماء مِن شدة العطش، يُؤتَ لهم بماء كالزيت العَكِر شديد الحرارة يشوي وجوههم. قَبُح هذا الشراب الذي لا يروي ظمأهم بل يزيده، وقَبُحَتْ النار منزلا لهم ومقامًا. وفي هذا وعيد وتهديد شديد لمن أعرض عن الحق، فلم يؤمن برسالة محمد صلى الله عليه وسلم، ولم يعمل بمقتضاها.",
+   "tafsirEn": "Say to these heedless ones: what I have brought you is the truth from your Lord — whoever wishes to believe and act upon it, let him do so, for it is better for him; and whoever wishes to reject it, let him do so, for he wrongs only himself. We have prepared for the disbelievers a fierce Fire whose walls surround them, and if they cry out for water out of intense thirst, they will be given water like murky, intensely hot oil that scorches their faces — an evil drink that does not quench their thirst but increases it, and an evil dwelling and abode, as a stern warning and threat to whoever turns away from the truth and does not believe in the message of Muhammad (peace be upon him) nor act upon it.",
+   "meanings": [
+    {
+     "ar": "سور يحيط بها",
+     "en": "a wall enclosing it",
+     "w": "سرادقها"
+    },
+    {
+     "ar": "شراب كعكر الزيت شديد الحرارة",
+     "en": "a drink like murky, boiling oil",
+     "w": "المهل"
+    },
+    {
+     "ar": "قبحت منزلا ومقاما",
+     "en": "how evil a resting place",
+     "w": "ساءت مرتفقا"
+    }
+   ],
+   "commands": [
+    {
+     "ar": "الأمر بقول الحق",
+     "en": "Speak the truth"
+    }
+   ],
+   "irab": [
+    {
+     "ar": "مبتدأ مرفوع وعلامة رفعه الضمة",
+     "en": "subject (mubtada'), nominative case",
+     "word": "الحق"
+    },
+    {
+     "ar": "اسم مجرور بـ«من» وعلامة جره الكسرة، والكاف ضمير متصل في محل جر بالإضافة",
+     "en": "genitive noun after the preposition 'min'; the attached pronoun is in the genitive as a possessive",
+     "word": "ربكم"
+    },
+    {
+     "ar": "فعل ماض مبني على السكون، و«نا» ضمير متصل في محل رفع فاعل",
+     "en": "past-tense verb; the attached pronoun 'na' is the subject",
+     "word": "أعتدنا"
+    },
+    {
+     "ar": "مفعول به منصوب وعلامة نصبه الفتحة",
+     "en": "direct object, accusative case",
+     "word": "نارا"
+    }
+   ]
+  },
+  {
+   "n": 30,
+   "ar": "إِنَّ ٱلَّذِینَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ إِنَّا لَا نُضِیعُ أَجۡرَ مَنۡ أَحۡسَنَ عَمَلًا\n",
+   "en": "Indeed, those who have believed and done righteous deeds - indeed, We will not allow to be lost the reward of any who did well in deeds.",
+   "tafsirAr": "إن الذين آمنوا بالله ورسوله وعملوا الأعمال الصالحات لهم أعظم المثوبة، إنا لا نضيع أجورهم، ولا ننقصها على ما أحسنوه من العمل.",
+   "tafsirEn": "Indeed, those who believed in Allah and His Messenger and did righteous deeds will have the greatest reward; We do not let their reward go to waste, nor do We diminish it for the good they did.",
+   "meanings": [],
+   "commands": [
+    {
+     "ar": "إحسان العمل: إن الله لا يضيع أجر من أحسن عملا",
+     "en": "Do deeds well — Allah does not let the reward of those who do good go to waste"
+    }
+   ],
+   "irab": [
+    {
+     "ar": "اسم موصول مبني في محل نصب اسم «إنّ»",
+     "en": "relative pronoun, the subject (ism) of 'inna', in the accusative",
+     "word": "الذين"
+    },
+    {
+     "ar": "فعل ماض مبني على الضم، والواو ضمير متصل في محل رفع فاعل",
+     "en": "past-tense verb; the attached pronoun 'waw' is the subject",
+     "word": "آمنوا"
+    },
+    {
+     "ar": "فعل مضارع مرفوع وعلامة رفعه الضمة",
+     "en": "present-tense verb, nominative case",
+     "word": "لا نضيع"
+    },
+    {
+     "ar": "مفعول به منصوب وعلامة نصبه الفتحة",
+     "en": "direct object, accusative case",
+     "word": "أجر"
+    }
+   ]
+  },
+  {
+   "n": 31,
+   "ar": "أُو۟لَـٰۤىِٕكَ لَهُمۡ جَنَّـٰتُ عَدۡنࣲ تَجۡرِی مِن تَحۡتِهِمُ ٱلۡأَنۡهَـٰرُ یُحَلَّوۡنَ فِیهَا مِنۡ أَسَاوِرَ مِن ذَهَبࣲ وَیَلۡبَسُونَ ثِیَابًا خُضۡرࣰا مِّن سُندُسࣲ وَإِسۡتَبۡرَقࣲ مُّتَّكِـِٔینَ فِیهَا عَلَى ٱلۡأَرَاۤىِٕكِۚ نِعۡمَ ٱلثَّوَابُ وَحَسُنَتۡ مُرۡتَفَقࣰا\n",
+   "en": "Those will have gardens of perpetual residence; beneath them rivers will flow. They will be adorned therein with bracelets of gold and will wear green garments of fine silk and brocade, reclining therein on adorned couches. Excellent is the reward, and good is the resting place.",
+   "tafsirAr": "أولئك الذين آمنوا لهم جنات يقيمون فيها دائمًا، تجري من تحت غرفهم ومنازلهم الأنهار العذبة، يُحَلَّون فيها بأساور الذهب، ويَلْبَسون ثيابًا ذات لون أخضر نسجت من رقيق الحرير وغليظه، يتكئون فيها على الأسِرَّة المزدانة بالستائر الجميلة، نِعْمَ الثواب ثوابهم، وحَسُنتِ الجنة منزلا ومكانًا لهم.",
+   "tafsirEn": "Those believers will have gardens of lasting residence, with sweet rivers flowing beneath their rooms and dwellings; they will be adorned therein with bracelets of gold and will wear green garments of fine and thick silk, reclining on couches adorned with beautiful drapes. How excellent is their reward, and how good is Paradise as a dwelling and resting place.",
+   "meanings": [
+    {
+     "ar": "رقيق الحرير",
+     "en": "fine silk",
+     "w": "سندس"
+    },
+    {
+     "ar": "غليظ الحرير",
+     "en": "thick, heavy silk (brocade)",
+     "w": "استبرق"
+    },
+    {
+     "ar": "الأسرة المزينة بالستائر",
+     "en": "adorned couches with drapes",
+     "w": "الأرائك"
+    }
+   ],
+   "commands": [],
+   "irab": [
+    {
+     "ar": "اسم إشارة مبني في محل رفع مبتدأ",
+     "en": "demonstrative pronoun, subject (mubtada'), nominative case",
+     "word": "أولئك"
+    },
+    {
+     "ar": "مبتدأ مؤخر مرفوع وعلامة رفعه الضمة",
+     "en": "delayed subject, nominative case",
+     "word": "جنات"
+    },
+    {
+     "ar": "فاعل مرفوع وعلامة رفعه الضمة",
+     "en": "subject (fa'il) of the verb 'tajri', nominative case",
+     "word": "الأنهار"
+    },
+    {
+     "ar": "مفعول به منصوب وعلامة نصبه الفتحة",
+     "en": "direct object, accusative case",
+     "word": "ثيابا"
+    }
+   ]
+  },
+  {
+   "n": 32,
+   "ar": "۞ وَٱضۡرِبۡ لَهُم مَّثَلࣰا رَّجُلَیۡنِ جَعَلۡنَا لِأَحَدِهِمَا جَنَّتَیۡنِ مِنۡ أَعۡنَـٰبࣲ وَحَفَفۡنَـٰهُمَا بِنَخۡلࣲ وَجَعَلۡنَا بَیۡنَهُمَا زَرۡعࣰا\n",
+   "en": "And present to them an example of two men: We granted to one of them two gardens of grapevines, and We bordered them with palm trees and placed between them [fields of] crops.",
+   "tafsirAr": "واضرب -أيها الرسول- لكفار قومك مثلا رجلين من الأمم السابقة: أحدهما مؤمن، والآخر كافر، وقد جعلنا للكافر حديقتين من أعناب، وأحطناهما بنخل كثير، وأنبتنا وسطهما زروعًا مختلفة نافعة.",
+   "tafsirEn": "Give a parable, O Messenger, for the disbelieving people: two men from former nations, one a believer and the other a disbeliever; We gave the disbeliever two gardens of grapevines, surrounded them with many palm trees, and grew between them various useful crops.",
+   "meanings": [
+    {
+     "ar": "حديقتين",
+     "en": "two gardens",
+     "w": "جنتين"
+    },
+    {
+     "ar": "أحطناهما",
+     "en": "We surrounded them (with palm trees)",
+     "w": "حففناهما"
+    }
+   ],
+   "commands": [],
+   "irab": [
+    {
+     "ar": "فعل أمر مبني على السكون، والفاعل ضمير مستتر تقديره أنت",
+     "en": "imperative verb; the subject is the implied pronoun 'you'",
+     "word": "اضرب"
+    },
+    {
+     "ar": "مفعول به منصوب وعلامة نصبه الفتحة",
+     "en": "direct object, accusative case",
+     "word": "مثلا"
+    },
+    {
+     "ar": "بدل من «مثلا» منصوب وعلامة نصبه الياء لأنه مثنى",
+     "en": "substitute (badal) for 'mathalan', accusative with the dual ending 'ya'",
+     "word": "رجلين"
+    },
+    {
+     "ar": "فعل ماض مبني على السكون، و«نا» ضمير متصل في محل رفع فاعل",
+     "en": "past-tense verb; the attached pronoun 'na' is the subject",
+     "word": "جعلنا"
+    }
+   ]
+  },
+  {
+   "n": 33,
+   "ar": "كِلۡتَا ٱلۡجَنَّتَیۡنِ ءَاتَتۡ أُكُلَهَا وَلَمۡ تَظۡلِم مِّنۡهُ شَیۡـࣰٔاۚ وَفَجَّرۡنَا خِلَـٰلَهُمَا نَهَرࣰا\n",
+   "en": "Each of the two gardens produced its fruit and did not fall short thereof in anything. And We caused to gush forth within them a river.",
+   "tafsirAr": "وقد أثمرت كل واحدة من الحديقتين ثمرها، ولم تُنْقِص منه شيئًا، وشققنا بينهما نهرًا لسقيهما بسهولة ويسر.",
+   "tafsirEn": "Each of the two gardens yielded its fruit and did not fall short of it in anything, and We caused a river to flow between them for easy and convenient watering.",
+   "meanings": [
+    {
+     "ar": "أثمرت ثمرها",
+     "en": "it yielded its fruit",
+     "w": "آتت أكلها"
+    },
+    {
+     "ar": "تنقص",
+     "en": "it did not fall short / diminish",
+     "w": "تظلم"
+    }
+   ],
+   "commands": [],
+   "irab": [
+    {
+     "ar": "مبتدأ مرفوع وعلامة رفعه الضمة المقدرة على الألف",
+     "en": "subject (mubtada'), nominative case with an implied vowel on the alif",
+     "word": "كلتا"
+    },
+    {
+     "ar": "فعل ماض مبني على الفتح، والتاء للتأنيث",
+     "en": "past-tense verb with the feminine marker 'ta'",
+     "word": "آتت"
+    },
+    {
+     "ar": "مفعول به منصوب وعلامة نصبه الفتحة، والهاء ضمير متصل في محل جر بالإضافة",
+     "en": "direct object, accusative; the attached pronoun is a possessive in the genitive",
+     "word": "أكلها"
+    },
+    {
+     "ar": "مفعول به منصوب وعلامة نصبه الفتحة",
+     "en": "direct object, accusative case",
+     "word": "نهرا"
+    }
+   ]
+  },
+  {
+   "n": 34,
+   "ar": "وَكَانَ لَهُۥ ثَمَرࣱ فَقَالَ لِصَـٰحِبِهِۦ وَهُوَ یُحَاوِرُهُۥۤ أَنَا۠ أَكۡثَرُ مِنكَ مَالࣰا وَأَعَزُّ نَفَرࣰا\n",
+   "en": "And he had fruit, so he said to his companion while he was conversing with him, \"I am greater than you in wealth and mightier in [numbers of] men.\"",
+   "tafsirAr": "وكان لصاحب الحديقتين ثمر وأموال أخرى، فقال لصاحبه المؤمن، وهو يحاوره في الحديث، والغرور يملؤه: أنا أكثر منك مالا وأعز أنصارًا وأعوانًا.",
+   "tafsirEn": "The owner of the two gardens had fruit and other wealth, so he said to his believing companion while conversing with him, filled with arrogance: 'I am greater than you in wealth and mightier in supporters and helpers.'",
+   "meanings": [
+    {
+     "ar": "أنصارا وأعوانا",
+     "en": "supporters and helpers",
+     "w": "نفرا"
+    }
+   ],
+   "commands": [
+    {
+     "ar": "النهي عن الكبر والاغترار بالمال والولد",
+     "en": "Do not be arrogant or deluded by wealth and children"
+    }
+   ],
+   "irab": [
+    {
+     "ar": "فعل ماض ناقص مبني على الفتح",
+     "en": "defective past-tense verb (kana), used to link subject and predicate",
+     "word": "كان"
+    },
+    {
+     "ar": "جار ومجرور في محل نصب خبر «كان» مقدم",
+     "en": "prepositional phrase, the fronted predicate of 'kana', accusative",
+     "word": "له"
+    },
+    {
+     "ar": "اسم «كان» مؤخر مرفوع وعلامة رفعه الضمة",
+     "en": "delayed subject (ism) of 'kana', nominative case",
+     "word": "ثمر"
+    },
+    {
+     "ar": "فعل ماض مبني على الفتح، والفاعل ضمير مستتر تقديره هو",
+     "en": "past-tense verb; the subject is the implied pronoun 'he'",
+     "word": "قال"
+    }
+   ]
+  },
+  {
+   "n": 35,
+   "ar": "وَدَخَلَ جَنَّتَهُۥ وَهُوَ ظَالِمࣱ لِّنَفۡسِهِۦ قَالَ مَاۤ أَظُنُّ أَن تَبِیدَ هَـٰذِهِۦۤ أَبَدࣰا\n",
+   "en": "And he entered his garden while he was unjust to himself. He said, \"I do not think that this will perish - ever.",
+   "tafsirAr": "ودخل حديقته، وهو ظالم لنفسه بالكفر بالبعث، وشكه في قيام الساعة، فأعجبته ثمارها وقال: ما أعتقد أن تَهْلِك هذه الحديقة مدى الحياة، وما أعتقد أن القيامة واقعة، وإن فُرِضَ وقوعها -كما تزعم أيها المؤمن- ورُجعتُ إلى ربي لأجدنَّ عنده أفضل من هذه الحديقة مرجعًا ومردًا؛ لكرامتي ومنزلتي عنده.",
+   "tafsirEn": "He entered his garden, wronging himself by disbelieving in the resurrection and doubting the coming of the Hour, and he was so impressed by its fruits that he said: 'I do not think this garden will ever perish.'",
+   "meanings": [
+    {
+     "ar": "تهلك",
+     "en": "will perish; will come to an end",
+     "w": "تبيد"
+    }
+   ],
+   "commands": [
+    {
+     "ar": "النهي عن إنكار البعث واليوم الآخر",
+     "en": "Do not deny the Resurrection and the Last Day"
+    }
+   ],
+   "irab": [
+    {
+     "ar": "فعل ماض مبني على الفتح، والفاعل ضمير مستتر تقديره هو",
+     "en": "past-tense verb; the subject is the implied pronoun 'he'",
+     "word": "دخل"
+    },
+    {
+     "ar": "مفعول به منصوب وعلامة نصبه الفتحة، والهاء ضمير متصل في محل جر بالإضافة",
+     "en": "direct object, accusative; the attached pronoun is a possessive in the genitive",
+     "word": "جنته"
+    },
+    {
+     "ar": "خبر مرفوع وعلامة رفعه الضمة",
+     "en": "predicate (khabar) of the pronoun 'huwa', nominative case",
+     "word": "ظالم"
+    },
+    {
+     "ar": "فعل مضارع مرفوع وعلامة رفعه الضمة، والفاعل ضمير مستتر تقديره أنا",
+     "en": "present-tense verb, nominative; the subject is the implied pronoun 'I'",
+     "word": "أظن"
+    }
+   ]
+  },
+  {
+   "n": 36,
+   "ar": "وَمَاۤ أَظُنُّ ٱلسَّاعَةَ قَاۤىِٕمَةࣰ وَلَىِٕن رُّدِدتُّ إِلَىٰ رَبِّی لَأَجِدَنَّ خَیۡرࣰا مِّنۡهَا مُنقَلَبࣰا\n",
+   "en": "And I do not think the Hour will occur. And even if I should be brought back to my Lord, I will surely find better than this as a return.\"",
+   "tafsirAr": "ودخل حديقته، وهو ظالم لنفسه بالكفر بالبعث، وشكه في قيام الساعة، فأعجبته ثمارها وقال: ما أعتقد أن تَهْلِك هذه الحديقة مدى الحياة، وما أعتقد أن القيامة واقعة، وإن فُرِضَ وقوعها -كما تزعم أيها المؤمن- ورُجعتُ إلى ربي لأجدنَّ عنده أفضل من هذه الحديقة مرجعًا ومردًا؛ لكرامتي ومنزلتي عنده.",
+   "tafsirEn": "He continued: 'Nor do I think the Hour will ever come; and even if it were to occur, as you claim, O believer, and I were returned to my Lord, I would surely find with Him something better than this garden as a return and resort, because of my honour and standing with Him.'",
+   "meanings": [
+    {
+     "ar": "مرجعا ومردا",
+     "en": "a return; a place to return to",
+     "w": "منقلبا"
+    }
+   ],
+   "commands": [
+    {
+     "ar": "النهي عن إنكار البعث واليوم الآخر",
+     "en": "Do not deny the Resurrection and the Last Day"
+    }
+   ],
+   "irab": [
+    {
+     "ar": "مفعول به أول منصوب وعلامة نصبه الفتحة",
+     "en": "first object of the verb 'azunnu', accusative case",
+     "word": "الساعة"
+    },
+    {
+     "ar": "مفعول به ثان منصوب وعلامة نصبه الفتحة",
+     "en": "second object of the verb 'azunnu', accusative case",
+     "word": "قائمة"
+    },
+    {
+     "ar": "فعل ماض مبني على السكون لاتصاله بتاء الفاعل، والتاء ضمير متصل في محل رفع نائب فاعل",
+     "en": "passive past-tense verb; the attached pronoun 'ta' is the deputy subject",
+     "word": "رددت"
+    },
+    {
+     "ar": "تمييز منصوب وعلامة نصبه الفتحة",
+     "en": "specification (tamyiz), accusative case",
+     "word": "منقلبا"
+    }
+   ]
+  },
+  {
+   "n": 37,
+   "ar": "قَالَ لَهُۥ صَاحِبُهُۥ وَهُوَ یُحَاوِرُهُۥۤ أَكَفَرۡتَ بِٱلَّذِی خَلَقَكَ مِن تُرَابࣲ ثُمَّ مِن نُّطۡفَةࣲ ثُمَّ سَوَّىٰكَ رَجُلࣰا\n",
+   "en": "His companion said to him while he was conversing with him, \"Have you disbelieved in He who created you from dust and then from a sperm-drop and then proportioned you [as] a man?",
+   "tafsirAr": "قال له صاحبه المؤمن، وهو يحاوره واعظًا له: كيف تكفر بالله الذي خلقك مِن تراب، ثم مِن نطفة الأبوين، ثم سَوَّاك بشرًا معتدل القامة والخَلْق؟ وفي هذه المحاورة دليل على أن القادر على ابتداء الخلق، قادر على إعادتهم.",
+   "tafsirEn": "His believing companion said to him while conversing with him, admonishing him: 'How can you disbelieve in Allah, who created you from dust, then from the sperm-drop of your parents, then fashioned you into a well-proportioned man?' This exchange shows that the One able to begin creation is able to bring them back.",
+   "meanings": [],
+   "commands": [],
+   "irab": [
+    {
+     "ar": "فعل ماض مبني على الفتح",
+     "en": "past-tense verb",
+     "word": "قال"
+    },
+    {
+     "ar": "فاعل مرفوع وعلامة رفعه الضمة، والهاء ضمير متصل في محل جر بالإضافة",
+     "en": "subject (fa'il), nominative; the attached pronoun is a possessive in the genitive",
+     "word": "صاحبه"
+    },
+    {
+     "ar": "الهمزة للاستفهام، و«كفرت» فعل ماض مبني على السكون لاتصاله بتاء الفاعل",
+     "en": "the hamza marks a question; 'kafarta' is a past-tense verb with the attached subject pronoun 'ta'",
+     "word": "أكفرت"
+    },
+    {
+     "ar": "فعل ماض مبني على الفتح، والفاعل ضمير مستتر تقديره هو، والكاف ضمير متصل في محل نصب مفعول به",
+     "en": "past-tense verb; the subject is implied 'He', and the attached pronoun 'ka' is the direct object",
+     "word": "خلقك"
+    }
+   ]
+  },
+  {
+   "n": 38,
+   "ar": "لَّـٰكِنَّا۠ هُوَ ٱللَّهُ رَبِّی وَلَاۤ أُشۡرِكُ بِرَبِّیۤ أَحَدࣰا\n",
+   "en": "But as for me, He is Allah, my Lord, and I do not associate with my Lord anyone.",
+   "tafsirAr": "لكن أنا لا أقول بمقالتك الدالة على كفرك، وإنما أقول: المنعم المتفضل هو الله ربي وحده، ولا أشرك في عبادتي له أحدًا غيره.",
+   "tafsirEn": "But as for me, I do not say what your words of disbelief say; rather I say: the Bestower of favours is Allah, my Lord alone, and I do not associate anyone with Him in my worship.",
+   "meanings": [
+    {
+     "ar": "لكن أنا",
+     "en": "but I (i.e. 'but as for me')",
+     "w": "لكنا"
+    }
+   ],
+   "commands": [],
+   "irab": [
+    {
+     "ar": "ضمير فصل لا محل له من الإعراب",
+     "en": "separating pronoun (damir al-fasl), with no grammatical position",
+     "word": "هو"
+    },
+    {
+     "ar": "خبر مرفوع وعلامة رفعه الضمة",
+     "en": "predicate (khabar), nominative case",
+     "word": "الله"
+    },
+    {
+     "ar": "فعل مضارع مرفوع وعلامة رفعه الضمة، والفاعل ضمير مستتر تقديره أنا",
+     "en": "present-tense verb, nominative; the subject is the implied pronoun 'I'",
+     "word": "أشرك"
+    },
+    {
+     "ar": "مفعول به منصوب وعلامة نصبه الفتحة",
+     "en": "direct object, accusative case",
+     "word": "أحدا"
+    }
+   ]
+  },
+  {
+   "n": 39,
+   "ar": "وَلَوۡلَاۤ إِذۡ دَخَلۡتَ جَنَّتَكَ قُلۡتَ مَا شَاۤءَ ٱللَّهُ لَا قُوَّةَ إِلَّا بِٱللَّهِۚ إِن تَرَنِ أَنَا۠ أَقَلَّ مِنكَ مَالࣰا وَوَلَدࣰا\n",
+   "en": "And why did you, when you entered your garden, not say, 'What Allah willed [has occurred]; there is no power except in Allah '? Although you see me less than you in wealth and children,",
+   "tafsirAr": "وهلا حين دخَلْتَ حديقتك فأعجبتك حَمِدت الله، وقلت: هذا ما شاء الله لي، لا قوة لي على تحصيله إلا بالله. إن كنت تراني أقل منك مالا وأولادًا، فعسى ربي أن يعطيني أفضل من حديقتك، ويسلبك النعمة بكفرك، ويرسل على حديقتك عذابا من السماء، فتصبح أرضًا ملساء جرداء لا تثبت عليها قدم، ولا ينبت فيها نبات، أو يصير ماؤها الذي تُسقى منه غائرًا في الأرض، فلا تقدر على إخراجه.",
+   "tafsirEn": "Why, when you entered your garden and it impressed you, did you not praise Allah and say: 'This is what Allah has willed; I have no power to obtain it except through Allah'? Even if you see me as less than you in wealth and children, perhaps my Lord will give me better than your garden.",
+   "meanings": [],
+   "commands": [
+    {
+     "ar": "الأمر بقول ما شاء الله لا قوة إلا بالله عند رؤية النعمة",
+     "en": "When you see a blessing, say: 'What Allah wills; there is no power except through Allah'"
+    }
+   ],
+   "irab": [
+    {
+     "ar": "فعل ماض مبني على السكون لاتصاله بتاء الفاعل",
+     "en": "past-tense verb with the attached subject pronoun 'ta'",
+     "word": "دخلت"
+    },
+    {
+     "ar": "فعل ماض مبني على السكون، والتاء ضمير متصل في محل رفع فاعل",
+     "en": "past-tense verb; the attached pronoun 'ta' is the subject",
+     "word": "قلت"
+    },
+    {
+     "ar": "فعل ماض مبني على الفتح",
+     "en": "past-tense verb",
+     "word": "شاء"
+    },
+    {
+     "ar": "فاعل مرفوع وعلامة رفعه الضمة",
+     "en": "subject (fa'il), nominative case",
+     "word": "الله"
+    }
+   ]
+  },
+  {
+   "n": 40,
+   "ar": "فَعَسَىٰ رَبِّیۤ أَن یُؤۡتِیَنِ خَیۡرࣰا مِّن جَنَّتِكَ وَیُرۡسِلَ عَلَیۡهَا حُسۡبَانࣰا مِّنَ ٱلسَّمَاۤءِ فَتُصۡبِحَ صَعِیدࣰا زَلَقًا\n",
+   "en": "It may be that my Lord will give me [something] better than your garden and will send upon it a calamity from the sky, and it will become a smooth, dusty ground,",
+   "tafsirAr": "وهلا حين دخَلْتَ حديقتك فأعجبتك حَمِدت الله، وقلت: هذا ما شاء الله لي، لا قوة لي على تحصيله إلا بالله. إن كنت تراني أقل منك مالا وأولادًا، فعسى ربي أن يعطيني أفضل من حديقتك، ويسلبك النعمة بكفرك، ويرسل على حديقتك عذابا من السماء، فتصبح أرضًا ملساء جرداء لا تثبت عليها قدم، ولا ينبت فيها نبات، أو يصير ماؤها الذي تُسقى منه غائرًا في الأرض، فلا تقدر على إخراجه.",
+   "tafsirEn": "Perhaps my Lord will give me better than your garden, take away the blessing from you because of your disbelief, and send a punishment from the sky upon your garden, so that it becomes smooth, barren land on which no foot can stand and in which no plant grows.",
+   "meanings": [
+    {
+     "ar": "أرضا ملساء جرداء لا تثبت عليها قدم ولا تنبت شيئا",
+     "en": "smooth, slippery barren ground on which no foot stands firm and nothing grows",
+     "w": "صعيدا زلقا"
+    }
+   ],
+   "commands": [
+    {
+     "ar": "الشكر ونسبة النعمة لله، وحسن الظن به والرجاء",
+     "en": "Be grateful, attribute blessings to Allah, and hope in Him with good expectation"
+    }
+   ],
+   "irab": [
+    {
+     "ar": "فعل ماض ناقص جامد مبني على الفتح",
+     "en": "defective past-tense verb ('asa), expressing hope or expectation",
+     "word": "عسى"
+    },
+    {
+     "ar": "اسم «عسى» مرفوع وعلامة رفعه الضمة المقدرة، والياء ضمير متصل في محل جر بالإضافة",
+     "en": "subject (ism) of 'asa', nominative with an implied vowel; the attached pronoun is a possessive in the genitive",
+     "word": "ربي"
+    },
+    {
+     "ar": "فعل مضارع منصوب بـ«أن» وعلامة نصبه الفتحة الظاهرة على الياء",
+     "en": "present-tense verb in the subjunctive after 'an', accusative case",
+     "word": "يؤتين"
+    },
+    {
+     "ar": "مفعول به منصوب وعلامة نصبه الفتحة",
+     "en": "direct object, accusative case",
+     "word": "خيرا"
+    }
+   ]
+  },
+  {
+   "n": 41,
+   "ar": "أَوۡ یُصۡبِحَ مَاۤؤُهَا غَوۡرࣰا فَلَن تَسۡتَطِیعَ لَهُۥ طَلَبࣰا\n",
+   "en": "Or its water will become sunken [into the earth], so you would never be able to seek it.\"",
+   "tafsirAr": "وهلا حين دخَلْتَ حديقتك فأعجبتك حَمِدت الله، وقلت: هذا ما شاء الله لي، لا قوة لي على تحصيله إلا بالله. إن كنت تراني أقل منك مالا وأولادًا، فعسى ربي أن يعطيني أفضل من حديقتك، ويسلبك النعمة بكفرك، ويرسل على حديقتك عذابا من السماء، فتصبح أرضًا ملساء جرداء لا تثبت عليها قدم، ولا ينبت فيها نبات، أو يصير ماؤها الذي تُسقى منه غائرًا في الأرض، فلا تقدر على إخراجه.",
+   "tafsirEn": "Or its water that irrigates it may sink deep into the earth, so that you cannot bring it out.",
+   "meanings": [
+    {
+     "ar": "غائرا ذاهبا في الأرض",
+     "en": "sunk deep into the earth",
+     "w": "غورا"
+    }
+   ],
+   "commands": [],
+   "irab": [
+    {
+     "ar": "فعل مضارع ناقص منصوب وعلامة نصبه الفتحة",
+     "en": "defective present-tense verb (yasbahu), subjunctive, accusative case",
+     "word": "يصبح"
+    },
+    {
+     "ar": "اسم «يصبح» مرفوع وعلامة رفعه الضمة، والهاء ضمير متصل في محل جر بالإضافة",
+     "en": "subject (ism) of 'yasbahu', nominative; the attached pronoun is a possessive in the genitive",
+     "word": "ماؤها"
+    },
+    {
+     "ar": "خبر «يصبح» منصوب وعلامة نصبه الفتحة",
+     "en": "predicate (khabar) of 'yasbahu', accusative case",
+     "word": "غورا"
+    },
+    {
+     "ar": "فعل مضارع منصوب بـ«لن» وعلامة نصبه الفتحة",
+     "en": "present-tense verb in the subjunctive after 'lan', accusative case",
+     "word": "تستطيع"
+    }
+   ]
+  },
+  {
+   "n": 42,
+   "ar": "وَأُحِیطَ بِثَمَرِهِۦ فَأَصۡبَحَ یُقَلِّبُ كَفَّیۡهِ عَلَىٰ مَاۤ أَنفَقَ فِیهَا وَهِیَ خَاوِیَةٌ عَلَىٰ عُرُوشِهَا وَیَقُولُ یَـٰلَیۡتَنِی لَمۡ أُشۡرِكۡ بِرَبِّیۤ أَحَدࣰا\n",
+   "en": "And his fruits were encompassed [by ruin], so he began to turn his hands about [in dismay] over what he had spent on it, while it had collapsed upon its trellises, and said, \"Oh, I wish I had not associated with my Lord anyone.\"",
+   "tafsirAr": "وتحَقَّقَ ما قاله المؤمن، ووقع الدمار بالحديقة، فهلك كل ما فيها، فصار الكافر يُقَلِّب كفيه حسرةً وندامة على ما أنفق فيها، وهي خاوية قد سقط بعضها على بعض، ويقول: يا ليتني عرفت نِعَمَ الله وقدرته فلم أشرك به أحدًا. وهذا ندم منه حين لا ينفعه الندم.",
+   "tafsirEn": "What the believer said came true, and destruction befell the garden, so everything in it perished; the disbeliever began wringing his hands in grief and regret over what he had spent on it, while it had collapsed upon its trellises, saying: 'If only I had known Allah's favours and power and not associated anyone with Him!' — a regret that no longer benefits him.",
+   "meanings": [
+    {
+     "ar": "أهلكت أمواله وحديقته",
+     "en": "his fruits and garden were destroyed",
+     "w": "أحيط بثمره"
+    },
+    {
+     "ar": "ندامة وحسرة",
+     "en": "he wrung his hands in regret and sorrow",
+     "w": "يقلب كفيه"
+    },
+    {
+     "ar": "ساقطة جدرانها على سقوفها",
+     "en": "fallen down, its walls collapsed onto its roofs",
+     "w": "خاوية على عروشها"
+    }
+   ],
+   "commands": [
+    {
+     "ar": "النهي عن الشرك",
+     "en": "Do not associate any partner with your Lord"
+    }
+   ],
+   "irab": [
+    {
+     "ar": "فعل ماض مبني للمجهول مبني على الفتح",
+     "en": "passive past-tense verb",
+     "word": "أحيط"
+    },
+    {
+     "ar": "جار ومجرور، والهاء ضمير متصل في محل جر بالإضافة",
+     "en": "prepositional phrase; the attached pronoun is a possessive in the genitive",
+     "word": "بثمره"
+    },
+    {
+     "ar": "فعل ماض ناقص مبني على الفتح",
+     "en": "defective past-tense verb (asbaha), used to link subject and predicate",
+     "word": "أصبح"
+    },
+    {
+     "ar": "فعل مضارع مرفوع وعلامة رفعه الضمة، والفاعل ضمير مستتر تقديره هو",
+     "en": "present-tense verb, nominative; the subject is the implied pronoun 'he'",
+     "word": "يقلب"
+    }
+   ]
+  },
+  {
+   "n": 43,
+   "ar": "وَلَمۡ تَكُن لَّهُۥ فِئَةࣱ یَنصُرُونَهُۥ مِن دُونِ ٱللَّهِ وَمَا كَانَ مُنتَصِرًا\n",
+   "en": "And there was for him no company to aid him other than Allah, nor could he defend himself.",
+   "tafsirAr": "ولم تكن له جماعة ممن افتخر بهم يمنعونه مِن عقاب الله النازل به، وما كان ممتنعًا بنفسه وقوته.",
+   "tafsirEn": "He had no company of those he had boasted about to protect him from Allah's punishment that descended upon him, nor could he defend himself by his own strength.",
+   "meanings": [
+    {
+     "ar": "جماعة",
+     "en": "a group; a company",
+     "w": "فئة"
+    }
+   ],
+   "commands": [
+    {
+     "ar": "الاستنصار بالله وحده، فلا ناصر من دونه",
+     "en": "Seek victory and help from Allah alone — no company can help you besides Him"
+    }
+   ],
+   "irab": [
+    {
+     "ar": "فعل مضارع ناقص مجزوم بـ«لم» وعلامة جزمه السكون",
+     "en": "defective present-tense verb (takun), jussive after 'lam'",
+     "word": "تكن"
+    },
+    {
+     "ar": "اسم «تكن» مؤخر مرفوع وعلامة رفعه الضمة",
+     "en": "delayed subject (ism) of 'takun', nominative case",
+     "word": "فئة"
+    },
+    {
+     "ar": "فعل مضارع مرفوع وعلامة رفعه ثبوت النون، والواو ضمير متصل في محل رفع فاعل، والهاء ضمير متصل في محل نصب مفعول به",
+     "en": "present-tense verb, nominative (retained nun); 'waw' is the subject and 'ha' the direct object",
+     "word": "ينصرونه"
+    },
+    {
+     "ar": "خبر «كان» منصوب وعلامة نصبه الفتحة",
+     "en": "predicate (khabar) of 'kana', accusative case",
+     "word": "منتصرا"
+    }
+   ]
+  },
+  {
+   "n": 44,
+   "ar": "هُنَالِكَ ٱلۡوَلَـٰیَةُ لِلَّهِ ٱلۡحَقِّۚ هُوَ خَیۡرࣱ ثَوَابࣰا وَخَیۡرٌ عُقۡبࣰا\n",
+   "en": "There the authority is [completely] for Allah, the Truth. He is best in reward and best in outcome.",
+   "tafsirAr": "في مثل هذه الشدائد تكون الولاية والنصرة لله الحق، هو خير جزاءً، وخير عاقبة لمن تولاهم من عباده المؤمنين.",
+   "tafsirEn": "In such hardships, guardianship and support belong to Allah, the True; He is best in reward and best in outcome for the believing servants He takes under His care.",
+   "meanings": [
+    {
+     "ar": "عاقبة وجزاء",
+     "en": "outcome and reward",
+     "w": "عقبا"
+    }
+   ],
+   "commands": [],
+   "irab": [
+    {
+     "ar": "مبتدأ مؤخر مرفوع وعلامة رفعه الضمة",
+     "en": "delayed subject (mubtada'), nominative case",
+     "word": "الولاية"
+    },
+    {
+     "ar": "نعت مجرور وعلامة جره الكسرة",
+     "en": "adjective (na't) describing 'Allah', genitive case",
+     "word": "الحق"
+    },
+    {
+     "ar": "ضمير منفصل مبني في محل رفع مبتدأ",
+     "en": "separate pronoun, subject (mubtada'), nominative case",
+     "word": "هو"
+    },
+    {
+     "ar": "خبر مرفوع وعلامة رفعه الضمة",
+     "en": "predicate (khabar), nominative case",
+     "word": "خير"
+    }
+   ]
+  },
+  {
+   "n": 45,
+   "ar": "وَٱضۡرِبۡ لَهُم مَّثَلَ ٱلۡحَیَوٰةِ ٱلدُّنۡیَا كَمَاۤءٍ أَنزَلۡنَـٰهُ مِنَ ٱلسَّمَاۤءِ فَٱخۡتَلَطَ بِهِۦ نَبَاتُ ٱلۡأَرۡضِ فَأَصۡبَحَ هَشِیمࣰا تَذۡرُوهُ ٱلرِّیَـٰحُۗ وَكَانَ ٱللَّهُ عَلَىٰ كُلِّ شَیۡءࣲ مُّقۡتَدِرًا\n",
+   "en": "And present to them the example of the life of this world, [its being] like rain which We send down from the sky, and the vegetation of the earth mingles with it and [then] it becomes dry remnants, scattered by the winds. And Allah is ever, over all things, Perfect in Ability.",
+   "tafsirAr": "واضرب أيها الرسول للناس -وبخاصة ذوو الكِبْر منهم - صفة الدنيا التي اغترُّوا بها في بهجتها وسرعة زوالها، فهي كماء أنزله الله من السماء فخرج به النبات بإذنه، وصار مُخْضرًّا، وما هي إلا مدة يسيرة حتى صار هذا النبات يابسًا متكسرًا تنسفه الرياح إلى كل جهة. وكان الله على كل شيء مقتدرًا، أي: ذا قدرة عظيمة على كل شيء.",
+   "tafsirEn": "Give the people — especially the arrogant among them — a description of this worldly life they are deluded by, in its splendour and swift passing: it is like water Allah sends down from the sky, by which vegetation grows and becomes green, and after only a short time it becomes dry and brittle, scattered by the winds in every direction. And Allah is over all things fully able, possessed of immense power over everything.",
+   "meanings": [
+    {
+     "ar": "يابسا متكسرا",
+     "en": "dry, broken stubble",
+     "w": "هشيما"
+    },
+    {
+     "ar": "تنسفه وتفرقه إلى كل جهة",
+     "en": "the winds scatter it in every direction",
+     "w": "تذروه"
+    }
+   ],
+   "commands": [
+    {
+     "ar": "الاعتبار بزوال الدنيا",
+     "en": "Take heed of the fleeting nature of worldly life"
+    }
+   ],
+   "irab": [
+    {
+     "ar": "فعل أمر مبني على السكون، والفاعل ضمير مستتر تقديره أنت",
+     "en": "imperative verb; the subject is the implied pronoun 'you'",
+     "word": "اضرب"
+    },
+    {
+     "ar": "مفعول به منصوب وعلامة نصبه الفتحة",
+     "en": "direct object, accusative case",
+     "word": "مثل"
+    },
+    {
+     "ar": "مضاف إليه مجرور وعلامة جره الكسرة",
+     "en": "possessive (mudaf ilayh), genitive case",
+     "word": "الحياة"
+    },
+    {
+     "ar": "نعت مجرور وعلامة جره الكسرة المقدرة",
+     "en": "adjective (na't), genitive case with an implied vowel",
+     "word": "الدنيا"
+    }
+   ]
+  },
+  {
+   "n": 46,
+   "ar": "ٱلۡمَالُ وَٱلۡبَنُونَ زِینَةُ ٱلۡحَیَوٰةِ ٱلدُّنۡیَاۖ وَٱلۡبَـٰقِیَـٰتُ ٱلصَّـٰلِحَـٰتُ خَیۡرٌ عِندَ رَبِّكَ ثَوَابࣰا وَخَیۡرٌ أَمَلࣰا\n",
+   "en": "Wealth and children are [but] adornment of the worldly life. But the enduring good deeds are better to your Lord for reward and better for [one's] hope.",
+   "tafsirAr": "الأموال والأولاد جَمال وقوة في هذه الدنيا الفانية، والأعمال الصالحة -وبخاصة التسبيحُ والتحميد والتكبير والتهليل- أفضل أجرًا عند ربك من المال والبنين، وهذه الأعمال الصالحة أفضل ما يرجو الإنسان من الثواب عند ربه، فينال بها في الآخرة ما كان يأمُله في الدنيا.",
+   "tafsirEn": "Wealth and children are beauty and strength in this fleeting world, but righteous deeds — especially glorifying Allah, praising Him, declaring His greatness and His oneness — are better in reward with your Lord than wealth and children, and they are the best thing a person can hope for in reward from his Lord, through which he will attain in the Hereafter what he hoped for in this world.",
+   "meanings": [
+    {
+     "ar": "خير ما يرجى عند الله",
+     "en": "better in hope and expectation with Allah",
+     "w": "وخير أملا"
+    }
+   ],
+   "commands": [
+    {
+     "ar": "عدم الاغترار بالمال والبنين، والباقيات الصالحات خير",
+     "en": "Do not be deluded by wealth and children; the lasting righteous deeds are better"
+    }
+   ],
+   "irab": [
+    {
+     "ar": "مبتدأ مرفوع وعلامة رفعه الضمة",
+     "en": "subject (mubtada'), nominative case",
+     "word": "المال"
+    },
+    {
+     "ar": "معطوف على «المال» مرفوع وعلامة رفعه الواو لأنه ملحق بجمع المذكر السالم",
+     "en": "conjoined to 'al-mal', nominative with the plural ending 'waw'",
+     "word": "البنون"
+    },
+    {
+     "ar": "خبر مرفوع وعلامة رفعه الضمة",
+     "en": "predicate (khabar), nominative case",
+     "word": "زينة"
+    },
+    {
+     "ar": "خبر مرفوع وعلامة رفعه الضمة",
+     "en": "predicate (khabar) of 'al-baqiyat', nominative case",
+     "word": "خير"
+    }
+   ]
+  },
+  {
+   "n": 47,
+   "ar": "وَیَوۡمَ نُسَیِّرُ ٱلۡجِبَالَ وَتَرَى ٱلۡأَرۡضَ بَارِزَةࣰ وَحَشَرۡنَـٰهُمۡ فَلَمۡ نُغَادِرۡ مِنۡهُمۡ أَحَدࣰا\n",
+   "en": "And [warn of] the Day when We will remove the mountains and you will see the earth prominent, and We will gather them and not leave behind from them anyone.",
+   "tafsirAr": "واذكر لهم يوم نُزيل الجبال عن أماكنها، وتبصر الأرض ظاهرة، ليس عليها ما يسترها مما كان عليها من المخلوقات، وجمعنا الأولين والآخِرين لموقف الحساب، فلم نترك منهم أحدًا.",
+   "tafsirEn": "Remind them of the Day when We remove the mountains from their places and you see the earth exposed, with nothing covering it of what was upon it, and We gather the first and the last for the reckoning, leaving none of them behind.",
+   "meanings": [
+    {
+     "ar": "ظاهرة ليس عليها ما كان يسترها",
+     "en": "laid bare, with nothing covering it",
+     "w": "بارزة"
+    },
+    {
+     "ar": "جمعناهم",
+     "en": "We gathered them together",
+     "w": "حشرناهم"
+    }
+   ],
+   "commands": [],
+   "irab": [
+    {
+     "ar": "مفعول فيه ظرف زمان منصوب وعلامة نصبه الفتحة",
+     "en": "adverb of time (zarf), accusative case",
+     "word": "يوم"
+    },
+    {
+     "ar": "فعل مضارع مرفوع وعلامة رفعه الضمة، والفاعل ضمير مستتر تقديره نحن",
+     "en": "present-tense verb, nominative; the subject is the implied pronoun 'We'",
+     "word": "نسير"
+    },
+    {
+     "ar": "مفعول به منصوب وعلامة نصبه الفتحة",
+     "en": "direct object, accusative case",
+     "word": "الجبال"
+    },
+    {
+     "ar": "مفعول به منصوب وعلامة نصبه الفتحة",
+     "en": "direct object of the verb 'tara', accusative case",
+     "word": "الأرض"
+    }
+   ]
+  },
+  {
+   "n": 48,
+   "ar": "وَعُرِضُوا۟ عَلَىٰ رَبِّكَ صَفࣰّا لَّقَدۡ جِئۡتُمُونَا كَمَا خَلَقۡنَـٰكُمۡ أَوَّلَ مَرَّةِۭۚ بَلۡ زَعَمۡتُمۡ أَلَّن نَّجۡعَلَ لَكُم مَّوۡعِدࣰا\n",
+   "en": "And they will be presented before your Lord in rows, [and He will say], \"You have certainly come to Us just as We created you the first time. But you claimed that We would never make for you an appointment.\"",
+   "tafsirAr": "وعُرِضوا جميعًا على ربك مصطَفِّين لا يُحجب منهم أحد، لقد بعثناكم، وجئتم إلينا فرادى لا مال معكم ولا ولد، كما خلقناكم أول مرة، بل ظننتم أن لن نجعل لكم موعدًا نبعثكم فيه، ونجازيكم على أعمالكم.",
+   "tafsirEn": "They will all be presented before your Lord in rows, with none of them hidden; you have come to Us alone, with neither wealth nor children, just as We created you the first time — yet you claimed We would never appoint for you a time in which We would resurrect you and recompense you for your deeds.",
+   "meanings": [],
+   "commands": [],
+   "irab": [
+    {
+     "ar": "فعل ماض مبني للمجهول مبني على الضم، والواو ضمير متصل في محل رفع نائب فاعل",
+     "en": "passive past-tense verb; the attached pronoun 'waw' is the deputy subject",
+     "word": "عرضوا"
+    },
+    {
+     "ar": "حال منصوب وعلامة نصبه الفتحة",
+     "en": "circumstantial qualifier (hal), accusative case",
+     "word": "صفا"
+    },
+    {
+     "ar": "فعل ماض مبني على السكون، والتاء ضمير متصل في محل رفع فاعل، و«نا» ضمير متصل في محل نصب مفعول به",
+     "en": "past-tense verb; 'ta' is the subject and 'na' the direct object",
+     "word": "جئتمونا"
+    },
+    {
+     "ar": "مفعول به منصوب وعلامة نصبه الفتحة",
+     "en": "direct object, accusative case",
+     "word": "موعدا"
+    }
+   ]
+  },
+  {
+   "n": 49,
+   "ar": "وَوُضِعَ ٱلۡكِتَـٰبُ فَتَرَى ٱلۡمُجۡرِمِینَ مُشۡفِقِینَ مِمَّا فِیهِ وَیَقُولُونَ یَـٰوَیۡلَتَنَا مَالِ هَـٰذَا ٱلۡكِتَـٰبِ لَا یُغَادِرُ صَغِیرَةࣰ وَلَا كَبِیرَةً إِلَّاۤ أَحۡصَىٰهَاۚ وَوَجَدُوا۟ مَا عَمِلُوا۟ حَاضِرࣰاۗ وَلَا یَظۡلِمُ رَبُّكَ أَحَدࣰا\n",
+   "en": "And the record [of deeds] will be placed [open], and you will see the criminals fearful of that within it, and they will say, \"Oh, woe to us! What is this book that leaves nothing small or great except that it has enumerated it?\" And they will find what they did present [before them]. And your Lord does injustice to no one.",
+   "tafsirAr": "ووُضِع كتاب أعمال كل واحد في يمينه أو في شماله، فتبصر العصاة خائفين مما فيه بسبب ما قدموه من جرائمهم، ويقولون حين يعاينونه: يا هلاكنا! ما لهذا الكتاب لم يترك صغيرة مِن أفعالنا ولا كبيرة إلا أثبتها؟! ووجدوا كل ما عملوه في الدنيا حاضرًا مثبتًا. ولا يظلم ربك أحدًا مثقال ذرة، فلا يُنقَص طائع من ثوابه، ولا يُزاد عاص في عقابه.",
+   "tafsirEn": "The record of each person's deeds will be placed in his right hand or his left, and you will see the sinners fearful of what is in it because of the crimes they committed, saying as they behold it: 'Woe to us! What is this book that leaves neither a small deed nor a great one without recording it?' They will find all they did in this world present and recorded. Your Lord wrongs no one by even an atom's weight: no obedient person is reduced in his reward, and no sinner is increased in his punishment.",
+   "meanings": [],
+   "commands": [
+    {
+     "ar": "الإيمان بالحشر والحساب، وعدم استحقار الذنوب",
+     "en": "Believe in the gathering and the reckoning, and do not belittle any sin — the record omits nothing"
+    }
+   ],
+   "irab": [
+    {
+     "ar": "فعل ماض مبني للمجهول مبني على الفتح",
+     "en": "passive past-tense verb",
+     "word": "وضع"
+    },
+    {
+     "ar": "نائب فاعل مرفوع وعلامة رفعه الضمة",
+     "en": "deputy subject (na'ib al-fa'il), nominative case",
+     "word": "الكتاب"
+    },
+    {
+     "ar": "فعل مضارع مرفوع وعلامة رفعه الضمة المقدرة، والفاعل ضمير مستتر تقديره أنت",
+     "en": "present-tense verb, nominative with an implied vowel; the subject is the implied pronoun 'you'",
+     "word": "ترى"
+    },
+    {
+     "ar": "مفعول به منصوب وعلامة نصبه الياء لأنه جمع مذكر سالم",
+     "en": "direct object, accusative with the sound masculine plural ending 'ya'",
+     "word": "المجرمين"
+    }
+   ]
+  },
+  {
+   "n": 50,
+   "ar": "وَإِذۡ قُلۡنَا لِلۡمَلَـٰۤىِٕكَةِ ٱسۡجُدُوا۟ لِـَٔادَمَ فَسَجَدُوۤا۟ إِلَّاۤ إِبۡلِیسَ كَانَ مِنَ ٱلۡجِنِّ فَفَسَقَ عَنۡ أَمۡرِ رَبِّهِۦۤۗ أَفَتَتَّخِذُونَهُۥ وَذُرِّیَّتَهُۥۤ أَوۡلِیَاۤءَ مِن دُونِی وَهُمۡ لَكُمۡ عَدُوُّۢۚ بِئۡسَ لِلظَّـٰلِمِینَ بَدَلࣰا\n",
+   "en": "And [mention] when We said to the angels, \"Prostrate to Adam,\" and they prostrated, except for Iblees. He was of the jinn and departed from the command of his Lord. Then will you take him and his descendants as allies other than Me while they are enemies to you? Wretched it is for the wrongdoers as an exchange.",
+   "tafsirAr": "واذكر حين أمرنا الملائكة بالسجود لآدم، تحية له لا عبادة، وأمرنا إبليس بما أُمِروا به، فسجد الملائكة جميعًا، لكن إبليس الذي كان من الجن خرج عن طاعة ربه، ولم يسجد كِبرًا وحسدًا. أفتجعلونه -أيها الناس- وذريته أعوانًا لكم تطيعونهم وتتركون طاعتي، وهم ألد أعدائكم؟ قَبُحَتْ طاعة الظالمين للشيطان بدلا عن طاعة الرحمن.",
+   "tafsirEn": "Recall when We commanded the angels to prostrate to Adam as a greeting to him, not as worship — and Iblis was commanded as they were — so the angels all prostrated, but Iblis, who was of the jinn, departed from obedience to his Lord out of arrogance and envy and did not prostrate. Will you then take him and his offspring as allies whom you obey, abandoning obedience to Me, while they are your worst enemies? Evil is the obedience of the wrongdoers to Satan in place of obedience to the Most Merciful.",
+   "meanings": [
+    {
+     "ar": "فخرج عن طاعة ربه",
+     "en": "he rebelled; he departed from obedience to his Lord",
+     "w": "فسق"
+    }
+   ],
+   "commands": [
+    {
+     "ar": "النهي عن اتخاذ الشيطان وذريته أولياء من دون الله وهم لكم عدو",
+     "en": "Do not take Satan and his offspring as allies besides Allah — they are your enemy"
+    }
+   ],
+   "irab": [
+    {
+     "ar": "فعل ماض مبني على السكون، و«نا» ضمير متصل في محل رفع فاعل",
+     "en": "past-tense verb; the attached pronoun 'na' is the subject",
+     "word": "قلنا"
+    },
+    {
+     "ar": "جار ومجرور",
+     "en": "prepositional phrase, genitive case",
+     "word": "للملائكة"
+    },
+    {
+     "ar": "فعل أمر مبني على حذف النون، والواو ضمير متصل في محل رفع فاعل",
+     "en": "imperative verb with the nun dropped; the attached pronoun 'waw' is the subject",
+     "word": "اسجدوا"
+    },
+    {
+     "ar": "فعل ماض مبني على الضم، والواو ضمير متصل في محل رفع فاعل",
+     "en": "past-tense verb; the attached pronoun 'waw' is the subject",
+     "word": "سجدوا"
+    }
+   ]
+  },
+  {
+   "n": 51,
+   "ar": "۞ مَّاۤ أَشۡهَدتُّهُمۡ خَلۡقَ ٱلسَّمَـٰوَ ٰ⁠تِ وَٱلۡأَرۡضِ وَلَا خَلۡقَ أَنفُسِهِمۡ وَمَا كُنتُ مُتَّخِذَ ٱلۡمُضِلِّینَ عَضُدࣰا\n",
+   "en": "I did not make them witness to the creation of the heavens and the earth or to the creation of themselves, and I would not have taken the misguiders as assistants.",
+   "tafsirAr": "ما أحضرتُ إبليس وذريته -الذين أطعتموهم- خَلْقَ السموات والأرض، فأستعين بهم على خلقهما، ولا أشهدتُ بعضهم على خَلْق بعض، بل تفردتُ بخلق جميع ذلك، بغير معين ولا ظهير، وما كنت متخذ المضلِّين من الشياطين وغيرهم أعوانًا. فكيف تصرفون إليهم حقي، وتتخذونهم أولياء من دوني، وأنا خالق كل شيء؟",
+   "tafsirEn": "I did not bring Iblis and his offspring — whom you obeyed — to witness the creation of the heavens and the earth to seek their help in creating them, nor did I make some of them witness the creation of others; rather, I alone created all of that without helper or supporter, and I would not take the misguiders, from the devils and others, as assistants. So how can you turn My right to them and take them as allies besides Me, when I am the Creator of all things?",
+   "meanings": [],
+   "commands": [],
+   "irab": [
+    {
+     "ar": "حرف نفي لا محل له من الإعراب",
+     "en": "particle of negation, with no grammatical position",
+     "word": "ما"
+    },
+    {
+     "ar": "فعل ماض مبني على السكون، والتاء ضمير متصل في محل رفع فاعل، والهاء ضمير متصل في محل نصب مفعول به أول، والميم للجمع",
+     "en": "past-tense verb; 'ta' is the subject and 'hum' the first object",
+     "word": "أشهدتهم"
+    },
+    {
+     "ar": "مفعول به ثان منصوب وعلامة نصبه الفتحة",
+     "en": "second object, accusative case",
+     "word": "خلق"
+    },
+    {
+     "ar": "مضاف إليه مجرور وعلامة جره الكسرة",
+     "en": "possessive (mudaf ilayh), genitive case",
+     "word": "السماوات"
+    }
+   ]
+  },
+  {
+   "n": 52,
+   "ar": "وَیَوۡمَ یَقُولُ نَادُوا۟ شُرَكَاۤءِیَ ٱلَّذِینَ زَعَمۡتُمۡ فَدَعَوۡهُمۡ فَلَمۡ یَسۡتَجِیبُوا۟ لَهُمۡ وَجَعَلۡنَا بَیۡنَهُم مَّوۡبِقࣰا\n",
+   "en": "And [warn of] the Day when He will say, \"Call 'My partners' whom you claimed,\" and they will invoke them, but they will not respond to them. And We will put between them [a valley of] destruction.",
+   "tafsirAr": "واذكر لهم إذ يقول الله للمشركين يوم القيامة: نادوا شركائي الذين كنتم تزعمون أنهم شركاء لي في العبادة؛ لينصروكم اليوم مني، فاستغاثوا بهم فلم يغيثوهم، وجعلنا بين العابدين والمعبودين مهلكًا في جهنم يهلكون فيه جميعًا.",
+   "tafsirEn": "Remind them of when Allah will say to the polytheists on the Day of Resurrection: 'Call upon My partners whom you claimed to be partners with Me in worship, that they may help you today against Me'; so they will call upon them, but they will not answer them, and We will place between the worshippers and the worshipped a place of destruction in Hell in which they will all perish.",
+   "meanings": [
+    {
+     "ar": "مهلكا في جهنم يهلكون فيه جميعا",
+     "en": "a place of destruction in Hell where they all perish",
+     "w": "موبقا"
+    }
+   ],
+   "commands": [],
+   "irab": [
+    {
+     "ar": "مفعول فيه ظرف زمان منصوب وعلامة نصبه الفتحة",
+     "en": "adverb of time (zarf), accusative case",
+     "word": "يوم"
+    },
+    {
+     "ar": "فعل مضارع مرفوع وعلامة رفعه الضمة، والفاعل ضمير مستتر تقديره هو",
+     "en": "present-tense verb, nominative; the subject is the implied pronoun 'He'",
+     "word": "يقول"
+    },
+    {
+     "ar": "فعل أمر مبني على حذف النون، والواو ضمير متصل في محل رفع فاعل",
+     "en": "imperative verb with the nun dropped; the attached pronoun 'waw' is the subject",
+     "word": "نادوا"
+    },
+    {
+     "ar": "مفعول به منصوب وعلامة نصبه الفتحة المقدرة، والياء ضمير متصل في محل جر بالإضافة",
+     "en": "direct object, accusative with an implied vowel; the attached pronoun is a possessive in the genitive",
+     "word": "شركائي"
+    }
+   ]
+  },
+  {
+   "n": 53,
+   "ar": "وَرَءَا ٱلۡمُجۡرِمُونَ ٱلنَّارَ فَظَنُّوۤا۟ أَنَّهُم مُّوَاقِعُوهَا وَلَمۡ یَجِدُوا۟ عَنۡهَا مَصۡرِفࣰا\n",
+   "en": "And the criminals will see the Fire and will be certain that they are to fall therein. And they will not find from it a way elsewhere.",
+   "tafsirAr": "وشاهد المجرمون النار، فأيقنوا أنهم واقعون فيها لا محالة، ولم يجدوا عنها معدلا للانصراف عنها إلى غيرها.",
+   "tafsirEn": "The criminals will see the Fire and be certain that they are falling into it without escape, and they will find no way to turn away from it to anything else.",
+   "meanings": [
+    {
+     "ar": "مكانا ينصرفون إليه وملجأ غيرها",
+     "en": "a place to turn away to; an escape from it",
+     "w": "مصرفا"
+    }
+   ],
+   "commands": [],
+   "irab": [
+    {
+     "ar": "فعل ماض مبني على الفتح المقدر، والفاعل ضمير مستتر تقديره هو",
+     "en": "past-tense verb with an implied vowel; the subject is the implied pronoun 'he'",
+     "word": "رأى"
+    },
+    {
+     "ar": "فاعل مرفوع وعلامة رفعه الواو لأنه جمع مذكر سالم",
+     "en": "subject (fa'il), nominative with the sound masculine plural ending 'waw'",
+     "word": "المجرمون"
+    },
+    {
+     "ar": "مفعول به منصوب وعلامة نصبه الفتحة",
+     "en": "direct object, accusative case",
+     "word": "النار"
+    },
+    {
+     "ar": "فعل ماض مبني على الضم، والواو ضمير متصل في محل رفع فاعل",
+     "en": "past-tense verb; the attached pronoun 'waw' is the subject",
+     "word": "ظنوا"
+    }
+   ]
+  },
+  {
+   "n": 54,
+   "ar": "وَلَقَدۡ صَرَّفۡنَا فِی هَـٰذَا ٱلۡقُرۡءَانِ لِلنَّاسِ مِن كُلِّ مَثَلࣲۚ وَكَانَ ٱلۡإِنسَـٰنُ أَكۡثَرَ شَیۡءࣲ جَدَلࣰا\n",
+   "en": "And We have certainly diversified in this Qur'an for the people from every [kind of] example; but man has ever been, most of anything, [prone to] dispute.",
+   "tafsirAr": "ولقد وضَّحنا ونوَّعنا في هذا القرآن للناس أنواعًا كثيرة من الأمثال؛ ليتعظوا بها ويؤمنوا. وكان الإنسان أكثر المخلوقات خصومة وجدلا.",
+   "tafsirEn": "We have indeed made clear and varied in this Qur'an for people many kinds of parables, that they may take heed and believe; yet man is the most argumentative and disputatious of all creatures.",
+   "meanings": [
+    {
+     "ar": "وضحنا ونوعنا الأمثال",
+     "en": "We explained and varied the examples",
+     "w": "صرفنا"
+    }
+   ],
+   "commands": [
+    {
+     "ar": "النظر والتأمل في أمثال القرآن",
+     "en": "Reflect on the parables of the Quran"
+    }
+   ],
+   "irab": [
+    {
+     "ar": "فعل ماض مبني على السكون، و«نا» ضمير متصل في محل رفع فاعل",
+     "en": "past-tense verb; the attached pronoun 'na' is the subject",
+     "word": "صرفنا"
+    },
+    {
+     "ar": "اسم مجرور بـ«في» وعلامة جره الكسرة",
+     "en": "genitive noun after the preposition 'fi'",
+     "word": "القرآن"
+    },
+    {
+     "ar": "اسم «كان» مرفوع وعلامة رفعه الضمة",
+     "en": "subject (ism) of 'kana', nominative case",
+     "word": "الإنسان"
+    },
+    {
+     "ar": "تمييز منصوب وعلامة نصبه الفتحة",
+     "en": "specification (tamyiz), accusative case",
+     "word": "جدلا"
+    }
+   ]
+  },
+  {
+   "n": 55,
+   "ar": "وَمَا مَنَعَ ٱلنَّاسَ أَن یُؤۡمِنُوۤا۟ إِذۡ جَاۤءَهُمُ ٱلۡهُدَىٰ وَیَسۡتَغۡفِرُوا۟ رَبَّهُمۡ إِلَّاۤ أَن تَأۡتِیَهُمۡ سُنَّةُ ٱلۡأَوَّلِینَ أَوۡ یَأۡتِیَهُمُ ٱلۡعَذَابُ قُبُلࣰا\n",
+   "en": "And nothing has prevented the people from believing when guidance came to them and from asking forgiveness of their Lord except that there [must] befall them the [accustomed] precedent of the former peoples or that the punishment should come [directly] before them.",
+   "tafsirAr": "وما منع الناس من الإيمان -حين جاءهم الرسول محمد صلى الله عليه وسلم ومعه القرآن-، واستغفار ربهم طالبين عفوه عنهم، إلا تحدِّيهم للرسول، وطلبهم أن تصيبهم سنة الله في إهلاك السابقين عليهم، أو يصيبهم عذاب الله عِيانًا.",
+   "tafsirEn": "Nothing prevented people from believing when the Messenger Muhammad (peace be upon him) came to them with the Qur'an, and from seeking their Lord's forgiveness, except their challenging the Messenger and demanding that Allah's way of destroying the former peoples should befall them, or that Allah's punishment should come upon them directly before their eyes.",
+   "meanings": [
+    {
+     "ar": "ما جرى على المكذبين قبلهم من الهلاك",
+     "en": "what befell the deniers before them — destruction",
+     "w": "سنة الأولين"
+    },
+    {
+     "ar": "عيانا مواجهة",
+     "en": "face to face; directly before them",
+     "w": "قبلا"
+    }
+   ],
+   "commands": [],
+   "irab": [
+    {
+     "ar": "فعل ماض مبني على الفتح",
+     "en": "past-tense verb",
+     "word": "منع"
+    },
+    {
+     "ar": "مفعول به منصوب وعلامة نصبه الفتحة",
+     "en": "direct object, accusative case",
+     "word": "الناس"
+    },
+    {
+     "ar": "فعل مضارع منصوب بـ«أن» وعلامة نصبه حذف النون، والواو ضمير متصل في محل رفع فاعل",
+     "en": "present-tense verb in the subjunctive after 'an', with the nun dropped; the attached pronoun 'waw' is the subject",
+     "word": "يؤمنوا"
+    },
+    {
+     "ar": "فاعل مرفوع وعلامة رفعه الضمة المقدرة",
+     "en": "subject (fa'il), nominative case with an implied vowel",
+     "word": "الهدى"
+    }
+   ]
+  },
+  {
+   "n": 56,
+   "ar": "وَمَا نُرۡسِلُ ٱلۡمُرۡسَلِینَ إِلَّا مُبَشِّرِینَ وَمُنذِرِینَۚ وَیُجَـٰدِلُ ٱلَّذِینَ كَفَرُوا۟ بِٱلۡبَـٰطِلِ لِیُدۡحِضُوا۟ بِهِ ٱلۡحَقَّۖ وَٱتَّخَذُوۤا۟ ءَایَـٰتِی وَمَاۤ أُنذِرُوا۟ هُزُوࣰا\n",
+   "en": "And We send not the messengers except as bringers of good tidings and warners. And those who disbelieve dispute by [using] falsehood to [attempt to] invalidate thereby the truth and have taken My verses, and that of which they are warned, in ridicule.",
+   "tafsirAr": "وما نبعث الرسل إلى الناس إلا ليكونوا مبشرين بالجنة لأهل الإيمان والعمل الصالح، ومخوِّفين بالنار لأهل الكفر والعصيان، ومع وضوح الحق يخاصم الذين كفروا رسلهم بالباطل تعنتًا؛ ليزيلوا بباطلهم الحق الذي جاءهم به الرسول، واتخذوا كتابي وحججي وما خُوّفوا به من العذاب سخرية واستهزاء.",
+   "tafsirEn": "We send the messengers only as bearers of glad tidings of Paradise for the believers who do righteous deeds, and as warners of the Fire for the disbelievers and the disobedient; yet despite the clarity of the truth, the disbelievers argue against their messengers with falsehood out of obstinacy, seeking to remove the truth with it, and they take My Book, My proofs, and what they were warned of regarding punishment as mockery.",
+   "meanings": [
+    {
+     "ar": "ليزيلوا ويبطلوا به الحق",
+     "en": "to refute and nullify the truth with it",
+     "w": "ليدحضوا"
+    }
+   ],
+   "commands": [
+    {
+     "ar": "النهي عن الجدال بالباطل لدحض الحق، والنهي عن الاستهزاء بآيات الله",
+     "en": "Do not argue with falsehood to refute the truth, and do not mock Allah's signs"
+    }
+   ],
+   "irab": [
+    {
+     "word": "المرسلين",
+     "ar": "مفعول به منصوب وعلامة نصبه الياء",
+     "en": "direct object, accusative case (marked by ya)"
+    },
+    {
+     "word": "مبشرين",
+     "ar": "حال منصوبة وعلامة نصبها الياء",
+     "en": "circumstantial phrase (hal), accusative case"
+    },
+    {
+     "word": "الحق",
+     "ar": "مفعول به منصوب",
+     "en": "direct object, accusative case"
+    },
+    {
+     "word": "هزوا",
+     "ar": "مفعول به ثان منصوب",
+     "en": "second object of 'took', accusative case"
+    }
+   ]
+  },
+  {
+   "n": 57,
+   "ar": "وَمَنۡ أَظۡلَمُ مِمَّن ذُكِّرَ بِـَٔایَـٰتِ رَبِّهِۦ فَأَعۡرَضَ عَنۡهَا وَنَسِیَ مَا قَدَّمَتۡ یَدَاهُۚ إِنَّا جَعَلۡنَا عَلَىٰ قُلُوبِهِمۡ أَكِنَّةً أَن یَفۡقَهُوهُ وَفِیۤ ءَاذَانِهِمۡ وَقۡرࣰاۖ وَإِن تَدۡعُهُمۡ إِلَى ٱلۡهُدَىٰ فَلَن یَهۡتَدُوۤا۟ إِذًا أَبَدࣰا\n",
+   "en": "And who is more unjust than one who is reminded of the verses of his Lord but turns away from them and forgets what his hands have put forth? Indeed, We have placed over their hearts coverings, lest they understand it, and in their ears deafness. And if you invite them to guidance - they will never be guided, then - ever.",
+   "tafsirAr": "ولا أحد أشد ظلمًا ممن وُعِظ بآيات ربه الواضحة، فانصرف عنها إلى باطله، ونسي ما قدَّمته يداه من الأفعال القبيحة فلم يرجع عنها، إنَّا جعلنا على قلوبهم أغطية، فلم يفهموا القرآن، ولم يدركوا ما فيه من الخير، وجعلنا في آذانهم ما يشبه الصمم، فلم يسمعوه ولم ينتفعوا به، وإن تَدْعُهم إلى الإيمان فلن يستجيبوا لك، ولن يهتدوا إليه أبدًا.",
+   "tafsirEn": "No one is more unjust than one who is admonished by the clear verses of his Lord yet turns away from them to falsehood and forgets the evil deeds his hands have sent forth without repenting; We placed coverings over their hearts so they did not understand the Qur'an or perceive the good in it, and in their ears something like deafness so they did not hear it or benefit from it, and if you call them to faith they will never respond or be guided to it, ever.",
+   "meanings": [
+    {
+     "ar": "صمما وثقلا في السمع",
+     "en": "deafness and heaviness in hearing",
+     "w": "وقرا"
+    },
+    {
+     "ar": "أغطية على القلوب",
+     "en": "coverings over their hearts",
+     "w": "أكنة"
+    }
+   ],
+   "commands": [
+    {
+     "ar": "التذكر حين التذكير وعدم الإعراض مهما كان السبب",
+     "en": "When reminded of your Lord's verses, remember — do not turn away, whatever the reason"
+    }
+   ],
+   "irab": [
+    {
+     "word": "أظلم",
+     "ar": "خبر مرفوع",
+     "en": "predicate (khabar), nominative case"
+    },
+    {
+     "word": "آيات",
+     "ar": "اسم مجرور بالباء",
+     "en": "noun after the preposition 'bi', genitive case"
+    },
+    {
+     "word": "أكنة",
+     "ar": "مفعول به منصوب",
+     "en": "direct object, accusative case"
+    },
+    {
+     "word": "أبدا",
+     "ar": "ظرف زمان منصوب",
+     "en": "adverb of time, accusative case"
+    }
+   ]
+  },
+  {
+   "n": 58,
+   "ar": "وَرَبُّكَ ٱلۡغَفُورُ ذُو ٱلرَّحۡمَةِۖ لَوۡ یُؤَاخِذُهُم بِمَا كَسَبُوا۟ لَعَجَّلَ لَهُمُ ٱلۡعَذَابَۚ بَل لَّهُم مَّوۡعِدࣱ لَّن یَجِدُوا۟ مِن دُونِهِۦ مَوۡىِٕلࣰا\n",
+   "en": "And your Lord is the Forgiving, full of mercy. If He were to impose blame upon them for what they earned, He would have hastened for them the punishment. Rather, for them is an appointment from which they will never find an escape.",
+   "tafsirAr": "وربك الغفور لذنوب عباده إذا تابوا، ذو الرحمة بهم، لو يعاقب هؤلاء المعرضين عن آياته بما كسبوا من الذنوب والآثام لعجَّل لهم العذاب، ولكنه تعالى حليم لا يعجل بالعقوبة، بل لهم موعد يجازون فيه بأعمالهم، لا مندوحة لهم عنه ولا محيد.",
+   "tafsirEn": "Your Lord is Forgiving of the sins of His servants when they repent, and Merciful toward them; if He were to punish those who turn away from His verses for the sins and misdeeds they have earned, He would hasten the punishment for them, but He is Forbearing and does not hasten it — rather, they have an appointed time when they will be recompensed for their deeds, from which they have no escape or evasion.",
+   "meanings": [
+    {
+     "ar": "ملجأ ومخلصا",
+     "en": "a refuge and a place of escape",
+     "w": "موئلا"
+    }
+   ],
+   "commands": [],
+   "irab": [
+    {
+     "word": "ربك",
+     "ar": "مبتدأ مرفوع",
+     "en": "subject (mubtada'), nominative case"
+    },
+    {
+     "word": "الغفور",
+     "ar": "خبر مرفوع",
+     "en": "predicate (khabar), nominative case"
+    },
+    {
+     "word": "العذاب",
+     "ar": "مفعول به منصوب",
+     "en": "direct object, accusative case"
+    },
+    {
+     "word": "موعد",
+     "ar": "مبتدأ مؤخر مرفوع",
+     "en": "delayed subject, nominative case"
+    }
+   ]
+  },
+  {
+   "n": 59,
+   "ar": "وَتِلۡكَ ٱلۡقُرَىٰۤ أَهۡلَكۡنَـٰهُمۡ لَمَّا ظَلَمُوا۟ وَجَعَلۡنَا لِمَهۡلِكِهِم مَّوۡعِدࣰا\n",
+   "en": "And those cities - We destroyed them when they wronged, and We made for their destruction an appointed time.",
+   "tafsirAr": "وتلك القرى القريبة منكم -كقرى قوم هود وصالح ولوط وشعيب- أهلكناها حين ظلم أهلها بالكفر، وجعلنا لهلاكهم ميقاتًا وأجلا حين بلغوه جاءهم العذاب فأهلكهم الله به.",
+   "tafsirEn": "Those towns near you — such as the towns of the people of Hud, Salih, Lot and Shu'ayb — We destroyed them when their people wronged by disbelief, and We set for their destruction a fixed time and term, and when it came the punishment reached them and Allah destroyed them with it.",
+   "meanings": [],
+   "commands": [
+    {
+     "ar": "الاعتبار بهلاك القرى الظالمة",
+     "en": "Take heed of the towns destroyed for their wrongdoing"
+    }
+   ],
+   "irab": [
+    {
+     "word": "تلك",
+     "ar": "اسم إشارة مبني في محل رفع مبتدأ",
+     "en": "demonstrative pronoun, subject in nominative position"
+    },
+    {
+     "word": "القرى",
+     "ar": "بدل مرفوع",
+     "en": "appositive (badal), nominative case"
+    },
+    {
+     "word": "موعدا",
+     "ar": "مفعول به منصوب",
+     "en": "direct object, accusative case"
+    }
+   ]
+  },
+  {
+   "n": 60,
+   "ar": "وَإِذۡ قَالَ مُوسَىٰ لِفَتَىٰهُ لَاۤ أَبۡرَحُ حَتَّىٰۤ أَبۡلُغَ مَجۡمَعَ ٱلۡبَحۡرَیۡنِ أَوۡ أَمۡضِیَ حُقُبࣰا\n",
+   "en": "And [mention] when Moses said to his servant, \"I will not cease [traveling] until I reach the junction of the two seas or continue for a long period.\"",
+   "tafsirAr": "واذكر حين قال موسى لخادمه يوشع بن نون: لا أزال أتابع السير حتى أصل إلى ملتقى البحرين، أو أسير زمنًا طويلا حتى أصل إلى العبد الصالح؛ لأتعلم منه ما ليس عندي من العلم.",
+   "tafsirEn": "And mention when Moses said to his servant Joshua son of Nun: 'I will keep travelling until I reach the meeting-place of the two seas, or travel a long time until I reach the righteous servant, to learn from him knowledge I do not have.'",
+   "meanings": [
+    {
+     "ar": "يوشع بن نون عليه السلام",
+     "en": "his young companion, Yusha' ibn Nun (Joshua), peace be upon him",
+     "w": "فتاه"
+    },
+    {
+     "ar": "لا أزال أتابع المسير حتى أبلغ",
+     "en": "I will not stop travelling until I reach",
+     "w": "لا أبرح"
+    },
+    {
+     "ar": "ملتقى البحرين",
+     "en": "the junction of the two seas",
+     "w": "مجمع"
+    },
+    {
+     "ar": "زمنا طويلا",
+     "en": "a long time; ages",
+     "w": "حقبا"
+    }
+   ],
+   "commands": [
+    {
+     "ar": "طلب العلم والرحلة في طلبه، والصبر عليه",
+     "en": "Seek knowledge, travel for it, and be patient with it"
+    }
+   ],
+   "irab": [
+    {
+     "word": "موسى",
+     "ar": "فاعل مرفوع وعلامة رفعه الضمة المقدرة",
+     "en": "subject (fa'il), nominative case (estimated damma)"
+    },
+    {
+     "word": "فتاه",
+     "ar": "اسم مجرور باللام",
+     "en": "noun after the preposition 'li', genitive case"
+    },
+    {
+     "word": "مجمع",
+     "ar": "مفعول به منصوب",
+     "en": "direct object, accusative case"
+    },
+    {
+     "word": "حقبا",
+     "ar": "ظرف زمان منصوب",
+     "en": "adverb of time, accusative case"
+    }
+   ]
+  },
+  {
+   "n": 61,
+   "ar": "فَلَمَّا بَلَغَا مَجۡمَعَ بَیۡنِهِمَا نَسِیَا حُوتَهُمَا فَٱتَّخَذَ سَبِیلَهُۥ فِی ٱلۡبَحۡرِ سَرَبࣰا\n",
+   "en": "But when they reached the junction between them, they forgot their fish, and it took its course into the sea, slipping away.",
+   "tafsirAr": "وجَدَّا في السَّيْر، فلما وصلا ملتقى البحرين جلسا عند صخرة، ونسيا حوتهما الذي أُمر موسى بأخذه معه قوتًا لهما، وحمله يوشع في مِكْتَل، فإذا الحوت يصبح حيًّا وينحدر في البحر، ويتخذ له فيه طريقًا مفتوحًا.",
+   "tafsirEn": "They pressed on in their journey, and when they reached the meeting-place of the two seas they sat by a rock and forgot their fish, which Moses had been commanded to take with him as provision for them and which Joshua carried in a basket; then the fish came back to life and slipped down into the sea, taking an open path through it.",
+   "meanings": [
+    {
+     "ar": "طريقا مفتوحا في الماء",
+     "en": "a path opened up through the water",
+     "w": "سربا"
+    }
+   ],
+   "commands": [],
+   "irab": [
+    {
+     "word": "بلغا",
+     "ar": "فعل ماض مبني على الفتح والألف فاعل",
+     "en": "past-tense verb with the dual alif as subject"
+    },
+    {
+     "word": "مجمع",
+     "ar": "مفعول به منصوب",
+     "en": "direct object, accusative case"
+    },
+    {
+     "word": "حوتهما",
+     "ar": "مفعول به منصوب",
+     "en": "direct object, accusative case"
+    },
+    {
+     "word": "سربا",
+     "ar": "حال منصوبة",
+     "en": "circumstantial phrase (hal), accusative case"
+    }
+   ]
+  },
+  {
+   "n": 62,
+   "ar": "فَلَمَّا جَاوَزَا قَالَ لِفَتَىٰهُ ءَاتِنَا غَدَاۤءَنَا لَقَدۡ لَقِینَا مِن سَفَرِنَا هَـٰذَا نَصَبࣰا\n",
+   "en": "So when they had passed beyond it, [Moses] said to his boy, \"Bring us our morning meal. We have certainly suffered in this, our journey, [much] fatigue.\"",
+   "tafsirAr": "فلما فارقا المكان الذي نسيا فيه الحوت وشعر موسى بالجوع، قال لخادمه: أحضر إلينا غداءنا، لقد لقينا من سفرنا هذا تعبًا.",
+   "tafsirEn": "When they had left the place where they forgot the fish and Moses felt hungry, he said to his servant: 'Bring us our lunch; we have certainly met with weariness in this journey of ours.'",
+   "meanings": [],
+   "commands": [],
+   "irab": [
+    {
+     "word": "جاوزا",
+     "ar": "فعل ماض مبني على الفتح والألف فاعل",
+     "en": "past-tense verb with the dual alif as subject"
+    },
+    {
+     "word": "غداءنا",
+     "ar": "مفعول به منصوب",
+     "en": "direct object, accusative case"
+    },
+    {
+     "word": "نصبا",
+     "ar": "مفعول به منصوب",
+     "en": "direct object, accusative case"
+    },
+    {
+     "word": "هذا",
+     "ar": "اسم إشارة مبني في محل جر نعت",
+     "en": "demonstrative pronoun, adjective in genitive position"
+    }
+   ]
+  },
+  {
+   "n": 63,
+   "ar": "قَالَ أَرَءَیۡتَ إِذۡ أَوَیۡنَاۤ إِلَى ٱلصَّخۡرَةِ فَإِنِّی نَسِیتُ ٱلۡحُوتَ وَمَاۤ أَنسَىٰنِیهُ إِلَّا ٱلشَّیۡطَـٰنُ أَنۡ أَذۡكُرَهُۥۚ وَٱتَّخَذَ سَبِیلَهُۥ فِی ٱلۡبَحۡرِ عَجَبࣰا\n",
+   "en": "He said, \"Did you see when we retired to the rock? Indeed, I forgot [there] the fish. And none made me forget it except Satan - that I should mention it. And it took its course into the sea amazingly\".",
+   "tafsirAr": "قال له خادمه: أتذكر حين لجأنا إلى الصخرة التي استرحنا عندها؟ فإني نسيت أن أخبرك ما كان من الحوت، وما أنساني أن أذكر ذلك لك إلا الشيطان، فإن الحوت الميت دبَّتْ فيه الحياة، وقفز في البحر، واتخذ له فيه طريقًا، وكان أمره مما يُعْجَبُ منه.",
+   "tafsirEn": "His servant said to him: 'Do you remember when we took refuge at the rock where we rested? I forgot to tell you what happened to the fish; nothing made me forget to mention it to you except Satan. The dead fish came back to life, leapt into the sea, took a path through it, and its affair was something to be marvelled at.'",
+   "meanings": [
+    {
+     "ar": "أخبرني، هل تذكر",
+     "en": "tell me — do you remember",
+     "w": "أرأيت"
+    }
+   ],
+   "commands": [],
+   "irab": [
+    {
+     "word": "نسيت",
+     "ar": "فعل ماض مبني على السكون والتاء فاعل",
+     "en": "past-tense verb with the first-person ta as subject"
+    },
+    {
+     "word": "الحوت",
+     "ar": "مفعول به منصوب",
+     "en": "direct object, accusative case"
+    },
+    {
+     "word": "الشيطان",
+     "ar": "فاعل مرفوع",
+     "en": "subject (fa'il), nominative case"
+    },
+    {
+     "word": "عجبا",
+     "ar": "حال منصوبة",
+     "en": "circumstantial phrase (hal), accusative case"
+    }
+   ]
+  },
+  {
+   "n": 64,
+   "ar": "قَالَ ذَ ٰ⁠لِكَ مَا كُنَّا نَبۡغِۚ فَٱرۡتَدَّا عَلَىٰۤ ءَاثَارِهِمَا قَصَصࣰا\n",
+   "en": "[Moses] said, \"That is what we were seeking.\" So they returned, following their footprints.",
+   "tafsirAr": "قال موسى: ما حصل هو ما كنا نطلبه، فإنه علامة لي على مكان العبد الصالح، فرجعا يقصان آثار مشيهما حتى انتهيا إلى الصخرة.",
+   "tafsirEn": "Moses said: 'What happened is what we were seeking, for it is a sign for me of the place of the righteous servant.' So they returned, tracing back their footsteps until they reached the rock.",
+   "meanings": [
+    {
+     "ar": "رجعا يتتبعان آثار مشيهما",
+     "en": "they retraced their footsteps",
+     "w": "فارتدا على آثارهما قصصا"
+    }
+   ],
+   "commands": [],
+   "irab": [
+    {
+     "word": "ذلك",
+     "ar": "اسم إشارة مبني في محل رفع مبتدأ",
+     "en": "demonstrative pronoun, subject in nominative position"
+    },
+    {
+     "word": "ما",
+     "ar": "اسم موصول مبني في محل رفع خبر",
+     "en": "relative pronoun, predicate in nominative position"
+    },
+    {
+     "word": "قصصا",
+     "ar": "حال منصوبة",
+     "en": "circumstantial phrase (hal), accusative case"
+    }
+   ]
+  },
+  {
+   "n": 65,
+   "ar": "فَوَجَدَا عَبۡدࣰا مِّنۡ عِبَادِنَاۤ ءَاتَیۡنَـٰهُ رَحۡمَةࣰ مِّنۡ عِندِنَا وَعَلَّمۡنَـٰهُ مِن لَّدُنَّا عِلۡمࣰا\n",
+   "en": "And they found a servant from among Our servants to whom we had given mercy from us and had taught him from Us a [certain] knowledge.",
+   "tafsirAr": "فوجدا هناك عبدًا صالحًا من عبادنا هو الخَضِر عليه السلام -وهو نبي من أنبياء الله توفاه الله-، آتيناه رحمة من عندنا، وعَلَّمْناه مِن لدنَّا علمًا عظيمًا.",
+   "tafsirEn": "There they found a righteous servant of Our servants, al-Khidr — peace be upon him — a prophet of Allah's prophets whom Allah took to Himself; We had given him mercy from Us and taught him great knowledge from Our presence.",
+   "meanings": [
+    {
+     "ar": "عندنا",
+     "en": "from Us; from Our presence",
+     "w": "لدنا"
+    }
+   ],
+   "commands": [],
+   "irab": [
+    {
+     "word": "عبدا",
+     "ar": "مفعول به منصوب",
+     "en": "direct object, accusative case"
+    },
+    {
+     "word": "رحمة",
+     "ar": "مفعول به ثان منصوب",
+     "en": "second object, accusative case"
+    },
+    {
+     "word": "علما",
+     "ar": "مفعول به منصوب",
+     "en": "direct object, accusative case"
+    },
+    {
+     "word": "لدنا",
+     "ar": "ظرف مكان منصوب",
+     "en": "adverb of place, accusative case"
+    }
+   ]
+  },
+  {
+   "n": 66,
+   "ar": "قَالَ لَهُۥ مُوسَىٰ هَلۡ أَتَّبِعُكَ عَلَىٰۤ أَن تُعَلِّمَنِ مِمَّا عُلِّمۡتَ رُشۡدࣰا\n",
+   "en": "Moses said to him, \"May I follow you on [the condition] that you teach me from what you have been taught of sound judgement?\"",
+   "tafsirAr": "فسلَّم عليه موسى، وقال له: أتأذن لي أن أتبعك؛ لتعلمني من العلم الذي علمك الله إياه ما أسترشد به وأنتفع؟",
+   "tafsirEn": "Moses greeted him and said to him: 'Will you allow me to follow you, so that you may teach me some of the knowledge Allah has taught you, by which I may be guided and benefit?'",
+   "meanings": [],
+   "commands": [
+    {
+     "ar": "الأدب وحسن الخلق مع المعلم، واتباع العالم الرباني",
+     "en": "Be courteous and well-mannered with the teacher, and follow the God-fearing scholar"
+    }
+   ],
+   "irab": [
+    {
+     "word": "هل",
+     "ar": "حرف استفهام مبني",
+     "en": "interrogative particle"
+    },
+    {
+     "word": "أتبعك",
+     "ar": "فعل مضارع مرفوع والكاف ضمير مفعول به",
+     "en": "present-tense verb, nominative; its suffix pronoun is the object"
+    },
+    {
+     "word": "رشدا",
+     "ar": "حال منصوبة",
+     "en": "circumstantial phrase (hal), accusative case"
+    }
+   ]
+  },
+  {
+   "n": 67,
+   "ar": "قَالَ إِنَّكَ لَن تَسۡتَطِیعَ مَعِیَ صَبۡرࣰا\n",
+   "en": "He said, \"Indeed, with me you will never be able to have patience.",
+   "tafsirAr": "قال له الخَضِر: إنك -يا موسى- لن تطيق أن تصبر على اتباعي وملازمتي.",
+   "tafsirEn": "Al-Khidr said to him: 'You, Moses, will not be able to bear patiently following me and keeping my company.'",
+   "meanings": [],
+   "commands": [],
+   "irab": [
+    {
+     "word": "إنك",
+     "ar": "إن حرف ناسخ والكاف اسمها",
+     "en": "the particle 'inna' and its subject pronoun, accusative case"
+    },
+    {
+     "word": "تستطيع",
+     "ar": "فعل مضارع مرفوع",
+     "en": "present-tense verb, nominative case"
+    },
+    {
+     "word": "صبرا",
+     "ar": "مفعول به منصوب",
+     "en": "direct object, accusative case"
+    }
+   ]
+  },
+  {
+   "n": 68,
+   "ar": "وَكَیۡفَ تَصۡبِرُ عَلَىٰ مَا لَمۡ تُحِطۡ بِهِۦ خُبۡرࣰا\n",
+   "en": "And how can you have patience for what you do not encompass in knowledge?\"",
+   "tafsirAr": "وكيف لك الصبر على ما سأفعله من أمور تخفى عليك مما علمنيه الله تعالى؟",
+   "tafsirEn": "'And how could you be patient with what I will do of matters hidden from you, from what Allah the Exalted has taught me?'",
+   "meanings": [
+    {
+     "ar": "علما وإحاطة",
+     "en": "knowledge; full comprehension",
+     "w": "خبرا"
+    }
+   ],
+   "commands": [],
+   "irab": [
+    {
+     "word": "كيف",
+     "ar": "اسم استفهام مبني في محل نصب حال",
+     "en": "interrogative word, circumstantial phrase in accusative position"
+    },
+    {
+     "word": "تصبر",
+     "ar": "فعل مضارع مرفوع",
+     "en": "present-tense verb, nominative case"
+    },
+    {
+     "word": "خبرا",
+     "ar": "تمييز منصوب",
+     "en": "distinguishing accusative (tamyiiz)"
+    },
+    {
+     "word": "ما",
+     "ar": "اسم موصول مبني في محل جر بحرف الجر",
+     "en": "relative pronoun after a preposition, genitive position"
+    }
+   ]
+  },
+  {
+   "n": 69,
+   "ar": "قَالَ سَتَجِدُنِیۤ إِن شَاۤءَ ٱللَّهُ صَابِرࣰا وَلَاۤ أَعۡصِی لَكَ أَمۡرࣰا\n",
+   "en": "[Moses] said, \"You will find me, if Allah wills, patient, and I will not disobey you in [any] order.\"",
+   "tafsirAr": "قال له موسى: ستجدني إن شاء الله صابرًا على ما أراه منك، ولا أخالف لك أمرًا تأمرني به.",
+   "tafsirEn": "Moses said to him: 'You will find me, if Allah wills, patient with what I see from you, and I will not disobey any command you give me.'",
+   "meanings": [],
+   "commands": [
+    {
+     "ar": "اتباع أوامر المعلم وعدم عصيانه",
+     "en": "Follow the teacher's instructions and do not disobey him"
+    }
+   ],
+   "irab": [
+    {
+     "word": "ستجدني",
+     "ar": "فعل مضارع مرفوع والنون للوقاية والياء مفعول به",
+     "en": "present-tense verb, nominative; the suffix pronoun is its object"
+    },
+    {
+     "word": "صابرا",
+     "ar": "مفعول به ثان منصوب",
+     "en": "second object, accusative case"
+    },
+    {
+     "word": "أمرا",
+     "ar": "مفعول به منصوب",
+     "en": "direct object, accusative case"
+    }
+   ]
+  },
+  {
+   "n": 70,
+   "ar": "قَالَ فَإِنِ ٱتَّبَعۡتَنِی فَلَا تَسۡـَٔلۡنِی عَن شَیۡءٍ حَتَّىٰۤ أُحۡدِثَ لَكَ مِنۡهُ ذِكۡرࣰا\n",
+   "en": "He said, \"Then if you follow me, do not ask me about anything until I make to you about it mention.\"",
+   "tafsirAr": "فوافق الخَضِر وقال له: فإنْ صاحَبتني فلا تسألني عن شيء تنكره، حتى أبيِّن لك من أمره ما خفي عليك دون سؤال منك.",
+   "tafsirEn": "Al-Khidr agreed and said to him: 'If you accompany me, do not ask me about anything you object to, until I explain to you of its matter what is hidden from you, without your asking.'",
+   "meanings": [],
+   "commands": [
+    {
+     "ar": "شرط طالب العلم: لا تسأل عن شيء حتى يحدث لك منه ذكرا",
+     "en": "The student's condition: do not ask about anything until he explains it to you"
+    }
+   ],
+   "irab": [
+    {
+     "word": "اتبعتني",
+     "ar": "فعل ماض مبني على السكون والتاء فاعل",
+     "en": "past-tense verb with the second-person ta as subject"
+    },
+    {
+     "word": "تسألني",
+     "ar": "فعل مضارع مجزوم بلا الناهية",
+     "en": "present-tense verb, jussive after the prohibitive 'la'"
+    },
+    {
+     "word": "ذكرا",
+     "ar": "مفعول به منصوب",
+     "en": "direct object, accusative case"
+    }
+   ]
+  },
+  {
+   "n": 71,
+   "ar": "فَٱنطَلَقَا حَتَّىٰۤ إِذَا رَكِبَا فِی ٱلسَّفِینَةِ خَرَقَهَاۖ قَالَ أَخَرَقۡتَهَا لِتُغۡرِقَ أَهۡلَهَا لَقَدۡ جِئۡتَ شَیۡـًٔا إِمۡرࣰا\n",
+   "en": "So they set out, until when they had embarked on the ship, al-Khidh r tore it open. [Moses] said, \"Have you torn it open to drown its people? You have certainly done a grave thing.\"",
+   "tafsirAr": "فانطلقا يمشيان على الساحل، فمرت بهما سفينة، فطلبا من أهلها أن يركبا معهم، فلما ركبا قَلَعَ الخَضِر لوحًا من السفينة فخرقها، فقال له موسى: أَخَرَقْتَ السفينة؛ لتُغرِق أهلَها، وقد حملونا بغير أجر؟ لقد فعلت أمرًا منكرًا.",
+   "tafsirEn": "So they set out walking along the shore; a ship passed by them, and they asked its people to take them aboard. When they had boarded, al-Khidr pulled out a plank from the ship and made a hole in it, so Moses said to him: 'Have you made a hole in the ship to drown its people, though they carried us without charge? You have certainly done a detestable thing.'",
+   "meanings": [
+    {
+     "ar": "أمرا عظيما منكرا",
+     "en": "a grave and terrible thing",
+     "w": "إمرا"
+    }
+   ],
+   "commands": [
+    {
+     "ar": "الرحمة والشفقة على الضعفاء",
+     "en": "Show mercy and compassion to the weak"
+    }
+   ],
+   "irab": [
+    {
+     "word": "ركبا",
+     "ar": "فعل ماض مبني على الفتح والألف فاعل",
+     "en": "past-tense verb with the dual alif as subject"
+    },
+    {
+     "word": "السفينة",
+     "ar": "اسم مجرور بفي",
+     "en": "noun after the preposition 'fi', genitive case"
+    },
+    {
+     "word": "أهلها",
+     "ar": "مفعول به منصوب",
+     "en": "direct object, accusative case"
+    },
+    {
+     "word": "إمرا",
+     "ar": "نعت منصوب",
+     "en": "adjective, accusative case"
+    }
+   ]
+  },
+  {
+   "n": 72,
+   "ar": "قَالَ أَلَمۡ أَقُلۡ إِنَّكَ لَن تَسۡتَطِیعَ مَعِیَ صَبۡرࣰا\n",
+   "en": "[Al-Khidh r] said, \"Did I not say that with me you would never be able to have patience?\"",
+   "tafsirAr": "قال له الخَضِر: لقد قلت لك من أول الأمر: إنك لن تستطيع الصبر على صحبتي.",
+   "tafsirEn": "Al-Khidr said to him: 'I told you from the very beginning: you will not be able to be patient with my company.'",
+   "meanings": [],
+   "commands": [],
+   "irab": [
+    {
+     "word": "ألم",
+     "ar": "همزة استفهام ولم حرف جزم",
+     "en": "interrogative hamza and the jussive particle 'lam'"
+    },
+    {
+     "word": "أقل",
+     "ar": "فعل مضارع مجزوم بلم",
+     "en": "present-tense verb, jussive case"
+    },
+    {
+     "word": "صبرا",
+     "ar": "مفعول به منصوب",
+     "en": "direct object, accusative case"
+    }
+   ]
+  },
+  {
+   "n": 73,
+   "ar": "قَالَ لَا تُؤَاخِذۡنِی بِمَا نَسِیتُ وَلَا تُرۡهِقۡنِی مِنۡ أَمۡرِی عُسۡرࣰا\n",
+   "en": "[Moses] said, \"Do not blame me for what I forgot and do not cover me in my matter with difficulty.\"",
+   "tafsirAr": "قال موسى معتذرًا: لا تؤاخذني بنسياني شرطك عليَّ، ولا تكلفني مشقةً في تعلُّمي منك، وعاملني بيسر ورفق.",
+   "tafsirEn": "Moses said, apologising: 'Do not hold me to account for forgetting your condition upon me, and do not burden me with hardship in learning from you; deal with me with ease and gentleness.'",
+   "meanings": [
+    {
+     "ar": "لا تكلفني مشقة",
+     "en": "do not burden me with difficulty",
+     "w": "لا ترهقني"
+    }
+   ],
+   "commands": [
+    {
+     "ar": "الترفق بطالب العلم وعدم الإرهاق، وترك العجلة",
+     "en": "Be gentle with the student, do not burden him, and do not be hasty"
+    }
+   ],
+   "irab": [
+    {
+     "word": "تؤاخذني",
+     "ar": "فعل مضارع مجزوم بلا الناهية",
+     "en": "present-tense verb, jussive after the prohibitive 'la'"
+    },
+    {
+     "word": "أمري",
+     "ar": "اسم مجرور بمن",
+     "en": "noun after the preposition 'min', genitive case"
+    },
+    {
+     "word": "عسرا",
+     "ar": "مفعول به ثان منصوب",
+     "en": "second object, accusative case"
+    }
+   ]
+  },
+  {
+   "n": 74,
+   "ar": "فَٱنطَلَقَا حَتَّىٰۤ إِذَا لَقِیَا غُلَـٰمࣰا فَقَتَلَهُۥ قَالَ أَقَتَلۡتَ نَفۡسࣰا زَكِیَّةَۢ بِغَیۡرِ نَفۡسࣲ لَّقَدۡ جِئۡتَ شَیۡـࣰٔا نُّكۡرࣰا\n",
+   "en": "So they set out, until when they met a boy, al-Khidh r killed him. [Moses] said, \"Have you killed a pure soul for other than [having killed] a soul? You have certainly done a deplorable thing.\"",
+   "tafsirAr": "فقبل الخَضِر عذره، ثم خرجا من السفينة، فبينما هما يمشيان على الساحل إذ أبصرا غلامًا يلعب مع الغلمان، فقتله الخَضِر، فأنكر موسى عليه وقال: كيف قتلت نفسًا طاهرة لم تبلغ حدَّ التكليف، ولم تقتل نفسًا، حتى تستحق القتل بها؟ لقد فَعَلْتَ أمرًا منكرًا عظيمًا.",
+   "tafsirEn": "Al-Khidr accepted his excuse; then they left the ship, and while they were walking along the shore they saw a boy playing with other boys, and al-Khidr killed him. Moses objected and said: 'How could you kill a pure soul that has not reached the age of accountability and has not killed a soul, so as to deserve being killed in return? You have certainly done a greatly detestable thing.'",
+   "meanings": [
+    {
+     "ar": "طاهرة بريئة لم تذنب",
+     "en": "pure and innocent, having committed no sin",
+     "w": "زكية"
+    },
+    {
+     "ar": "منكرا عظيما، أشد من إمرا",
+     "en": "an enormity; a thing even more objectionable",
+     "w": "نكرا"
+    }
+   ],
+   "commands": [],
+   "irab": [
+    {
+     "word": "لقيا",
+     "ar": "فعل ماض مبني على الفتح والألف فاعل",
+     "en": "past-tense verb with the dual alif as subject"
+    },
+    {
+     "word": "غلاما",
+     "ar": "مفعول به منصوب",
+     "en": "direct object, accusative case"
+    },
+    {
+     "word": "نفسا",
+     "ar": "مفعول به منصوب",
+     "en": "direct object, accusative case"
+    },
+    {
+     "word": "نكرا",
+     "ar": "نعت منصوب",
+     "en": "adjective, accusative case"
+    }
+   ]
+  },
+  {
+   "n": 75,
+   "ar": "۞ قَالَ أَلَمۡ أَقُل لَّكَ إِنَّكَ لَن تَسۡتَطِیعَ مَعِیَ صَبۡرࣰا\n",
+   "en": "[Al-Khidh r] said, \"Did I not tell you that with me you would never be able to have patience?\"",
+   "tafsirAr": "قال الخَضِر لموسى معاتبًا ومذكرًا: ألم أقل لك إنك لن تستطيع معي صبرًا على ما ترى من أفعالي مما لم تحط به خُبْرًا؟",
+   "tafsirEn": "Al-Khidr said to Moses, reproaching and reminding him: 'Did I not tell you that you will never be able to be patient with me over what you see of my actions, of which you have no knowledge?'",
+   "meanings": [],
+   "commands": [],
+   "irab": [
+    {
+     "word": "لك",
+     "ar": "جار ومجرور",
+     "en": "prepositional phrase, genitive case"
+    },
+    {
+     "word": "تستطيع",
+     "ar": "فعل مضارع مرفوع",
+     "en": "present-tense verb, nominative case"
+    },
+    {
+     "word": "صبرا",
+     "ar": "مفعول به منصوب",
+     "en": "direct object, accusative case"
+    }
+   ]
+  },
+  {
+   "n": 76,
+   "ar": "قَالَ إِن سَأَلۡتُكَ عَن شَیۡءِۭ بَعۡدَهَا فَلَا تُصَـٰحِبۡنِیۖ قَدۡ بَلَغۡتَ مِن لَّدُنِّی عُذۡرࣰا\n",
+   "en": "[Moses] said, \"If I should ask you about anything after this, then do not keep me as a companion. You have obtained from me an excuse.\"",
+   "tafsirAr": "قال موسى له: إن سألتك عن شيء بعد هذه المرة فاتركني ولا تصاحبني، قد بلغتَ العذر في شأني ولم تقصر؛ حيث أخبرتَني أني لن أستطيع معك صبرًا.",
+   "tafsirEn": "Moses said to him: 'If I ask you about anything after this time, then leave me and do not keep me as your companion; you have fully attained the excuse in my regard and have not fallen short, for you told me I would not be able to be patient with you.'",
+   "meanings": [],
+   "commands": [],
+   "irab": [
+    {
+     "word": "سألتك",
+     "ar": "فعل ماض مبني على السكون والتاء فاعل",
+     "en": "past-tense verb with the second-person ta as subject"
+    },
+    {
+     "word": "تصاحبني",
+     "ar": "فعل مضارع مجزوم بلا الناهية",
+     "en": "present-tense verb, jussive after the prohibitive 'la'"
+    },
+    {
+     "word": "عذرا",
+     "ar": "مفعول به منصوب",
+     "en": "direct object, accusative case"
+    }
+   ]
+  },
+  {
+   "n": 77,
+   "ar": "فَٱنطَلَقَا حَتَّىٰۤ إِذَاۤ أَتَیَاۤ أَهۡلَ قَرۡیَةٍ ٱسۡتَطۡعَمَاۤ أَهۡلَهَا فَأَبَوۡا۟ أَن یُضَیِّفُوهُمَا فَوَجَدَا فِیهَا جِدَارࣰا یُرِیدُ أَن یَنقَضَّ فَأَقَامَهُۥۖ قَالَ لَوۡ شِئۡتَ لَتَّخَذۡتَ عَلَیۡهِ أَجۡرࣰا\n",
+   "en": "So they set out, until when they came to the people of a town, they asked its people for food, but they refused to offer them hospitality. And they found therein a wall about to collapse, so al-Khidh r restored it. [Moses] said, \"If you wished, you could have taken for it a payment.\"",
+   "tafsirAr": "فذهب موسى والخَضِر حتى أتيا أهل قرية، فطلبا منهم طعامًا على سبيل الضيافة، فامتنع أهل القرية عن ضيافتهما، فوجدا فيها حائطًا مائلا يوشك أن يسقط، فعدَّل الخَضِر مَيْلَه حتى صار مستويًا، قال له موسى: لو شئت لأخذت على هذا العمل أجرًا تصرفه في تحصيل طعامنا حيث لم يضيفونا.",
+   "tafsirEn": "So Moses and al-Khidr went on until they came to the people of a town and asked them for food by way of hospitality, but the people of the town refused to host them. Then they found in it a leaning wall about to fall, so al-Khidr straightened its tilt until it stood level, and Moses said to him: 'If you wished, you could have taken a wage for this work to spend on obtaining our food, since they did not host us.'",
+   "meanings": [],
+   "commands": [
+    {
+     "ar": "إكرام الضيف خلق محمود، وضده ما فعله أهل القرية إذ أبوا أن يضيفوهما",
+     "en": "Honouring the guest is praiseworthy; its opposite is what the town's people did when they refused to host them"
+    },
+    {
+     "ar": "عمارة الأرض وإتقان العمل، وحفظ حقوق الأيتام",
+     "en": "Build and perfect your work, and protect the rights of orphans"
+    }
+   ],
+   "irab": [
+    {
+     "word": "أتيا",
+     "ar": "فعل ماض مبني على الفتح والألف فاعل",
+     "en": "past-tense verb with the dual alif as subject"
+    },
+    {
+     "word": "أهل",
+     "ar": "مفعول به منصوب",
+     "en": "direct object, accusative case"
+    },
+    {
+     "word": "جدارا",
+     "ar": "مفعول به منصوب",
+     "en": "direct object, accusative case"
+    },
+    {
+     "word": "أجرا",
+     "ar": "مفعول به منصوب",
+     "en": "direct object, accusative case"
+    }
+   ]
+  },
+  {
+   "n": 78,
+   "ar": "قَالَ هَـٰذَا فِرَاقُ بَیۡنِی وَبَیۡنِكَۚ سَأُنَبِّئُكَ بِتَأۡوِیلِ مَا لَمۡ تَسۡتَطِع عَّلَیۡهِ صَبۡرًا\n",
+   "en": "[Al-Khidh r] said, \"This is parting between me and you. I will inform you of the interpretation of that about which you could not have patience.",
+   "tafsirAr": "قال الخَضِر لموسى: هذا وقت الفراق بيني وبينك، سأخبرك بما أنكرت عليَّ من أفعالي التي فعلتها، والتي لم تستطع صبرًا على ترك السؤال عنها والإنكار عليَّ فيها.",
+   "tafsirEn": "Al-Khidr said to Moses: 'This is the time of parting between me and you; I will tell you about the actions of mine that you objected to, which you could not patiently refrain from asking about and objecting to.'",
+   "meanings": [],
+   "commands": [],
+   "irab": [
+    {
+     "word": "هذا",
+     "ar": "اسم إشارة مبني في محل رفع مبتدأ",
+     "en": "demonstrative pronoun, subject in nominative position"
+    },
+    {
+     "word": "فراق",
+     "ar": "خبر مرفوع",
+     "en": "predicate (khabar), nominative case"
+    },
+    {
+     "word": "صبرا",
+     "ar": "مفعول به منصوب",
+     "en": "direct object, accusative case"
+    }
+   ]
+  },
+  {
+   "n": 79,
+   "ar": "أَمَّا ٱلسَّفِینَةُ فَكَانَتۡ لِمَسَـٰكِینَ یَعۡمَلُونَ فِی ٱلۡبَحۡرِ فَأَرَدتُّ أَنۡ أَعِیبَهَا وَكَانَ وَرَاۤءَهُم مَّلِكࣱ یَأۡخُذُ كُلَّ سَفِینَةٍ غَصۡبࣰا\n",
+   "en": "As for the ship, it belonged to poor people working at sea. So I intended to cause defect in it as there was after them a king who seized every [good] ship by force.",
+   "tafsirAr": "أما السفينة التي خرقتها فإنها كانت لأناس مساكين يعملون في البحر عليها سعيًا وراء الرزق، فأردت أن أعيبها بذلك الخرق؛ لأن أمامهم ملكًا يأخذ كل سفينة صالحة غصبًا من أصحابها.",
+   "tafsirEn": "'As for the ship I made a hole in, it belonged to poor people who worked at sea upon it seeking provision, so I wanted to damage it with that hole, because ahead of them was a king who seizes every sound ship by force from its owners.'",
+   "meanings": [
+    {
+     "ar": "أمامهم، ملك يأخذ السفن",
+     "en": "ahead of them — a king seizing ships",
+     "w": "وراءهم"
+    }
+   ],
+   "commands": [],
+   "irab": [
+    {
+     "word": "السفينة",
+     "ar": "مبتدأ مرفوع",
+     "en": "subject (mubtada'), nominative case"
+    },
+    {
+     "word": "مساكين",
+     "ar": "مضاف إليه مجرور وعلامة جره الفتحة",
+     "en": "genitive annexed noun, genitive case (marked by fatha, diptote)"
+    },
+    {
+     "word": "ملك",
+     "ar": "مبتدأ مؤخر مرفوع",
+     "en": "delayed subject, nominative case"
+    },
+    {
+     "word": "غصبا",
+     "ar": "حال منصوبة",
+     "en": "circumstantial phrase (hal), accusative case"
+    }
+   ]
+  },
+  {
+   "n": 80,
+   "ar": "وَأَمَّا ٱلۡغُلَـٰمُ فَكَانَ أَبَوَاهُ مُؤۡمِنَیۡنِ فَخَشِینَاۤ أَن یُرۡهِقَهُمَا طُغۡیَـٰنࣰا وَكُفۡرࣰا\n",
+   "en": "And as for the boy, his parents were believers, and we feared that he would overburden them by transgression and disbelief.",
+   "tafsirAr": "وأما الغلام الذي قتلته فكان في علم الله كافرًا، وكان أبوه وأمه مؤمِنَيْن، فخشينا لو بقي الغلام حيًا لَحمل والديه على الكفر والطغيان؛ لأجل محبتهما إياه أو للحاجة إليه.",
+   "tafsirEn": "'As for the boy I killed, in Allah's knowledge he was a disbeliever, while his father and mother were believers; we feared that if the boy remained alive he would drive his parents to disbelief and transgression, because of their love for him or their need of him.'",
+   "meanings": [
+    {
+     "ar": "يكلفهما ويحملهما على الطغيان",
+     "en": "would burden them and drive them to rebellion",
+     "w": "يرهقهما"
+    }
+   ],
+   "commands": [],
+   "irab": [
+    {
+     "word": "الغلام",
+     "ar": "مبتدأ مرفوع",
+     "en": "subject (mubtada'), nominative case"
+    },
+    {
+     "word": "أبواه",
+     "ar": "مبتدأ مرفوع وعلامة رفعه الألف",
+     "en": "subject, nominative case (marked by alif)"
+    },
+    {
+     "word": "مؤمنين",
+     "ar": "خبر مرفوع وعلامة رفعه الياء",
+     "en": "predicate, nominative case (marked by ya)"
+    },
+    {
+     "word": "طغيانا",
+     "ar": "مفعول به منصوب",
+     "en": "direct object, accusative case"
+    }
+   ]
+  },
+  {
+   "n": 81,
+   "ar": "فَأَرَدۡنَاۤ أَن یُبۡدِلَهُمَا رَبُّهُمَا خَیۡرࣰا مِّنۡهُ زَكَوٰةࣰ وَأَقۡرَبَ رُحۡمࣰا\n",
+   "en": "So we intended that their Lord should substitute for them one better than him in purity and nearer to mercy.",
+   "tafsirAr": "فأردنا أن يُبْدِل الله أبويه بمن هو خير منه صلاحًا ودينًا وبرًا بهما.",
+   "tafsirEn": "'So we intended that Allah should replace for his parents one better than him in righteousness, religion and dutifulness toward them.'",
+   "meanings": [
+    {
+     "ar": "صلاحا وطهارة وخيرا",
+     "en": "purity, goodness and righteousness",
+     "w": "زكاة"
+    },
+    {
+     "ar": "برا بهما ورحمة عليهما",
+     "en": "kindness and mercy towards them",
+     "w": "رحما"
+    }
+   ],
+   "commands": [],
+   "irab": [
+    {
+     "word": "أردنا",
+     "ar": "فعل ماض مبني على السكون ونا فاعل",
+     "en": "past-tense verb with the plural 'na' as subject"
+    },
+    {
+     "word": "خيرا",
+     "ar": "مفعول به ثان منصوب",
+     "en": "second object, accusative case"
+    },
+    {
+     "word": "زكاة",
+     "ar": "تمييز منصوب",
+     "en": "distinguishing accusative (tamyiiz)"
+    },
+    {
+     "word": "رحما",
+     "ar": "تمييز منصوب",
+     "en": "distinguishing accusative (tamyiiz)"
+    }
+   ]
+  },
+  {
+   "n": 82,
+   "ar": "وَأَمَّا ٱلۡجِدَارُ فَكَانَ لِغُلَـٰمَیۡنِ یَتِیمَیۡنِ فِی ٱلۡمَدِینَةِ وَكَانَ تَحۡتَهُۥ كَنزࣱ لَّهُمَا وَكَانَ أَبُوهُمَا صَـٰلِحࣰا فَأَرَادَ رَبُّكَ أَن یَبۡلُغَاۤ أَشُدَّهُمَا وَیَسۡتَخۡرِجَا كَنزَهُمَا رَحۡمَةࣰ مِّن رَّبِّكَۚ وَمَا فَعَلۡتُهُۥ عَنۡ أَمۡرِیۚ ذَ ٰ⁠لِكَ تَأۡوِیلُ مَا لَمۡ تَسۡطِع عَّلَیۡهِ صَبۡرࣰا\n",
+   "en": "And as for the wall, it belonged to two orphan boys in the city, and there was beneath it a treasure for them, and their father had been righteous. So your Lord intended that they reach maturity and extract their treasure, as a mercy from your Lord. And I did it not of my own accord. That is the interpretation of that about which you could not have patience.\"",
+   "tafsirAr": "وأما الحائط الذي عدَّلتُ مَيْلَه حتى استوى فإنه كان لغلامين يتيمين في القرية التي فيها الجدار، وكان تحته كنز لهما من الذهب والفضة، وكان أبوهما رجلا صالحًا، فأراد ربك أن يكبَرا ويبلغا قوتهما، ويستخرجا كنزهما رحمة من ربك بهما، وما فعلتُ يا موسى جميع الذي رأيتَني فعلتُه عن أمري ومن تلقاء نفسي، وإنما فعلته عن أمر الله، ذلك الذي بَيَّنْتُ لك أسبابه هو عاقبة الأمور التي لم تستطع صبرًا على ترك السؤال عنها والإنكار عليَّ فيها.",
+   "tafsirEn": "'As for the wall whose tilt I straightened until it stood level, it belonged to two orphan boys in the town where the wall was, and beneath it was a treasure of gold and silver for them, and their father was a righteous man; so your Lord wanted them to grow up and reach their strength, and to extract their treasure as a mercy from your Lord toward them. And I did not do all that you saw me do, Moses, of my own accord or from myself — I only did it by Allah's command. That which I have explained to you of its reasons is the outcome of the matters you could not patiently refrain from asking about and objecting to.'",
+   "meanings": [
+    {
+     "ar": "بمآل وعاقبة وتفسير ما لم تستطع عليه صبرا",
+     "en": "the interpretation and outcome of what you could not bear patiently",
+     "w": "بتأويل"
+    }
+   ],
+   "commands": [
+    {
+     "ar": "عمارة الأرض وإتقان العمل، وحفظ حقوق الأيتام",
+     "en": "Build and perfect your work, and protect the rights of orphans"
+    },
+    {
+     "ar": "التربية الصالحة تحفظ الذرية، والإيمان بالقدر وحكمة الله فيما يظهر شرا",
+     "en": "Righteous upbringing protects one's offspring; believe in the divine decree and Allah's wisdom in what appears harmful"
+    }
+   ],
+   "irab": [
+    {
+     "word": "الجدار",
+     "ar": "مبتدأ مرفوع",
+     "en": "subject (mubtada'), nominative case"
+    },
+    {
+     "word": "كنز",
+     "ar": "مبتدأ مؤخر مرفوع",
+     "en": "delayed subject, nominative case"
+    },
+    {
+     "word": "رحمة",
+     "ar": "مفعول لأجله منصوب",
+     "en": "purpose accusative (maf'ul li-ajlih), accusative case"
+    },
+    {
+     "word": "تأويل",
+     "ar": "خبر مرفوع",
+     "en": "predicate (khabar), nominative case"
+    }
+   ]
+  },
+  {
+   "n": 83,
+   "ar": "وَیَسۡـَٔلُونَكَ عَن ذِی ٱلۡقَرۡنَیۡنِۖ قُلۡ سَأَتۡلُوا۟ عَلَیۡكُم مِّنۡهُ ذِكۡرًا\n",
+   "en": "And they ask you, [O Muhammad], about Dhul-Qarnayn. Say, \"I will recite to you about him a report.\"",
+   "tafsirAr": "ويسألك -أيها الرسول- هؤلاء المشركون من قومك عن خبر ذي القرنين الملك الصالح، قل لهم: سأقصُّ عليكم منه ذِكْرًا تتذكرونه، وتعتبرون به.",
+   "tafsirEn": "And these polytheists among your people ask you, O Messenger, about the story of Dhul-Qarnayn, the righteous king. Say to them: I will recite to you something of it for you to remember and take heed from.",
+   "meanings": [],
+   "commands": [],
+   "irab": [
+    {
+     "ar": "فعل مضارع مرفوع بثبوت النون، والواو فاعل، والكاف مفعول به",
+     "en": "present-tense verb, nominative by retention of the nun; the waw is its subject and the kaf is its direct object",
+     "word": "يَسْأَلُونَكَ"
+    },
+    {
+     "ar": "اسم مجرور بحرف الجر عن",
+     "en": "noun in the genitive case after the preposition 'an",
+     "word": "ذِي"
+    },
+    {
+     "ar": "مضاف إليه مجرور بالياء لأنه مثنى",
+     "en": "genitive complement, genitive with ya because it is dual",
+     "word": "الْقَرْنَيْنِ"
+    },
+    {
+     "ar": "فعل أمر مبني على السكون",
+     "en": "imperative verb, built on sukun",
+     "word": "قُلْ"
+    }
+   ]
+  },
+  {
+   "n": 84,
+   "ar": "إِنَّا مَكَّنَّا لَهُۥ فِی ٱلۡأَرۡضِ وَءَاتَیۡنَـٰهُ مِن كُلِّ شَیۡءࣲ سَبَبࣰا\n",
+   "en": "Indeed We established him upon the earth, and We gave him to everything a way.",
+   "tafsirAr": "إنا مكَّنَّا له في الأرض، وآتيناه من كل شيء أسبابًا وطرقًا، يتوصل بها إلى ما يريد مِن فَتْح المدائن وقهر الأعداء وغير ذلك.",
+   "tafsirEn": "Indeed, We established him firmly in the earth and gave him means and ways of every kind by which he could reach what he wanted, such as conquering cities and subduing enemies.",
+   "meanings": [
+    {
+     "ar": "أسبابا وطرقا توصله إلى ما يريد من فتح المدن وقهر الأعداء",
+     "en": "means and ways to reach what he sought — conquering cities and subduing enemies",
+     "w": "سببا"
+    }
+   ],
+   "commands": [],
+   "irab": [
+    {
+     "ar": "فعل ماض مبني على السكون، ونا فاعل",
+     "en": "past-tense verb built on sukun; the na is its subject",
+     "word": "مَكَّنَّا"
+    },
+    {
+     "ar": "جار ومجرور",
+     "en": "preposition with an attached pronoun, a genitive phrase",
+     "word": "لَهُ"
+    },
+    {
+     "ar": "مفعول به منصوب",
+     "en": "direct object, accusative case",
+     "word": "سَبَبًا"
+    }
+   ]
+  },
+  {
+   "n": 85,
+   "ar": "فَأَتۡبَعَ سَبَبًا\n",
+   "en": "So he followed a way",
+   "tafsirAr": "فأخذ بتلك الأسباب والطرق بجد واجتهاد.",
+   "tafsirEn": "So he took up those means and ways with seriousness and diligence.",
+   "meanings": [
+    {
+     "ar": "أخذ بتلك الأسباب بجد",
+     "en": "he took those means seriously",
+     "w": "فاتبع سببا"
+    }
+   ],
+   "commands": [
+    {
+     "ar": "الأخذ بالأسباب",
+     "en": "Take the means"
+    }
+   ],
+   "irab": [
+    {
+     "ar": "حرف عطف مبني على الفتح",
+     "en": "conjunction, built on fatha",
+     "word": "فَ"
+    },
+    {
+     "ar": "فعل ماض مبني على الفتح",
+     "en": "past-tense verb built on fatha",
+     "word": "أَتْبَعَ"
+    },
+    {
+     "ar": "مفعول به منصوب",
+     "en": "direct object, accusative case",
+     "word": "سَبَبًا"
+    }
+   ]
+  },
+  {
+   "n": 86,
+   "ar": "حَتَّىٰۤ إِذَا بَلَغَ مَغۡرِبَ ٱلشَّمۡسِ وَجَدَهَا تَغۡرُبُ فِی عَیۡنٍ حَمِئَةࣲ وَوَجَدَ عِندَهَا قَوۡمࣰاۖ قُلۡنَا یَـٰذَا ٱلۡقَرۡنَیۡنِ إِمَّاۤ أَن تُعَذِّبَ وَإِمَّاۤ أَن تَتَّخِذَ فِیهِمۡ حُسۡنࣰا\n",
+   "en": "Until, when he reached the setting of the sun, he found it [as if] setting in a spring of dark mud, and he found near it a people. Allah said, \"O Dhul-Qarnayn, either you punish [them] or else adopt among them [a way of] goodness.\"",
+   "tafsirAr": "حتى إذا وصل ذو القرنين إلى مغرب الشمس وجدها في مرأى العين كأنها تغرب في عين حارة ذات طين أسود، ووجد عند مغربها قومًا. قلنا: يا ذا القرنين إما أن تعذبهم بالقتل أو غيره، إن لم يقروا بتوحيد الله، وإما أن تحسن إليهم، فتعلمهم الهدى وتبصرهم الرشاد.",
+   "tafsirEn": "Until, when he reached the setting place of the sun, he found it — as it appeared to the eye — setting in a hot, dark-muddied spring, and he found a people there. We said: O Dhul-Qarnayn, either punish them, by killing or otherwise, if they do not affirm Allah's oneness, or treat them kindly, teaching them guidance and showing them the right way.",
+   "meanings": [
+    {
+     "ar": "حارة ذات طين أسود",
+     "en": "hot and muddy — dark, black mud",
+     "w": "حمئة"
+    }
+   ],
+   "commands": [],
+   "irab": [
+    {
+     "ar": "فعل ماض مبني على الفتح",
+     "en": "past-tense verb built on fatha",
+     "word": "بَلَغَ"
+    },
+    {
+     "ar": "مفعول به منصوب",
+     "en": "direct object, accusative case",
+     "word": "مَغْرِبَ"
+    },
+    {
+     "ar": "مضاف إليه مجرور",
+     "en": "genitive complement, genitive case",
+     "word": "الشَّمْسِ"
+    },
+    {
+     "ar": "منادى منصوب",
+     "en": "vocative, accusative case",
+     "word": "ذَا"
+    }
+   ]
+  },
+  {
+   "n": 87,
+   "ar": "قَالَ أَمَّا مَن ظَلَمَ فَسَوۡفَ نُعَذِّبُهُۥ ثُمَّ یُرَدُّ إِلَىٰ رَبِّهِۦ فَیُعَذِّبُهُۥ عَذَابࣰا نُّكۡرࣰا\n",
+   "en": "He said, \"As for one who wrongs, we will punish him. Then he will be returned to his Lord, and He will punish him with a terrible punishment.",
+   "tafsirAr": "قال ذو القرنين: أمَّا مَن ظلم نفسه منهم فكفر بربه، فسوف نعذبه في الدنيا، ثم يرجع إلى ربه، فيعذبه عذابًا عظيمًا في نار جهنم.",
+   "tafsirEn": "Dhul-Qarnayn said: As for whoever wrongs himself among them by disbelieving in his Lord, we shall punish him in this world, then he will be returned to his Lord, who will punish him with a terrible punishment in the Fire of Hell.",
+   "meanings": [
+    {
+     "ar": "عذابا عظيما منكرا",
+     "en": "a terrible, dreadful punishment",
+     "w": "عذابا نكرا"
+    }
+   ],
+   "commands": [
+    {
+     "ar": "العدل في الحكم، والأخذ على يد الظالم",
+     "en": "Judge with justice, and restrain the wrongdoer"
+    }
+   ],
+   "irab": [
+    {
+     "ar": "فعل ماض مبني على الفتح",
+     "en": "past-tense verb built on fatha",
+     "word": "قَالَ"
+    },
+    {
+     "ar": "اسم موصول في محل رفع مبتدأ",
+     "en": "relative pronoun, in the place of a nominative subject",
+     "word": "مَنْ"
+    },
+    {
+     "ar": "فعل ماض مبني على الفتح",
+     "en": "past-tense verb built on fatha",
+     "word": "ظَلَمَ"
+    },
+    {
+     "ar": "فعل مضارع مرفوع، والهاء مفعول به",
+     "en": "present-tense verb, nominative; the ha is its direct object",
+     "word": "نُعَذِّبُهُ"
+    }
+   ]
+  },
+  {
+   "n": 88,
+   "ar": "وَأَمَّا مَنۡ ءَامَنَ وَعَمِلَ صَـٰلِحࣰا فَلَهُۥ جَزَاۤءً ٱلۡحُسۡنَىٰۖ وَسَنَقُولُ لَهُۥ مِنۡ أَمۡرِنَا یُسۡرࣰا\n",
+   "en": "But as for one who believes and does righteousness, he will have a reward of Paradise, and we will speak to him from our command with ease.\"",
+   "tafsirAr": "وأما مَن آمن منهم بربه فصدَّق به ووحَّده وعمل بطاعته فله الجنة ثوابًا من الله، وسنحسن إليه، ونلين له في القول ونيسِّر له المعاملة.",
+   "tafsirEn": "And as for whoever believes in his Lord, affirms Him alone, and acts in obedience to Him, for him is Paradise as a reward from Allah, and we shall speak to him gently and deal with him with ease.",
+   "meanings": [],
+   "commands": [
+    {
+     "ar": "العدل في الحكم، والأخذ على يد الظالم",
+     "en": "Judge with justice, and restrain the wrongdoer"
+    }
+   ],
+   "irab": [
+    {
+     "ar": "فعل ماض مبني على الفتح",
+     "en": "past-tense verb built on fatha",
+     "word": "آمَنَ"
+    },
+    {
+     "ar": "جار ومجرور في محل رفع خبر مقدم",
+     "en": "prepositional phrase, in the place of a nominative fronted predicate",
+     "word": "لَهُ"
+    },
+    {
+     "ar": "تمييز منصوب",
+     "en": "accusative of specification",
+     "word": "جَزَاءً"
+    },
+    {
+     "ar": "مفعول به منصوب",
+     "en": "direct object, accusative case",
+     "word": "يُسْرًا"
+    }
+   ]
+  },
+  {
+   "n": 89,
+   "ar": "ثُمَّ أَتۡبَعَ سَبَبًا\n",
+   "en": "Then he followed a way",
+   "tafsirAr": "ثم رجع ذو القرنين إلى المشرق متبعًا الأسباب التي أعطاه الله إياها.",
+   "tafsirEn": "Then Dhul-Qarnayn returned toward the east, following the means Allah had given him.",
+   "meanings": [],
+   "commands": [
+    {
+     "ar": "الأخذ بالأسباب",
+     "en": "Take the means"
+    }
+   ],
+   "irab": [
+    {
+     "ar": "حرف عطف مبني على الفتح",
+     "en": "conjunction, built on fatha",
+     "word": "ثُمَّ"
+    },
+    {
+     "ar": "فعل ماض مبني على الفتح",
+     "en": "past-tense verb built on fatha",
+     "word": "أَتْبَعَ"
+    },
+    {
+     "ar": "مفعول به منصوب",
+     "en": "direct object, accusative case",
+     "word": "سَبَبًا"
+    }
+   ]
+  },
+  {
+   "n": 90,
+   "ar": "حَتَّىٰۤ إِذَا بَلَغَ مَطۡلِعَ ٱلشَّمۡسِ وَجَدَهَا تَطۡلُعُ عَلَىٰ قَوۡمࣲ لَّمۡ نَجۡعَل لَّهُم مِّن دُونِهَا سِتۡرࣰا\n",
+   "en": "Until, when he came to the rising of the sun, he found it rising on a people for whom We had not made against it any shield.",
+   "tafsirAr": "حتى إذا وصل إلى مطلع الشمس وجدها تطلع على قوم ليس لهم بناء يسترهم، ولا شجر يظلهم من الشمس.",
+   "tafsirEn": "Until, when he reached the rising place of the sun, he found it rising upon a people for whom We had made no shelter from it — neither a building to cover them nor trees to shade them.",
+   "meanings": [],
+   "commands": [],
+   "irab": [
+    {
+     "ar": "فعل ماض مبني على الفتح",
+     "en": "past-tense verb built on fatha",
+     "word": "بَلَغَ"
+    },
+    {
+     "ar": "مفعول به منصوب",
+     "en": "direct object, accusative case",
+     "word": "مَطْلِعَ"
+    },
+    {
+     "ar": "اسم مجرور بحرف الجر على",
+     "en": "noun in the genitive case after the preposition 'ala",
+     "word": "قَوْمٍ"
+    },
+    {
+     "ar": "مفعول به منصوب",
+     "en": "direct object, accusative case",
+     "word": "سِتْرًا"
+    }
+   ]
+  },
+  {
+   "n": 91,
+   "ar": "كَذَ ٰ⁠لِكَۖ وَقَدۡ أَحَطۡنَا بِمَا لَدَیۡهِ خُبۡرࣰا\n",
+   "en": "Thus. And We had encompassed [all] that he had in knowledge.",
+   "tafsirAr": "كذلك وقد أحاط عِلْمُنا بما عنده من الخير والأسباب العظيمة، حيثما توجَّه وسار.",
+   "tafsirEn": "That is how it was, and Our knowledge encompassed all the good and the great means he had, wherever he headed and travelled.",
+   "meanings": [],
+   "commands": [],
+   "irab": [
+    {
+     "ar": "فعل ماض مبني على السكون، ونا فاعل",
+     "en": "past-tense verb built on sukun; the na is its subject",
+     "word": "أَحَطْنَا"
+    },
+    {
+     "ar": "جار ومجرور",
+     "en": "preposition with a relative pronoun, a genitive phrase",
+     "word": "بِمَا"
+    },
+    {
+     "ar": "تمييز منصوب",
+     "en": "accusative of specification",
+     "word": "خُبْرًا"
+    }
+   ]
+  },
+  {
+   "n": 92,
+   "ar": "ثُمَّ أَتۡبَعَ سَبَبًا\n",
+   "en": "Then he followed a way",
+   "tafsirAr": "ثم سار ذو القرنين آخذًا بالطرق والأسباب التي منحناها إياه.",
+   "tafsirEn": "Then Dhul-Qarnayn journeyed on, taking the ways and means We had granted him.",
+   "meanings": [],
+   "commands": [
+    {
+     "ar": "الأخذ بالأسباب",
+     "en": "Take the means"
+    }
+   ],
+   "irab": [
+    {
+     "ar": "حرف عطف مبني على الفتح",
+     "en": "conjunction, built on fatha",
+     "word": "ثُمَّ"
+    },
+    {
+     "ar": "فعل ماض مبني على الفتح",
+     "en": "past-tense verb built on fatha",
+     "word": "أَتْبَعَ"
+    },
+    {
+     "ar": "مفعول به منصوب",
+     "en": "direct object, accusative case",
+     "word": "سَبَبًا"
+    }
+   ]
+  },
+  {
+   "n": 93,
+   "ar": "حَتَّىٰۤ إِذَا بَلَغَ بَیۡنَ ٱلسَّدَّیۡنِ وَجَدَ مِن دُونِهِمَا قَوۡمࣰا لَّا یَكَادُونَ یَفۡقَهُونَ قَوۡلࣰا\n",
+   "en": "Until, when he reached [a pass] between two mountains, he found beside them a people who could hardly understand [his] speech.",
+   "tafsirAr": "حتى إذا وصل إلى ما بين الجبلين الحاجزين لما وراءهما، وجد من دونهما قومًا، لا يكادون يعرفون كلام غيرهم.",
+   "tafsirEn": "Until, when he reached the place between the two barriers that block what lies beyond them, he found below them a people who could hardly understand the speech of others.",
+   "meanings": [
+    {
+     "ar": "الجبلين الحاجزين لما وراءهما",
+     "en": "the two mountains barring what lay beyond them",
+     "w": "السدين"
+    }
+   ],
+   "commands": [],
+   "irab": [
+    {
+     "ar": "فعل ماض مبني على الفتح",
+     "en": "past-tense verb built on fatha",
+     "word": "بَلَغَ"
+    },
+    {
+     "ar": "ظرف مكان منصوب",
+     "en": "adverb of place, accusative case",
+     "word": "بَيْنَ"
+    },
+    {
+     "ar": "مضاف إليه مجرور بالياء لأنه مثنى",
+     "en": "genitive complement, genitive with ya because it is dual",
+     "word": "السَّدَّيْنِ"
+    },
+    {
+     "ar": "مفعول به منصوب",
+     "en": "direct object, accusative case",
+     "word": "قَوْمًا"
+    }
+   ]
+  },
+  {
+   "n": 94,
+   "ar": "قَالُوا۟ یَـٰذَا ٱلۡقَرۡنَیۡنِ إِنَّ یَأۡجُوجَ وَمَأۡجُوجَ مُفۡسِدُونَ فِی ٱلۡأَرۡضِ فَهَلۡ نَجۡعَلُ لَكَ خَرۡجًا عَلَىٰۤ أَن تَجۡعَلَ بَیۡنَنَا وَبَیۡنَهُمۡ سَدࣰّا\n",
+   "en": "They said, \"O Dhul-Qarnayn, indeed Gog and Magog are [great] corrupters in the land. So may we assign for you an expenditure that you might make between us and them a barrier?\"",
+   "tafsirAr": "قالوا يا ذا القرنين: إنَّ يأجوج ومأجوج -وهما أمَّتان عظيمتان من بني آدم- مفسدون في الأرض بإهلاك الحرث والنسل، فهل نجعل لك أجرًا، ونجمع لك مالا على أن تجعل بيننا وبينهم حاجزًا يحول بيننا وبينهم؟",
+   "tafsirEn": "They said: O Dhul-Qarnayn, indeed Gog and Magog — two great nations from the children of Adam — are spreading corruption in the land, ruining crops and offspring. Shall we pay you a wage and gather wealth for you, so that you make a barrier between us and them that will stand between us and them?",
+   "meanings": [
+    {
+     "ar": "أجرا ومالا",
+     "en": "a payment; wealth",
+     "w": "خرجا"
+    },
+    {
+     "ar": "أمتان عظيمتان كثيرتا العدد من بني آدم",
+     "en": "two great, numerous peoples from the children of Adam",
+     "w": "يأجوج ومأجوج"
+    },
+    {
+     "ar": "سدا محكما",
+     "en": "a strong barrier; a dam",
+     "w": "ردما"
+    }
+   ],
+   "commands": [
+    {
+     "ar": "النهي عن الإفساد في الأرض",
+     "en": "Do not spread corruption on earth"
+    }
+   ],
+   "irab": [
+    {
+     "ar": "فعل ماض مبني على الضم، والواو فاعل",
+     "en": "past-tense verb built on damma; the waw is its subject",
+     "word": "قَالُوا"
+    },
+    {
+     "ar": "منادى منصوب",
+     "en": "vocative, accusative case",
+     "word": "ذَا"
+    },
+    {
+     "ar": "مبتدأ مرفوع",
+     "en": "subject of the nominal sentence, nominative case",
+     "word": "يَأْجُوجُ"
+    },
+    {
+     "ar": "خبر مرفوع بالواو لأنه جمع مذكر سالم",
+     "en": "predicate, nominative with waw because it is a sound masculine plural",
+     "word": "مُفْسِدُونَ"
+    }
+   ]
+  },
+  {
+   "n": 95,
+   "ar": "قَالَ مَا مَكَّنِّی فِیهِ رَبِّی خَیۡرࣱ فَأَعِینُونِی بِقُوَّةٍ أَجۡعَلۡ بَیۡنَكُمۡ وَبَیۡنَهُمۡ رَدۡمًا\n",
+   "en": "He said, \"That in which my Lord has established me is better [than what you offer], but assist me with strength; I will make between you and them a dam.",
+   "tafsirAr": "قال ذو القرنين: ما أعطانيه ربي من الملك والتمكين خير لي مِن مالكم، فأعينوني بقوة منكم أجعل بينكم وبينهم سدًا.",
+   "tafsirEn": "Dhul-Qarnayn said: What my Lord has given me of kingship and establishment is better for me than your wealth, so help me with strength from you and I will make a dam between you and them.",
+   "meanings": [],
+   "commands": [
+    {
+     "ar": "الإيجابية وعدم التواكل، وأسباب القوة، والتعاون وطلب العون في الخير، وإتقان العمل",
+     "en": "Be positive and do not rely on others passively; take the means of strength, cooperate in good, and perfect your work"
+    }
+   ],
+   "irab": [
+    {
+     "ar": "فعل ماض مبني على الفتح",
+     "en": "past-tense verb built on fatha",
+     "word": "قَالَ"
+    },
+    {
+     "ar": "اسم موصول في محل رفع مبتدأ",
+     "en": "relative pronoun, in the place of a nominative subject",
+     "word": "مَا"
+    },
+    {
+     "ar": "فعل أمر مبني على حذف النون، والواو فاعل",
+     "en": "imperative verb built on deletion of the nun; the waw is its subject",
+     "word": "أَعِينُونِي"
+    },
+    {
+     "ar": "مفعول به منصوب",
+     "en": "direct object, accusative case",
+     "word": "رَدْمًا"
+    }
+   ]
+  },
+  {
+   "n": 96,
+   "ar": "ءَاتُونِی زُبَرَ ٱلۡحَدِیدِۖ حَتَّىٰۤ إِذَا سَاوَىٰ بَیۡنَ ٱلصَّدَفَیۡنِ قَالَ ٱنفُخُوا۟ۖ حَتَّىٰۤ إِذَا جَعَلَهُۥ نَارࣰا قَالَ ءَاتُونِیۤ أُفۡرِغۡ عَلَیۡهِ قِطۡرࣰا\n",
+   "en": "Bring me sheets of iron\" - until, when he had leveled [them] between the two mountain walls, he said, \"Blow [with bellows],\" until when he had made it [like] fire, he said, \"Bring me, that I may pour over it molten copper.\"",
+   "tafsirAr": "أعطوني قطع الحديد، حتى إذا جاؤوا به ووضعوه وحاذوا به جانبي الجبلين، قال للعمال: أجِّجوا النار، حتى إذا صار الحديد كله نارًا، قال: أعطوني نحاسًا أُفرغه عليه.",
+   "tafsirEn": "Give me pieces of iron, until, when they brought them and laid them until they levelled the two sides of the mountains, he said to the workers: Kindle the fire, until, when all the iron had become fire, he said: Bring me molten copper to pour over it.",
+   "meanings": [
+    {
+     "ar": "قطع الحديد العظيمة",
+     "en": "great pieces of iron",
+     "w": "زبر"
+    }
+   ],
+   "commands": [
+    {
+     "ar": "الإيجابية وعدم التواكل، وأسباب القوة، والتعاون وطلب العون في الخير، وإتقان العمل",
+     "en": "Be positive and do not rely on others passively; take the means of strength, cooperate in good, and perfect your work"
+    }
+   ],
+   "irab": [
+    {
+     "ar": "فعل أمر مبني على حذف النون، والواو فاعل",
+     "en": "imperative verb built on deletion of the nun; the waw is its subject",
+     "word": "آتُونِي"
+    },
+    {
+     "ar": "مفعول به منصوب",
+     "en": "direct object, accusative case",
+     "word": "زُبَرَ"
+    },
+    {
+     "ar": "مضاف إليه مجرور",
+     "en": "genitive complement, genitive case",
+     "word": "الْحَدِيدِ"
+    },
+    {
+     "ar": "فعل أمر مبني على حذف النون، والواو فاعل",
+     "en": "imperative verb built on deletion of the nun; the waw is its subject",
+     "word": "انْفُخُوا"
+    }
+   ]
+  },
+  {
+   "n": 97,
+   "ar": "فَمَا ٱسۡطَـٰعُوۤا۟ أَن یَظۡهَرُوهُ وَمَا ٱسۡتَطَـٰعُوا۟ لَهُۥ نَقۡبࣰا\n",
+   "en": "So Gog and Magog were unable to pass over it, nor were they able [to effect] in it any penetration.",
+   "tafsirAr": "فما استطاعت يأجوج ومأجوج أن تصعد فوق السد؛ لارتفاعه وملاسته، وما استطاعوا أن ينقبوه من أسفله لبعد عرضه وقوته.",
+   "tafsirEn": "So Gog and Magog could not climb over the dam because of its height and smoothness, nor could they pierce it from below because of its width and strength.",
+   "meanings": [
+    {
+     "ar": "خرقا وثقبا",
+     "en": "a hole; a breach",
+     "w": "نقبا"
+    }
+   ],
+   "commands": [],
+   "irab": [
+    {
+     "ar": "فعل ماض مبني على الضم، والواو فاعل",
+     "en": "past-tense verb built on damma; the waw is its subject",
+     "word": "اسْطَاعُوا"
+    },
+    {
+     "ar": "فعل مضارع منصوب بأن، والهاء مفعول به",
+     "en": "present-tense verb, accusative after 'an'; the ha is its direct object",
+     "word": "يَظْهَرُوهُ"
+    },
+    {
+     "ar": "مفعول به منصوب",
+     "en": "direct object, accusative case",
+     "word": "نَقْبًا"
+    }
+   ]
+  },
+  {
+   "n": 98,
+   "ar": "قَالَ هَـٰذَا رَحۡمَةࣱ مِّن رَّبِّیۖ فَإِذَا جَاۤءَ وَعۡدُ رَبِّی جَعَلَهُۥ دَكَّاۤءَۖ وَكَانَ وَعۡدُ رَبِّی حَقࣰّا\n",
+   "en": "[Dhul-Qarnayn] said, \"This is a mercy from my Lord; but when the promise of my Lord comes, He will make it level, and ever is the promise of my Lord true.\"",
+   "tafsirAr": "قال ذو القرنين: هذا الذي بنيته حاجزًا عن فساد يأجوج ومأجوج رحمة من ربي بالناس، فإذا جاء وعد ربي بخروج يأجوج ومأجوج جعله دكاء منهدمًا مستويًا بالأرض، وكان وعد ربي حقًّا.",
+   "tafsirEn": "Dhul-Qarnayn said: This that I built as a barrier against the corruption of Gog and Magog is a mercy from my Lord for people, and when the promise of my Lord comes with the emergence of Gog and Magog, He will make it levelled ruins, flattened with the earth, and the promise of my Lord is true.",
+   "meanings": [
+    {
+     "ar": "منهدمًا مستويا بالأرض",
+     "en": "levelled down; flattened to the ground",
+     "w": "دكاء"
+    }
+   ],
+   "commands": [
+    {
+     "ar": "نسبة الفضل لله والتواضع، والإيمان بوعد الله واليوم الآخر",
+     "en": "Attribute all favour to Allah with humility, and believe in Allah's promise and the Last Day"
+    }
+   ],
+   "irab": [
+    {
+     "ar": "اسم إشارة مبني في محل رفع مبتدأ",
+     "en": "demonstrative pronoun, in the place of a nominative subject",
+     "word": "هَذَا"
+    },
+    {
+     "ar": "خبر مرفوع",
+     "en": "predicate, nominative case",
+     "word": "رَحْمَةٌ"
+    },
+    {
+     "ar": "فعل ماض مبني على الفتح",
+     "en": "past-tense verb built on fatha",
+     "word": "جَاءَ"
+    },
+    {
+     "ar": "فاعل مرفوع",
+     "en": "doer of the verb, nominative case",
+     "word": "وَعْدُ"
+    }
+   ]
+  },
+  {
+   "n": 99,
+   "ar": "۞ وَتَرَكۡنَا بَعۡضَهُمۡ یَوۡمَىِٕذࣲ یَمُوجُ فِی بَعۡضࣲۖ وَنُفِخَ فِی ٱلصُّورِ فَجَمَعۡنَـٰهُمۡ جَمۡعࣰا\n",
+   "en": "And We will leave them that day surging over each other, and [then] the Horn will be blown, and We will assemble them in [one] assembly.",
+   "tafsirAr": "وتركنا يأجوج ومأجوج -يوم يأتيهم وَعْدُنا- يموج بعضهم في بعض مختلطين؛ لكثرتهم، ونفخ في \"القرن\" للبعث، فجمعنا الخلق جميعًا للحساب والجزاء.",
+   "tafsirEn": "And We left Gog and Magog — on the day Our promise comes to them — surging into one another, mingled together because of their great numbers, and the Trumpet will be blown for the Resurrection, and We will gather all creation together for reckoning and recompense.",
+   "meanings": [
+    {
+     "ar": "يختلط ويضطرب بعضهم في بعض",
+     "en": "surging, mingling and tumbling into one another",
+     "w": "يموج"
+    },
+    {
+     "ar": "القرن الذي ينفخ فيه إسرافيل عليه السلام",
+     "en": "the Trumpet in which Israfil, peace be upon him, will blow",
+     "w": "الصور"
+    }
+   ],
+   "commands": [
+    {
+     "ar": "الإيمان بالنفخ في الصور والحشر",
+     "en": "Believe in the blowing of the Trumpet and the gathering"
+    }
+   ],
+   "irab": [
+    {
+     "ar": "فعل ماض مبني على السكون، ونا فاعل",
+     "en": "past-tense verb built on sukun; the na is its subject",
+     "word": "تَرَكْنَا"
+    },
+    {
+     "ar": "مفعول به منصوب، والهاء مضاف إليه",
+     "en": "direct object, accusative; the hum is a genitive complement",
+     "word": "بَعْضَهُمْ"
+    },
+    {
+     "ar": "فعل مضارع مرفوع",
+     "en": "present-tense verb, nominative case",
+     "word": "يَمُوجُ"
+    },
+    {
+     "ar": "فعل ماض مبني على السكون، ونا فاعل، والهاء مفعول به",
+     "en": "past-tense verb built on sukun; the na is its subject and the hum is its direct object",
+     "word": "جَمَعْنَاهُمْ"
+    }
+   ]
+  },
+  {
+   "n": 100,
+   "ar": "وَعَرَضۡنَا جَهَنَّمَ یَوۡمَىِٕذࣲ لِّلۡكَـٰفِرِینَ عَرۡضًا\n",
+   "en": "And We will present Hell that Day to the Disbelievers, on display -",
+   "tafsirAr": "وعرضنا جهنم للكافرين، وأبرزناها لهم لنريهم سوء عاقبتهم.",
+   "tafsirEn": "And We will display Hell to the disbelievers and bring it forth before them, so that they see their evil end.",
+   "meanings": [
+    {
+     "ar": "أبرزنا وأظهرنا",
+     "en": "We brought forth and displayed",
+     "w": "عرضنا"
+    }
+   ],
+   "commands": [],
+   "irab": [
+    {
+     "ar": "فعل ماض مبني على السكون، ونا فاعل",
+     "en": "past-tense verb built on sukun; the na is its subject",
+     "word": "عَرَضْنَا"
+    },
+    {
+     "ar": "مفعول به منصوب",
+     "en": "direct object, accusative case",
+     "word": "جَهَنَّمَ"
+    },
+    {
+     "ar": "ظرف زمان منصوب",
+     "en": "adverb of time, accusative case",
+     "word": "يَوْمَئِذٍ"
+    },
+    {
+     "ar": "مفعول مطلق منصوب",
+     "en": "absolute object, accusative case",
+     "word": "عَرْضًا"
+    }
+   ]
+  },
+  {
+   "n": 101,
+   "ar": "ٱلَّذِینَ كَانَتۡ أَعۡیُنُهُمۡ فِی غِطَاۤءٍ عَن ذِكۡرِی وَكَانُوا۟ لَا یَسۡتَطِیعُونَ سَمۡعًا\n",
+   "en": "Those whose eyes had been within a cover [removed] from My remembrance, and they were not able to hear.",
+   "tafsirAr": "الذين كانت أعينهم في الدنيا في غطاء عن ذكري فلا تبصر آياتي، وكانوا لا يطيقون سماع حججي الموصلة إلى الإيمان بي وبرسولي.",
+   "tafsirEn": "Those whose eyes in this world were under a cover from My remembrance, so they did not see My signs, and they could not bear to hear My proofs that lead to faith in Me and in My Messenger.",
+   "meanings": [],
+   "commands": [],
+   "irab": [
+    {
+     "ar": "اسم موصول في محل نصب صفة",
+     "en": "relative pronoun, in the place of an accusative adjective describing the disbelievers",
+     "word": "الَّذِينَ"
+    },
+    {
+     "ar": "مبتدأ مرفوع، والهاء مضاف إليه",
+     "en": "subject of the nominal sentence, nominative; the hum is a genitive complement",
+     "word": "أَعْيُنُهُمْ"
+    },
+    {
+     "ar": "مفعول به منصوب",
+     "en": "direct object, accusative case",
+     "word": "سَمْعًا"
+    }
+   ]
+  },
+  {
+   "n": 102,
+   "ar": "أَفَحَسِبَ ٱلَّذِینَ كَفَرُوۤا۟ أَن یَتَّخِذُوا۟ عِبَادِی مِن دُونِیۤ أَوۡلِیَاۤءَۚ إِنَّاۤ أَعۡتَدۡنَا جَهَنَّمَ لِلۡكَـٰفِرِینَ نُزُلࣰا\n",
+   "en": "Then do those who disbelieve think that they can take My servants instead of Me as allies? Indeed, We have prepared Hell for the disbelievers as a lodging.",
+   "tafsirAr": "أفظن الذين كفروا بي أن يتخذوا عبادي آلهة من غيري؛ ليكونوا أولياء لهم؟ إنا أعتدنا نار جهنم للكافرين منزلا.",
+   "tafsirEn": "Did those who disbelieved in Me think they could take My servants as gods besides Me, to be protectors for them? Indeed, We have prepared the Fire of Hell as a dwelling for the disbelievers.",
+   "meanings": [
+    {
+     "ar": "منزلا وضيافة",
+     "en": "a lodging; a welcome",
+     "w": "نزلا"
+    }
+   ],
+   "commands": [
+    {
+     "ar": "النهي عن اتخاذ عباد الله أولياء من دون الله",
+     "en": "Do not take Allah's servants as allies besides Allah"
+    }
+   ],
+   "irab": [
+    {
+     "ar": "فعل ماض مبني على الفتح",
+     "en": "past-tense verb built on fatha",
+     "word": "حَسِبَ"
+    },
+    {
+     "ar": "اسم موصول في محل رفع فاعل",
+     "en": "relative pronoun, in the place of a nominative doer of the verb",
+     "word": "الَّذِينَ"
+    },
+    {
+     "ar": "فعل مضارع منصوب بأن",
+     "en": "present-tense verb, accusative after 'an'",
+     "word": "يَتَّخِذُوا"
+    },
+    {
+     "ar": "مفعول به ثانٍ منصوب",
+     "en": "second direct object, accusative case",
+     "word": "أَوْلِيَاءَ"
+    }
+   ]
+  },
+  {
+   "n": 103,
+   "ar": "قُلۡ هَلۡ نُنَبِّئُكُم بِٱلۡأَخۡسَرِینَ أَعۡمَـٰلًا\n",
+   "en": "Say, [O Muhammad], \"Shall we [believers] inform you of the greatest losers as to [their] deeds?",
+   "tafsirAr": "قل -أيها الرسول- للناس محذرًا: هل نُخبركم بأخسر الناس أعمالا؟",
+   "tafsirEn": "Say, O Messenger, to people as a warning: Shall We inform you of the greatest losers in their deeds?",
+   "meanings": [],
+   "commands": [
+    {
+     "ar": "الوجل وعدم الاغترار بالعمل",
+     "en": "Be fearful and do not be deluded by your deeds"
+    }
+   ],
+   "irab": [
+    {
+     "ar": "فعل أمر مبني على السكون",
+     "en": "imperative verb built on sukun",
+     "word": "قُلْ"
+    },
+    {
+     "ar": "فعل مضارع مرفوع، والكاف مفعول به",
+     "en": "present-tense verb, nominative; the kaf is its direct object",
+     "word": "نُنَبِّئُكُمْ"
+    },
+    {
+     "ar": "مفعول به منصوب بالياء لأنه جمع مذكر سالم",
+     "en": "direct object, accusative with ya because it is a sound masculine plural",
+     "word": "الْأَخْسَرِينَ"
+    },
+    {
+     "ar": "تمييز منصوب",
+     "en": "accusative of specification",
+     "word": "أَعْمَالًا"
+    }
+   ]
+  },
+  {
+   "n": 104,
+   "ar": "ٱلَّذِینَ ضَلَّ سَعۡیُهُمۡ فِی ٱلۡحَیَوٰةِ ٱلدُّنۡیَا وَهُمۡ یَحۡسَبُونَ أَنَّهُمۡ یُحۡسِنُونَ صُنۡعًا\n",
+   "en": "[They are] those whose effort is lost in worldly life, while they think that they are doing well in work.\"",
+   "tafsirAr": "إنهم الذين ضلَّ عملهم في الحياة الدنيا -وهم مشركو قومك وغيرهم ممن ضلَّ سواء السبيل، فلم يكن على هدى ولا صواب- وهم يظنون أنهم محسنون في أعمالهم.",
+   "tafsirEn": "They are those whose striving went astray in the life of this world — the polytheists among your people and others like them who strayed from the right path, so they were neither upon guidance nor upon what is right — while they think they are doing good in their deeds.",
+   "meanings": [],
+   "commands": [
+    {
+     "ar": "الوجل وعدم الاغترار بالعمل",
+     "en": "Be fearful and do not be deluded by your deeds"
+    }
+   ],
+   "irab": [
+    {
+     "ar": "فعل ماض مبني على الفتح",
+     "en": "past-tense verb built on fatha",
+     "word": "ضَلَّ"
+    },
+    {
+     "ar": "فاعل مرفوع، والهاء مضاف إليه",
+     "en": "doer of the verb, nominative; the hum is a genitive complement",
+     "word": "سَعْيُهُمْ"
+    },
+    {
+     "ar": "فعل مضارع مرفوع بثبوت النون، والواو فاعل",
+     "en": "present-tense verb, nominative by retention of the nun; the waw is its subject",
+     "word": "يَحْسَبُونَ"
+    },
+    {
+     "ar": "فعل مضارع مرفوع بثبوت النون، والواو فاعل",
+     "en": "present-tense verb, nominative by retention of the nun; the waw is its subject",
+     "word": "يُحْسِنُونَ"
+    }
+   ]
+  },
+  {
+   "n": 105,
+   "ar": "أُو۟لَـٰۤىِٕكَ ٱلَّذِینَ كَفَرُوا۟ بِـَٔایَـٰتِ رَبِّهِمۡ وَلِقَاۤىِٕهِۦ فَحَبِطَتۡ أَعۡمَـٰلُهُمۡ فَلَا نُقِیمُ لَهُمۡ یَوۡمَ ٱلۡقِیَـٰمَةِ وَزۡنࣰا\n",
+   "en": "Those are the ones who disbelieve in the verses of their Lord and in [their] meeting Him, so their deeds have become worthless; and We will not assign to them on the Day of Resurrection any importance.",
+   "tafsirAr": "أولئك الأخسرون أعمالا هم الذين جحدوا بآيات ربهم وكذَّبوا بها، وأنكروا لقاءه يوم القيامة، فبطلت أعمالهم؛ بسبب كفرهم، فلا نقيم لهم يوم القيامة قدرًا.",
+   "tafsirEn": "Those greatest losers in deeds are the ones who denied their Lord's signs and disbelieved in them, and denied meeting Him on the Day of Resurrection, so their deeds became void because of their disbelief, and on the Day of Resurrection We shall give them no weight.",
+   "meanings": [
+    {
+     "ar": "فبطلت وذهبت",
+     "en": "were rendered void and lost",
+     "w": "حبطت"
+    },
+    {
+     "ar": "قدرا، فلا نقيم لهم يوم القيامة وزنا",
+     "en": "weight or worth — We will assign them no weight on the Day of Resurrection",
+     "w": "وزنا"
+    }
+   ],
+   "commands": [],
+   "irab": [
+    {
+     "ar": "اسم إشارة مبني في محل رفع مبتدأ",
+     "en": "demonstrative pronoun, in the place of a nominative subject",
+     "word": "أُولَئِكَ"
+    },
+    {
+     "ar": "فعل ماض مبني على الضم، والواو فاعل",
+     "en": "past-tense verb built on damma; the waw is its subject",
+     "word": "كَفَرُوا"
+    },
+    {
+     "ar": "فعل ماض مبني على الفتح",
+     "en": "past-tense verb built on fatha",
+     "word": "حَبِطَتْ"
+    },
+    {
+     "ar": "فاعل مرفوع، والهاء مضاف إليه",
+     "en": "doer of the verb, nominative; the hum is a genitive complement",
+     "word": "أَعْمَالُهُمْ"
+    }
+   ]
+  },
+  {
+   "n": 106,
+   "ar": "ذَ ٰ⁠لِكَ جَزَاۤؤُهُمۡ جَهَنَّمُ بِمَا كَفَرُوا۟ وَٱتَّخَذُوۤا۟ ءَایَـٰتِی وَرُسُلِی هُزُوًا\n",
+   "en": "That is their recompense - Hell - for what they denied and [because] they took My signs and My messengers in ridicule.",
+   "tafsirAr": "ذلك المذكور مِن حبوط أعمالهم جزاؤهم نار جهنم؛ بسبب كفرهم بالله واتخاذهم آياته وحجج رسله استهزاءً وسخرية.",
+   "tafsirEn": "That mentioned loss of their deeds is their recompense: the Fire of Hell, because of their disbelief in Allah and their taking His signs and the proofs of His messengers as mockery and ridicule.",
+   "meanings": [],
+   "commands": [],
+   "irab": [
+    {
+     "ar": "اسم إشارة مبني في محل رفع مبتدأ",
+     "en": "demonstrative pronoun, in the place of a nominative subject",
+     "word": "ذَلِكَ"
+    },
+    {
+     "ar": "خبر مرفوع، والهاء مضاف إليه",
+     "en": "predicate, nominative; the hum is a genitive complement",
+     "word": "جَزَاؤُهُمْ"
+    },
+    {
+     "ar": "بدل من جزاؤهم مرفوع",
+     "en": "appositive of 'their recompense', nominative case",
+     "word": "جَهَنَّمُ"
+    },
+    {
+     "ar": "مفعول به ثانٍ منصوب",
+     "en": "second direct object, accusative case",
+     "word": "هُزُوًا"
+    }
+   ]
+  },
+  {
+   "n": 107,
+   "ar": "إِنَّ ٱلَّذِینَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ كَانَتۡ لَهُمۡ جَنَّـٰتُ ٱلۡفِرۡدَوۡسِ نُزُلًا\n",
+   "en": "Indeed, those who have believed and done righteous deeds - they will have the Gardens of Paradise as a lodging,",
+   "tafsirAr": "إن الذين آمنوا بي، وصدَّقوا رسلي، وعملوا الصالحات، لهم أعلى الجنة وأفضلها منزلا.",
+   "tafsirEn": "Indeed, those who believed in Me, affirmed My messengers, and did righteous deeds shall have the highest and best Paradise as their dwelling.",
+   "meanings": [
+    {
+     "ar": "هي أعلى الجنة وأوسطها وأفضلها",
+     "en": "the Gardens of Al-Firdaws — the highest, middle and best part of Paradise",
+     "w": "جنات الفردوس"
+    }
+   ],
+   "commands": [],
+   "irab": [
+    {
+     "ar": "اسم موصول في محل نصب اسم إن",
+     "en": "relative pronoun, in the place of the accusative subject of 'inna'",
+     "word": "الَّذِينَ"
+    },
+    {
+     "ar": "فعل ماض مبني على الضم، والواو فاعل",
+     "en": "past-tense verb built on damma; the waw is its subject",
+     "word": "آمَنُوا"
+    },
+    {
+     "ar": "اسم كان مرفوع",
+     "en": "subject of 'kana', nominative case",
+     "word": "جَنَّاتُ"
+    },
+    {
+     "ar": "خبر كان منصوب",
+     "en": "predicate of 'kana', accusative case",
+     "word": "نُزُلًا"
+    }
+   ]
+  },
+  {
+   "n": 108,
+   "ar": "خَـٰلِدِینَ فِیهَا لَا یَبۡغُونَ عَنۡهَا حِوَلࣰا\n",
+   "en": "Wherein they abide eternally. They will not desire from it any transfer.",
+   "tafsirAr": "خالدين فيها أبدًا، لا يريدون عنها تحوُّلا؛ لرغبتهم فيها وحبهم لها.",
+   "tafsirEn": "Abiding in it forever, they will not wish to move away from it, because of their desire for it and their love of it.",
+   "meanings": [
+    {
+     "ar": "تحولا وانتقالا عنها",
+     "en": "any change or transfer away from it",
+     "w": "حولا"
+    }
+   ],
+   "commands": [],
+   "irab": [
+    {
+     "ar": "حال منصوبة بالياء لأنها جمع مذكر سالم",
+     "en": "circumstantial accusative (hal), accusative with ya because it is a sound masculine plural",
+     "word": "خَالِدِينَ"
+    },
+    {
+     "ar": "جار ومجرور",
+     "en": "preposition with an attached pronoun, a genitive phrase",
+     "word": "فِيهَا"
+    },
+    {
+     "ar": "فعل مضارع مرفوع بثبوت النون، والواو فاعل",
+     "en": "present-tense verb, nominative by retention of the nun; the waw is its subject",
+     "word": "يَبْغُونَ"
+    },
+    {
+     "ar": "مفعول به منصوب",
+     "en": "direct object, accusative case",
+     "word": "حِوَلًا"
+    }
+   ]
+  },
+  {
+   "n": 109,
+   "ar": "قُل لَّوۡ كَانَ ٱلۡبَحۡرُ مِدَادࣰا لِّكَلِمَـٰتِ رَبِّی لَنَفِدَ ٱلۡبَحۡرُ قَبۡلَ أَن تَنفَدَ كَلِمَـٰتُ رَبِّی وَلَوۡ جِئۡنَا بِمِثۡلِهِۦ مَدَدࣰا\n",
+   "en": "Say, \"If the sea were ink for [writing] the words of my Lord, the sea would be exhausted before the words of my Lord were exhausted, even if We brought the like of it as a supplement.\"",
+   "tafsirAr": "قل -أيها الرسول-: لو كان ماء البحر حبرًا للأقلام التي يكتب بها كلام الله، لنفِد ماء البحر قبل أن تنفد كلمات الله، ولو جئنا بمثل البحر بحارًا أخرى مددًا له. وفي الآية إثبات صفة الكلام لله -تعالى- حقيقة كما يليق بجلاله وكماله.",
+   "tafsirEn": "Say, O Messenger: If the water of the sea were ink for the pens with which Allah's words are written, the sea's water would run out before Allah's words ran out, even if We brought another sea like it as an addition to it. The verse affirms the attribute of speech for Allah, the Exalted, truly, as befits His majesty and perfection.",
+   "meanings": [
+    {
+     "ar": "حبرا يكتب به",
+     "en": "ink to write with",
+     "w": "مدادا"
+    }
+   ],
+   "commands": [],
+   "irab": [
+    {
+     "ar": "فعل أمر مبني على السكون",
+     "en": "imperative verb built on sukun",
+     "word": "قُلْ"
+    },
+    {
+     "ar": "فعل ماض ناقص مبني على الفتح",
+     "en": "defective past-tense verb (kana), built on fatha",
+     "word": "كَانَ"
+    },
+    {
+     "ar": "اسم كان مرفوع",
+     "en": "subject of 'kana', nominative case",
+     "word": "الْبَحْرُ"
+    },
+    {
+     "ar": "خبر كان منصوب",
+     "en": "predicate of 'kana', accusative case",
+     "word": "مِدَادًا"
+    }
+   ]
+  },
+  {
+   "n": 110,
+   "ar": "قُلۡ إِنَّمَاۤ أَنَا۠ بَشَرࣱ مِّثۡلُكُمۡ یُوحَىٰۤ إِلَیَّ أَنَّمَاۤ إِلَـٰهُكُمۡ إِلَـٰهࣱ وَ ٰ⁠حِدࣱۖ فَمَن كَانَ یَرۡجُوا۟ لِقَاۤءَ رَبِّهِۦ فَلۡیَعۡمَلۡ عَمَلࣰا صَـٰلِحࣰا وَلَا یُشۡرِكۡ بِعِبَادَةِ رَبِّهِۦۤ أَحَدَۢا\n",
+   "en": "Say, \"I am only a man like you, to whom has been revealed that your god is one God. So whoever would hope for the meeting with his Lord - let him do righteous work and not associate in the worship of his Lord anyone.\"",
+   "tafsirAr": "قل -أيها الرسول- لهؤلاء المشركين: إنما أنا بشر مثلكم يوحى إليَّ من ربي أنما إلهكم إله واحد، فمَن كان يخاف عذاب ربه ويرجو ثوابه يوم لقائه، فليعمل عملا صالحًا لربه موافقًا لشرعه، ولا يشرك في العبادة معه أحدًا غيره.",
+   "tafsirEn": "Say, O Messenger, to these polytheists: I am only a human being like you, to whom revelation comes from my Lord that your God is only one God, so whoever fears his Lord's punishment and hopes for His reward on the day of meeting Him, let him do a righteous deed for his Lord in accordance with His law, and let him not associate anyone else with Him in worship.",
+   "meanings": [],
+   "commands": [
+    {
+     "ar": "شروط قبول العمل الصالح: الإيمان والإخلاص والموافقة للشرع",
+     "en": "Conditions for a deed to be accepted: faith, sincerity, and conformity with the Law"
+    }
+   ],
+   "irab": [
+    {
+     "ar": "ضمير منفصل مبني في محل رفع مبتدأ",
+     "en": "detached pronoun, in the place of a nominative subject",
+     "word": "أَنَا"
+    },
+    {
+     "ar": "خبر مرفوع",
+     "en": "predicate, nominative case",
+     "word": "بَشَرٌ"
+    },
+    {
+     "ar": "فعل مضارع مبني للمجهول مرفوع",
+     "en": "present-tense passive verb, nominative case",
+     "word": "يُوحَى"
+    },
+    {
+     "ar": "فعل مضارع مجزوم بلام الأمر",
+     "en": "present-tense verb, jussive after the lam of command",
+     "word": "يَعْمَلْ"
+    }
+   ]
+  }
+ ]
+}
