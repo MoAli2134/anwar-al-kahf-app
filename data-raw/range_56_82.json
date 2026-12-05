@@ -1,0 +1,651 @@
+{
+  "verses": [
+    {
+      "ayah": 56,
+      "tafsirEn": "We send the messengers only as bearers of glad tidings of Paradise for the believers who do righteous deeds, and as warners of the Fire for the disbelievers and the disobedient; yet despite the clarity of the truth, the disbelievers argue against their messengers with falsehood out of obstinacy, seeking to remove the truth with it, and they take My Book, My proofs, and what they were warned of regarding punishment as mockery.",
+      "irab": [
+        {
+          "word": "المرسلين",
+          "ar": "مفعول به منصوب وعلامة نصبه الياء",
+          "en": "direct object, accusative case (marked by ya)"
+        },
+        {
+          "word": "مبشرين",
+          "ar": "حال منصوبة وعلامة نصبها الياء",
+          "en": "circumstantial phrase (hal), accusative case"
+        },
+        {
+          "word": "الحق",
+          "ar": "مفعول به منصوب",
+          "en": "direct object, accusative case"
+        },
+        {
+          "word": "هزوا",
+          "ar": "مفعول به ثان منصوب",
+          "en": "second object of 'took', accusative case"
+        }
+      ]
+    },
+    {
+      "ayah": 57,
+      "tafsirEn": "No one is more unjust than one who is admonished by the clear verses of his Lord yet turns away from them to falsehood and forgets the evil deeds his hands have sent forth without repenting; We placed coverings over their hearts so they did not understand the Qur'an or perceive the good in it, and in their ears something like deafness so they did not hear it or benefit from it, and if you call them to faith they will never respond or be guided to it, ever.",
+      "irab": [
+        {
+          "word": "أظلم",
+          "ar": "خبر مرفوع",
+          "en": "predicate (khabar), nominative case"
+        },
+        {
+          "word": "آيات",
+          "ar": "اسم مجرور بالباء",
+          "en": "noun after the preposition 'bi', genitive case"
+        },
+        {
+          "word": "أكنة",
+          "ar": "مفعول به منصوب",
+          "en": "direct object, accusative case"
+        },
+        {
+          "word": "أبدا",
+          "ar": "ظرف زمان منصوب",
+          "en": "adverb of time, accusative case"
+        }
+      ]
+    },
+    {
+      "ayah": 58,
+      "tafsirEn": "Your Lord is Forgiving of the sins of His servants when they repent, and Merciful toward them; if He were to punish those who turn away from His verses for the sins and misdeeds they have earned, He would hasten the punishment for them, but He is Forbearing and does not hasten it — rather, they have an appointed time when they will be recompensed for their deeds, from which they have no escape or evasion.",
+      "irab": [
+        {
+          "word": "ربك",
+          "ar": "مبتدأ مرفوع",
+          "en": "subject (mubtada'), nominative case"
+        },
+        {
+          "word": "الغفور",
+          "ar": "خبر مرفوع",
+          "en": "predicate (khabar), nominative case"
+        },
+        {
+          "word": "العذاب",
+          "ar": "مفعول به منصوب",
+          "en": "direct object, accusative case"
+        },
+        {
+          "word": "موعد",
+          "ar": "مبتدأ مؤخر مرفوع",
+          "en": "delayed subject, nominative case"
+        }
+      ]
+    },
+    {
+      "ayah": 59,
+      "tafsirEn": "Those towns near you — such as the towns of the people of Hud, Salih, Lot and Shu'ayb — We destroyed them when their people wronged by disbelief, and We set for their destruction a fixed time and term, and when it came the punishment reached them and Allah destroyed them with it.",
+      "irab": [
+        {
+          "word": "تلك",
+          "ar": "اسم إشارة مبني في محل رفع مبتدأ",
+          "en": "demonstrative pronoun, subject in nominative position"
+        },
+        {
+          "word": "القرى",
+          "ar": "بدل مرفوع",
+          "en": "appositive (badal), nominative case"
+        },
+        {
+          "word": "موعدا",
+          "ar": "مفعول به منصوب",
+          "en": "direct object, accusative case"
+        }
+      ]
+    },
+    {
+      "ayah": 60,
+      "tafsirEn": "And mention when Moses said to his servant Joshua son of Nun: 'I will keep travelling until I reach the meeting-place of the two seas, or travel a long time until I reach the righteous servant, to learn from him knowledge I do not have.'",
+      "irab": [
+        {
+          "word": "موسى",
+          "ar": "فاعل مرفوع وعلامة رفعه الضمة المقدرة",
+          "en": "subject (fa'il), nominative case (estimated damma)"
+        },
+        {
+          "word": "فتاه",
+          "ar": "اسم مجرور باللام",
+          "en": "noun after the preposition 'li', genitive case"
+        },
+        {
+          "word": "مجمع",
+          "ar": "مفعول به منصوب",
+          "en": "direct object, accusative case"
+        },
+        {
+          "word": "حقبا",
+          "ar": "ظرف زمان منصوب",
+          "en": "adverb of time, accusative case"
+        }
+      ]
+    },
+    {
+      "ayah": 61,
+      "tafsirEn": "They pressed on in their journey, and when they reached the meeting-place of the two seas they sat by a rock and forgot their fish, which Moses had been commanded to take with him as provision for them and which Joshua carried in a basket; then the fish came back to life and slipped down into the sea, taking an open path through it.",
+      "irab": [
+        {
+          "word": "بلغا",
+          "ar": "فعل ماض مبني على الفتح والألف فاعل",
+          "en": "past-tense verb with the dual alif as subject"
+        },
+        {
+          "word": "مجمع",
+          "ar": "مفعول به منصوب",
+          "en": "direct object, accusative case"
+        },
+        {
+          "word": "حوتهما",
+          "ar": "مفعول به منصوب",
+          "en": "direct object, accusative case"
+        },
+        {
+          "word": "سربا",
+          "ar": "حال منصوبة",
+          "en": "circumstantial phrase (hal), accusative case"
+        }
+      ]
+    },
+    {
+      "ayah": 62,
+      "tafsirEn": "When they had left the place where they forgot the fish and Moses felt hungry, he said to his servant: 'Bring us our lunch; we have certainly met with weariness in this journey of ours.'",
+      "irab": [
+        {
+          "word": "جاوزا",
+          "ar": "فعل ماض مبني على الفتح والألف فاعل",
+          "en": "past-tense verb with the dual alif as subject"
+        },
+        {
+          "word": "غداءنا",
+          "ar": "مفعول به منصوب",
+          "en": "direct object, accusative case"
+        },
+        {
+          "word": "نصبا",
+          "ar": "مفعول به منصوب",
+          "en": "direct object, accusative case"
+        },
+        {
+          "word": "هذا",
+          "ar": "اسم إشارة مبني في محل جر نعت",
+          "en": "demonstrative pronoun, adjective in genitive position"
+        }
+      ]
+    },
+    {
+      "ayah": 63,
+      "tafsirEn": "His servant said to him: 'Do you remember when we took refuge at the rock where we rested? I forgot to tell you what happened to the fish; nothing made me forget to mention it to you except Satan. The dead fish came back to life, leapt into the sea, took a path through it, and its affair was something to be marvelled at.'",
+      "irab": [
+        {
+          "word": "نسيت",
+          "ar": "فعل ماض مبني على السكون والتاء فاعل",
+          "en": "past-tense verb with the first-person ta as subject"
+        },
+        {
+          "word": "الحوت",
+          "ar": "مفعول به منصوب",
+          "en": "direct object, accusative case"
+        },
+        {
+          "word": "الشيطان",
+          "ar": "فاعل مرفوع",
+          "en": "subject (fa'il), nominative case"
+        },
+        {
+          "word": "عجبا",
+          "ar": "حال منصوبة",
+          "en": "circumstantial phrase (hal), accusative case"
+        }
+      ]
+    },
+    {
+      "ayah": 64,
+      "tafsirEn": "Moses said: 'What happened is what we were seeking, for it is a sign for me of the place of the righteous servant.' So they returned, tracing back their footsteps until they reached the rock.",
+      "irab": [
+        {
+          "word": "ذلك",
+          "ar": "اسم إشارة مبني في محل رفع مبتدأ",
+          "en": "demonstrative pronoun, subject in nominative position"
+        },
+        {
+          "word": "ما",
+          "ar": "اسم موصول مبني في محل رفع خبر",
+          "en": "relative pronoun, predicate in nominative position"
+        },
+        {
+          "word": "قصصا",
+          "ar": "حال منصوبة",
+          "en": "circumstantial phrase (hal), accusative case"
+        }
+      ]
+    },
+    {
+      "ayah": 65,
+      "tafsirEn": "There they found a righteous servant of Our servants, al-Khidr — peace be upon him — a prophet of Allah's prophets whom Allah took to Himself; We had given him mercy from Us and taught him great knowledge from Our presence.",
+      "irab": [
+        {
+          "word": "عبدا",
+          "ar": "مفعول به منصوب",
+          "en": "direct object, accusative case"
+        },
+        {
+          "word": "رحمة",
+          "ar": "مفعول به ثان منصوب",
+          "en": "second object, accusative case"
+        },
+        {
+          "word": "علما",
+          "ar": "مفعول به منصوب",
+          "en": "direct object, accusative case"
+        },
+        {
+          "word": "لدنا",
+          "ar": "ظرف مكان منصوب",
+          "en": "adverb of place, accusative case"
+        }
+      ]
+    },
+    {
+      "ayah": 66,
+      "tafsirEn": "Moses greeted him and said to him: 'Will you allow me to follow you, so that you may teach me some of the knowledge Allah has taught you, by which I may be guided and benefit?'",
+      "irab": [
+        {
+          "word": "هل",
+          "ar": "حرف استفهام مبني",
+          "en": "interrogative particle"
+        },
+        {
+          "word": "أتبعك",
+          "ar": "فعل مضارع مرفوع والكاف ضمير مفعول به",
+          "en": "present-tense verb, nominative; its suffix pronoun is the object"
+        },
+        {
+          "word": "رشدا",
+          "ar": "حال منصوبة",
+          "en": "circumstantial phrase (hal), accusative case"
+        }
+      ]
+    },
+    {
+      "ayah": 67,
+      "tafsirEn": "Al-Khidr said to him: 'You, Moses, will not be able to bear patiently following me and keeping my company.'",
+      "irab": [
+        {
+          "word": "إنك",
+          "ar": "إن حرف ناسخ والكاف اسمها",
+          "en": "the particle 'inna' and its subject pronoun, accusative case"
+        },
+        {
+          "word": "تستطيع",
+          "ar": "فعل مضارع مرفوع",
+          "en": "present-tense verb, nominative case"
+        },
+        {
+          "word": "صبرا",
+          "ar": "مفعول به منصوب",
+          "en": "direct object, accusative case"
+        }
+      ]
+    },
+    {
+      "ayah": 68,
+      "tafsirEn": "'And how could you be patient with what I will do of matters hidden from you, from what Allah the Exalted has taught me?'",
+      "irab": [
+        {
+          "word": "كيف",
+          "ar": "اسم استفهام مبني في محل نصب حال",
+          "en": "interrogative word, circumstantial phrase in accusative position"
+        },
+        {
+          "word": "تصبر",
+          "ar": "فعل مضارع مرفوع",
+          "en": "present-tense verb, nominative case"
+        },
+        {
+          "word": "خبرا",
+          "ar": "تمييز منصوب",
+          "en": "distinguishing accusative (tamyiiz)"
+        },
+        {
+          "word": "ما",
+          "ar": "اسم موصول مبني في محل جر بحرف الجر",
+          "en": "relative pronoun after a preposition, genitive position"
+        }
+      ]
+    },
+    {
+      "ayah": 69,
+      "tafsirEn": "Moses said to him: 'You will find me, if Allah wills, patient with what I see from you, and I will not disobey any command you give me.'",
+      "irab": [
+        {
+          "word": "ستجدني",
+          "ar": "فعل مضارع مرفوع والنون للوقاية والياء مفعول به",
+          "en": "present-tense verb, nominative; the suffix pronoun is its object"
+        },
+        {
+          "word": "صابرا",
+          "ar": "مفعول به ثان منصوب",
+          "en": "second object, accusative case"
+        },
+        {
+          "word": "أمرا",
+          "ar": "مفعول به منصوب",
+          "en": "direct object, accusative case"
+        }
+      ]
+    },
+    {
+      "ayah": 70,
+      "tafsirEn": "Al-Khidr agreed and said to him: 'If you accompany me, do not ask me about anything you object to, until I explain to you of its matter what is hidden from you, without your asking.'",
+      "irab": [
+        {
+          "word": "اتبعتني",
+          "ar": "فعل ماض مبني على السكون والتاء فاعل",
+          "en": "past-tense verb with the second-person ta as subject"
+        },
+        {
+          "word": "تسألني",
+          "ar": "فعل مضارع مجزوم بلا الناهية",
+          "en": "present-tense verb, jussive after the prohibitive 'la'"
+        },
+        {
+          "word": "ذكرا",
+          "ar": "مفعول به منصوب",
+          "en": "direct object, accusative case"
+        }
+      ]
+    },
+    {
+      "ayah": 71,
+      "tafsirEn": "So they set out walking along the shore; a ship passed by them, and they asked its people to take them aboard. When they had boarded, al-Khidr pulled out a plank from the ship and made a hole in it, so Moses said to him: 'Have you made a hole in the ship to drown its people, though they carried us without charge? You have certainly done a detestable thing.'",
+      "irab": [
+        {
+          "word": "ركبا",
+          "ar": "فعل ماض مبني على الفتح والألف فاعل",
+          "en": "past-tense verb with the dual alif as subject"
+        },
+        {
+          "word": "السفينة",
+          "ar": "اسم مجرور بفي",
+          "en": "noun after the preposition 'fi', genitive case"
+        },
+        {
+          "word": "أهلها",
+          "ar": "مفعول به منصوب",
+          "en": "direct object, accusative case"
+        },
+        {
+          "word": "إمرا",
+          "ar": "نعت منصوب",
+          "en": "adjective, accusative case"
+        }
+      ]
+    },
+    {
+      "ayah": 72,
+      "tafsirEn": "Al-Khidr said to him: 'I told you from the very beginning: you will not be able to be patient with my company.'",
+      "irab": [
+        {
+          "word": "ألم",
+          "ar": "همزة استفهام ولم حرف جزم",
+          "en": "interrogative hamza and the jussive particle 'lam'"
+        },
+        {
+          "word": "أقل",
+          "ar": "فعل مضارع مجزوم بلم",
+          "en": "present-tense verb, jussive case"
+        },
+        {
+          "word": "صبرا",
+          "ar": "مفعول به منصوب",
+          "en": "direct object, accusative case"
+        }
+      ]
+    },
+    {
+      "ayah": 73,
+      "tafsirEn": "Moses said, apologising: 'Do not hold me to account for forgetting your condition upon me, and do not burden me with hardship in learning from you; deal with me with ease and gentleness.'",
+      "irab": [
+        {
+          "word": "تؤاخذني",
+          "ar": "فعل مضارع مجزوم بلا الناهية",
+          "en": "present-tense verb, jussive after the prohibitive 'la'"
+        },
+        {
+          "word": "أمري",
+          "ar": "اسم مجرور بمن",
+          "en": "noun after the preposition 'min', genitive case"
+        },
+        {
+          "word": "عسرا",
+          "ar": "مفعول به ثان منصوب",
+          "en": "second object, accusative case"
+        }
+      ]
+    },
+    {
+      "ayah": 74,
+      "tafsirEn": "Al-Khidr accepted his excuse; then they left the ship, and while they were walking along the shore they saw a boy playing with other boys, and al-Khidr killed him. Moses objected and said: 'How could you kill a pure soul that has not reached the age of accountability and has not killed a soul, so as to deserve being killed in return? You have certainly done a greatly detestable thing.'",
+      "irab": [
+        {
+          "word": "لقيا",
+          "ar": "فعل ماض مبني على الفتح والألف فاعل",
+          "en": "past-tense verb with the dual alif as subject"
+        },
+        {
+          "word": "غلاما",
+          "ar": "مفعول به منصوب",
+          "en": "direct object, accusative case"
+        },
+        {
+          "word": "نفسا",
+          "ar": "مفعول به منصوب",
+          "en": "direct object, accusative case"
+        },
+        {
+          "word": "نكرا",
+          "ar": "نعت منصوب",
+          "en": "adjective, accusative case"
+        }
+      ]
+    },
+    {
+      "ayah": 75,
+      "tafsirEn": "Al-Khidr said to Moses, reproaching and reminding him: 'Did I not tell you that you will never be able to be patient with me over what you see of my actions, of which you have no knowledge?'",
+      "irab": [
+        {
+          "word": "لك",
+          "ar": "جار ومجرور",
+          "en": "prepositional phrase, genitive case"
+        },
+        {
+          "word": "تستطيع",
+          "ar": "فعل مضارع مرفوع",
+          "en": "present-tense verb, nominative case"
+        },
+        {
+          "word": "صبرا",
+          "ar": "مفعول به منصوب",
+          "en": "direct object, accusative case"
+        }
+      ]
+    },
+    {
+      "ayah": 76,
+      "tafsirEn": "Moses said to him: 'If I ask you about anything after this time, then leave me and do not keep me as your companion; you have fully attained the excuse in my regard and have not fallen short, for you told me I would not be able to be patient with you.'",
+      "irab": [
+        {
+          "word": "سألتك",
+          "ar": "فعل ماض مبني على السكون والتاء فاعل",
+          "en": "past-tense verb with the second-person ta as subject"
+        },
+        {
+          "word": "تصاحبني",
+          "ar": "فعل مضارع مجزوم بلا الناهية",
+          "en": "present-tense verb, jussive after the prohibitive 'la'"
+        },
+        {
+          "word": "عذرا",
+          "ar": "مفعول به منصوب",
+          "en": "direct object, accusative case"
+        }
+      ]
+    },
+    {
+      "ayah": 77,
+      "tafsirEn": "So Moses and al-Khidr went on until they came to the people of a town and asked them for food by way of hospitality, but the people of the town refused to host them. Then they found in it a leaning wall about to fall, so al-Khidr straightened its tilt until it stood level, and Moses said to him: 'If you wished, you could have taken a wage for this work to spend on obtaining our food, since they did not host us.'",
+      "irab": [
+        {
+          "word": "أتيا",
+          "ar": "فعل ماض مبني على الفتح والألف فاعل",
+          "en": "past-tense verb with the dual alif as subject"
+        },
+        {
+          "word": "أهل",
+          "ar": "مفعول به منصوب",
+          "en": "direct object, accusative case"
+        },
+        {
+          "word": "جدارا",
+          "ar": "مفعول به منصوب",
+          "en": "direct object, accusative case"
+        },
+        {
+          "word": "أجرا",
+          "ar": "مفعول به منصوب",
+          "en": "direct object, accusative case"
+        }
+      ]
+    },
+    {
+      "ayah": 78,
+      "tafsirEn": "Al-Khidr said to Moses: 'This is the time of parting between me and you; I will tell you about the actions of mine that you objected to, which you could not patiently refrain from asking about and objecting to.'",
+      "irab": [
+        {
+          "word": "هذا",
+          "ar": "اسم إشارة مبني في محل رفع مبتدأ",
+          "en": "demonstrative pronoun, subject in nominative position"
+        },
+        {
+          "word": "فراق",
+          "ar": "خبر مرفوع",
+          "en": "predicate (khabar), nominative case"
+        },
+        {
+          "word": "صبرا",
+          "ar": "مفعول به منصوب",
+          "en": "direct object, accusative case"
+        }
+      ]
+    },
+    {
+      "ayah": 79,
+      "tafsirEn": "'As for the ship I made a hole in, it belonged to poor people who worked at sea upon it seeking provision, so I wanted to damage it with that hole, because ahead of them was a king who seizes every sound ship by force from its owners.'",
+      "irab": [
+        {
+          "word": "السفينة",
+          "ar": "مبتدأ مرفوع",
+          "en": "subject (mubtada'), nominative case"
+        },
+        {
+          "word": "مساكين",
+          "ar": "مضاف إليه مجرور وعلامة جره الفتحة",
+          "en": "genitive annexed noun, genitive case (marked by fatha, diptote)"
+        },
+        {
+          "word": "ملك",
+          "ar": "مبتدأ مؤخر مرفوع",
+          "en": "delayed subject, nominative case"
+        },
+        {
+          "word": "غصبا",
+          "ar": "حال منصوبة",
+          "en": "circumstantial phrase (hal), accusative case"
+        }
+      ]
+    },
+    {
+      "ayah": 80,
+      "tafsirEn": "'As for the boy I killed, in Allah's knowledge he was a disbeliever, while his father and mother were believers; we feared that if the boy remained alive he would drive his parents to disbelief and transgression, because of their love for him or their need of him.'",
+      "irab": [
+        {
+          "word": "الغلام",
+          "ar": "مبتدأ مرفوع",
+          "en": "subject (mubtada'), nominative case"
+        },
+        {
+          "word": "أبواه",
+          "ar": "مبتدأ مرفوع وعلامة رفعه الألف",
+          "en": "subject, nominative case (marked by alif)"
+        },
+        {
+          "word": "مؤمنين",
+          "ar": "خبر مرفوع وعلامة رفعه الياء",
+          "en": "predicate, nominative case (marked by ya)"
+        },
+        {
+          "word": "طغيانا",
+          "ar": "مفعول به منصوب",
+          "en": "direct object, accusative case"
+        }
+      ]
+    },
+    {
+      "ayah": 81,
+      "tafsirEn": "'So we intended that Allah should replace for his parents one better than him in righteousness, religion and dutifulness toward them.'",
+      "irab": [
+        {
+          "word": "أردنا",
+          "ar": "فعل ماض مبني على السكون ونا فاعل",
+          "en": "past-tense verb with the plural 'na' as subject"
+        },
+        {
+          "word": "خيرا",
+          "ar": "مفعول به ثان منصوب",
+          "en": "second object, accusative case"
+        },
+        {
+          "word": "زكاة",
+          "ar": "تمييز منصوب",
+          "en": "distinguishing accusative (tamyiiz)"
+        },
+        {
+          "word": "رحما",
+          "ar": "تمييز منصوب",
+          "en": "distinguishing accusative (tamyiiz)"
+        }
+      ]
+    },
+    {
+      "ayah": 82,
+      "tafsirEn": "'As for the wall whose tilt I straightened until it stood level, it belonged to two orphan boys in the town where the wall was, and beneath it was a treasure of gold and silver for them, and their father was a righteous man; so your Lord wanted them to grow up and reach their strength, and to extract their treasure as a mercy from your Lord toward them. And I did not do all that you saw me do, Moses, of my own accord or from myself — I only did it by Allah's command. That which I have explained to you of its reasons is the outcome of the matters you could not patiently refrain from asking about and objecting to.'",
+      "irab": [
+        {
+          "word": "الجدار",
+          "ar": "مبتدأ مرفوع",
+          "en": "subject (mubtada'), nominative case"
+        },
+        {
+          "word": "كنز",
+          "ar": "مبتدأ مؤخر مرفوع",
+          "en": "delayed subject, nominative case"
+        },
+        {
+          "word": "رحمة",
+          "ar": "مفعول لأجله منصوب",
+          "en": "purpose accusative (maf'ul li-ajlih), accusative case"
+        },
+        {
+          "word": "تأويل",
+          "ar": "خبر مرفوع",
+          "en": "predicate (khabar), nominative case"
+        }
+      ]
+    }
+  ]
+}
