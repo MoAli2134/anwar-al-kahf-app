@@ -177,8 +177,11 @@ v1.0.0 was signed with the GitHub Actions runner's **temporary debug key**.
 v1.1.0 uses a **dedicated release keystore** (same `applicationId`
 `com.anwaralkahf.anwar_al_kahf`, `versionCode` 2):
 
-- Keystore file: `android/app/release.keystore` — **never committed**
-  (in `.gitignore`); a backup copy is kept by the developer off-repo.
+- Keystore file: `android/app/release.keystore` — **never committed
+  unencrypted** (in `.gitignore`); an AES-256-encrypted copy is committed
+  as `android/app/release.keystore.enc`, and the workflow decrypts it with
+  the passphrase from the secret `KEYSTORE_PASSPHRASE`. A backup copy of
+  both the keystore and the `.enc` file is kept by the developer off-repo.
 - Alias: `anwar`, RSA 2048, valid 10,000 days (6 Dec 2026 → 23 Apr 2054).
 - SHA-256 fingerprint:
   `4A:A6:34:E2:C9:91:29:B2:8E:89:13:54:0E:4B:8D:D2:6A:E6:73:88:F7:1D:3B:ED:5C:89:BD:D3:B2:03:42:7C`
@@ -188,16 +191,20 @@ v1.1.0 uses a **dedicated release keystore** (same `applicationId`
   first one, so nothing is affected).
 - `android/app/build.gradle` loads `android/key.properties` and signs the
   `release` buildType with `signingConfig release` (not debug).
-- `.github/workflows/build-apk.yml` (Java 17 pinned) decodes the keystore
-  from the secret `KEYSTORE_BASE64` into `android/app/release.keystore` and
-  writes `android/key.properties` from the secrets below.
+- `.github/workflows/build-apk.yml` (Java 17 pinned) decrypts
+  `android/app/release.keystore.enc` into `android/app/release.keystore`
+  using the secret `KEYSTORE_PASSPHRASE` and writes
+  `android/key.properties` from the secrets below. (An earlier
+  `KEYSTORE_BASE64` secret was abandoned: its long value was corrupted
+  when pasted into GitHub, and the build failed in run #69 with
+  "base64: error: invalid input". That secret is no longer used.)
 
 **GitHub secrets the repo owner must create** (Settings → Secrets and
 variables → Actions → New repository secret):
 
 | Secret | Value |
 |---|---|
-| `KEYSTORE_BASE64` | base64 of `android/app/release.keystore` |
+| `KEYSTORE_PASSPHRASE` | passphrase that decrypts `release.keystore.enc` |
 | `KEY_ALIAS` | `anwar` |
 | `KEY_PASSWORD` | the store password (see below) |
 | `STORE_PASSWORD` | the store password (same value) |
