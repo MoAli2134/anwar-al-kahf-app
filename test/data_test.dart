@@ -35,6 +35,52 @@ void main() {
         greaterThanOrEqualTo(70));
     expect(verses.where((v) => v.commands.isNotEmpty).length,
         greaterThanOrEqualTo(50));
+    // v1.1.0: Mushaf pages 293-304.
+    expect(verses[0].page, 293);
+    expect(verses[3].page, 293);
+    expect(verses[4].page, 294);
+    expect(verses[14].page, 294);
+    expect(verses[15].page, 295);
+    expect(verses[97].page, 304);
+    expect(verses[109].page, 304);
+    for (final v in verses) {
+      expect(v.page, inInclusiveRange(293, 304), reason: 'v${v.n} page');
+    }
+    // v1.1.0: tafsir tiers present. Al-Miqbas was removed entirely
+    // (user: no empty content at all) — its source returns no text for
+    // any verse of this surah. Al-Waseet is blank on 8 verses and the
+    // app simply does not offer it for those verses.
+    expect(tafsirEditions.length, 5);
+    expect(
+        tafsirEditions
+            .where((e) => e.tier == TafsirTier.long)
+            .map((e) => e.id)
+            .toList(),
+        ['qurtubi']);
+    expect(verses.where((v) => v.tafsirJalalayn.trim().isNotEmpty).length,
+        110);
+    expect(verses.where((v) => v.tafsirBaghawi.trim().isNotEmpty).length,
+        110);
+    expect(verses.where((v) => v.tafsirQurtubi.trim().isNotEmpty).length,
+        110);
+    expect(verses.where((v) => v.tafsirWaseet.trim().isNotEmpty).length,
+        102);
+    expect(verses.where((v) => v.tafsirWaseet.trim().isEmpty).map((v) => v.n).toList(),
+        [20, 30, 31, 36, 41, 70, 98, 106]);
+    // Every tier has at least one non-empty edition for every verse —
+    // the invariant the viewer relies on (no gap notes needed).
+    for (final v in verses) {
+      for (final tier in TafsirTier.values) {
+        expect(
+            tafsirEditions.any((e) =>
+                e.tier == tier && v.tafsirText(e.id).trim().isNotEmpty),
+            true,
+            reason: 'v${v.n} tier ${tier.name} has no edition');
+      }
+    }
+    // Meanings carry their source label.
+    expect(verses.expand((v) => v.meanings).every((m) => m.source.isNotEmpty),
+        true);
   });
 
   test('audio URLs follow the verified pattern', () {
@@ -45,5 +91,40 @@ void main() {
     expect(ayahAudioUrl(110),
         'https://everyayah.com/data/mahmoud_ali_al_banna_32kbps/018110.mp3');
     expect(fullSurahAudioUrlPrimary, contains('mp3quran.net'));
+  });
+
+  test('reciters: 4 reciters, per-ayah only where verified', () {
+    expect(reciters.length, 4);
+    expect(reciters.map((r) => r.id).toList(),
+        ['banna', 'minshawi', 'jalil', 'saleh']);
+    // Banna + Minshawi: per-ayah files verified 200 OK.
+    expect(reciters[0].hasPerAyah, true);
+    expect(reciters[0].ayahUrl(1),
+        'https://everyayah.com/data/mahmoud_ali_al_banna_32kbps/018001.mp3');
+    expect(reciters[1].hasPerAyah, true);
+    expect(reciters[1].ayahUrl(90),
+        'https://everyayah.com/data/Menshawi_32kbps/018090.mp3');
+    // Khaled Al-Jalil + Hassan Saleh: full-surah only (EveryAyah 404).
+    expect(reciters[2].hasPerAyah, false);
+    expect(reciters[2].fullSurahUrl,
+        'https://cdn.mp3quran.net/audio/khalid-jalil/r1/018.mp3');
+    expect(reciters[3].hasPerAyah, false);
+    expect(reciters[3].fullSurahUrl,
+        'https://cdn.mp3quran.net/audio/hassan-saleh/r1/018.mp3');
+  });
+
+  test('mushaf page ranges cover all 110 verses', () {
+    expect(mushafPages.length, 12);
+    var covered = <int>{};
+    mushafPages.forEach((page, range) {
+      expect(range[0], lessThanOrEqualTo(range[1]));
+      for (var n = range[0]; n <= range[1]; n++) {
+        expect(covered.add(n), true, reason: 'verse $n on two pages');
+      }
+    });
+    expect(covered.length, 110);
+    expect(mushafPages[293], [1, 4]);
+    expect(mushafPages[294], [5, 15]);
+    expect(mushafPages[304], [98, 110]);
   });
 }
