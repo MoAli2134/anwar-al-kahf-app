@@ -1,17 +1,37 @@
 import 'dart:convert';
 import 'package:flutter/services.dart';
 
-/// One word-meaning entry.
+/// Arabic-Indic digits for Mushaf verse markers and page numbers.
+String arabicIndic(int n) {
+  const digits = '٠١٢٣٤٥٦٧٨٩';
+  return n.toString().split('').map((c) => digits[int.parse(c)]).join();
+}
+
+/// One word-meaning entry. `source` names the reference the entry was
+/// taken from, where known (v1.0.0 entries: Gharib Al-Quran by Al-Khudairi
+/// + Al-Muyassar fi Al-Gharib).
 class MeaningEntry {
   final String word;
   final String ar;
   final String en;
-  const MeaningEntry({required this.word, required this.ar, required this.en});
+  final String source;
+  const MeaningEntry(
+      {required this.word,
+      required this.ar,
+      required this.en,
+      this.source = ''});
   factory MeaningEntry.fromJson(Map<String, dynamic> j) => MeaningEntry(
         word: j['w'] as String,
         ar: j['ar'] as String,
         en: j['en'] as String,
+        source: (j['src'] as String?) ?? '',
       );
+  Map<String, dynamic> toJson() => {
+        'w': word,
+        'ar': ar,
+        'en': en,
+        if (source.isNotEmpty) 'src': source,
+      };
 }
 
 /// One command / prohibition entry.
@@ -36,13 +56,47 @@ class IrabEntry {
       );
 }
 
+/// Tafsir tiers (v1.1.0), two tafsirs per tier. All Arabic except the
+/// concise English rendering of al-Muyassar.
+enum TafsirTier { concise, medium, long }
+
+/// One tafsir edition inside a tier.
+class TafsirEdition {
+  final String id; // e.g. 'jalalayn'
+  final String nameAr;
+  final String nameEn;
+  final TafsirTier tier;
+  const TafsirEdition(this.id, this.nameAr, this.nameEn, this.tier);
+}
+
+const List<TafsirEdition> tafsirEditions = [
+  TafsirEdition('muyassar', 'التفسير الميسر', 'Tafsir al-Muyassar',
+      TafsirTier.concise),
+  TafsirEdition('jalalayn', 'تفسير الجلالين', 'Tafsir al-Jalalayn',
+      TafsirTier.concise),
+  TafsirEdition('waseet', 'التفسير الوسيط', 'Tafsir al-Waseet',
+      TafsirTier.medium),
+  TafsirEdition('baghawi', 'تفسير البغوي', 'Tafsir al-Baghawi',
+      TafsirTier.medium),
+  TafsirEdition('qurtubi', 'تفسير القرطبي', 'Tafsir al-Qurtubi',
+      TafsirTier.long),
+  TafsirEdition('miqbas', 'تنوير المقباس', 'Tanwir al-Miqbas',
+      TafsirTier.long),
+];
+
 /// A single verse of Surah Al-Kahf with all its study data.
 class Verse {
   final int n;
   final String ar; // Uthmani Arabic text (Bismillah stripped from v1)
   final String en; // Sahih International translation
+  final int page; // Mushaf page (293-304)
   final String tafsirAr; // Tafsir al-Muyassar (Arabic)
   final String tafsirEn; // Concise English rendering of al-Muyassar
+  final String tafsirJalalayn;
+  final String tafsirWaseet;
+  final String tafsirBaghawi;
+  final String tafsirQurtubi;
+  final String tafsirMiqbas; // Empty for Surah 18 from AlQuran Cloud (v1.1.0)
   final List<MeaningEntry> meanings;
   final List<CommandEntry> commands;
   final List<IrabEntry> irab;
@@ -51,19 +105,51 @@ class Verse {
     required this.n,
     required this.ar,
     required this.en,
+    required this.page,
     required this.tafsirAr,
     required this.tafsirEn,
+    this.tafsirJalalayn = '',
+    this.tafsirWaseet = '',
+    this.tafsirBaghawi = '',
+    this.tafsirQurtubi = '',
+    this.tafsirMiqbas = '',
     required this.meanings,
     required this.commands,
     required this.irab,
   });
 
+  /// Text of one tafsir edition for this verse ('' when unavailable).
+  String tafsirText(String editionId) {
+    switch (editionId) {
+      case 'muyassar':
+        return tafsirAr;
+      case 'jalalayn':
+        return tafsirJalalayn;
+      case 'waseet':
+        return tafsirWaseet;
+      case 'baghawi':
+        return tafsirBaghawi;
+      case 'qurtubi':
+        return tafsirQurtubi;
+      case 'miqbas':
+        return tafsirMiqbas;
+      default:
+        return '';
+    }
+  }
+
   factory Verse.fromJson(Map<String, dynamic> j) => Verse(
         n: j['n'] as int,
         ar: j['ar'] as String,
         en: j['en'] as String,
+        page: (j['page'] as int?) ?? 293,
         tafsirAr: j['tafsirAr'] as String,
         tafsirEn: j['tafsirEn'] as String,
+        tafsirJalalayn: (j['tafsirJalalayn'] as String?) ?? '',
+        tafsirWaseet: (j['tafsirWaseet'] as String?) ?? '',
+        tafsirBaghawi: (j['tafsirBaghawi'] as String?) ?? '',
+        tafsirQurtubi: (j['tafsirQurtubi'] as String?) ?? '',
+        tafsirMiqbas: (j['tafsirMiqbas'] as String?) ?? '',
         meanings: (j['meanings'] as List)
             .map((e) => MeaningEntry.fromJson(e as Map<String, dynamic>))
             .toList(),
@@ -87,12 +173,84 @@ Future<List<Verse>> loadVerses() async {
     ..sort((a, b) => a.n.compareTo(b.n));
 }
 
-/// Per-ayah audio URL for Sheikh Mahmoud Ali Al-Banna (Murattal, Hafs).
-/// Verified 200 OK on 2026-12-05 for 018001 / 018090 / 018110.
-String ayahAudioUrl(int n) =>
-    'https://everyayah.com/data/mahmoud_ali_al_banna_32kbps/018${n.toString().padLeft(3, '0')}.mp3';
+/// Mushaf page ranges for Surah Al-Kahf (verified from ar.json `page`).
+/// page -> [first verse, last verse]
+const Map<int, List<int>> mushafPages = {
+  293: [1, 4],
+  294: [5, 15],
+  295: [16, 20],
+  296: [21, 27],
+  297: [28, 34],
+  298: [35, 45],
+  299: [46, 53],
+  300: [54, 61],
+  301: [62, 74],
+  302: [75, 83],
+  303: [84, 97],
+  304: [98, 110],
+};
 
-/// Full-surah fallback files (verified).
+/// One reciter. `perAyahBase` is null when no per-ayah files exist and
+/// the reciter is full-surah only.
+class Reciter {
+  final String id;
+  final String nameAr;
+  final String nameEn;
+  final String? perAyahBase; // e.g. https://everyayah.com/data/.../018NNN.mp3
+  final String fullSurahUrl;
+  final String? fullSurahFallback;
+  const Reciter({
+    required this.id,
+    required this.nameAr,
+    required this.nameEn,
+    this.perAyahBase,
+    required this.fullSurahUrl,
+    this.fullSurahFallback,
+  });
+
+  bool get hasPerAyah => perAyahBase != null;
+
+  String ayahUrl(int n) =>
+      '${perAyahBase!}${n.toString().padLeft(3, '0')}.mp3';
+}
+
+const List<Reciter> reciters = [
+  Reciter(
+    id: 'banna',
+    nameAr: 'محمود علي البنا',
+    nameEn: 'Mahmoud Ali Al-Banna',
+    perAyahBase: 'https://everyayah.com/data/mahmoud_ali_al_banna_32kbps/018',
+    fullSurahUrl: 'https://cdn.mp3quran.net/audio/mahmoud-banna/r1/018.mp3',
+    fullSurahFallback: 'https://server8.mp3quran.net/bna/018.mp3',
+  ),
+  Reciter(
+    id: 'minshawi',
+    nameAr: 'محمد صديق المنشاوي',
+    nameEn: 'Muhammad Siddiq Al-Minshawi',
+    perAyahBase: 'https://everyayah.com/data/Menshawi_32kbps/018',
+    fullSurahUrl:
+        'https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/018.mp3',
+  ),
+  Reciter(
+    id: 'jalil',
+    nameAr: 'خالد الجليل',
+    nameEn: 'Khaled Al-Jalil',
+    // No per-ayah files exist (EveryAyah 404, verified 6 Dec 2026).
+    fullSurahUrl: 'https://cdn.mp3quran.net/audio/khalid-jalil/r1/018.mp3',
+  ),
+  Reciter(
+    id: 'saleh',
+    nameAr: 'حسن صالح',
+    nameEn: 'Hassan Saleh',
+    // No per-ayah files exist (EveryAyah 404, verified 6 Dec 2026).
+    fullSurahUrl: 'https://cdn.mp3quran.net/audio/hassan-saleh/r1/018.mp3',
+  ),
+];
+
+/// Per-ayah audio URL for the default reciter (Banna) — kept for tests.
+String ayahAudioUrl(int n) => reciters.first.ayahUrl(n);
+
+/// Full-surah fallback files for the default reciter (verified).
 const String fullSurahAudioUrlPrimary =
     'https://server8.mp3quran.net/bna/018.mp3';
 const String fullSurahAudioUrlFallback =
