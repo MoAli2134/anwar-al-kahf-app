@@ -77,9 +77,9 @@ class AppStrings {
     },
     'sourcesText': {
       'ar':
-          'القرآن الكريم بالنص العثماني والترجمة الإنجليزية (صحيح إنترناشيونال) عبر AlQuran Cloud API. التفسير: ثلاثة مستويات، تفسيران في كل مستوى، بالنص كما ورد في طبعاتها دون تغيير: المختصرات: التفسير الميسر والجلالين؛ المتوسطات: التفسير الوسيط والبغوي؛ المطولات: تفسير القرطبي وتنوير المقباس. الترجمة الإنجليزية الموجزة المصاحبة للتفسير الميسر فقط هي صياغة موجزة بالإنجليزية وليست ترجمة منشورة. ملاحظة: نص التفسير الوسيط غير متوفر في المصدر لبعض الآيات (20، 30، 31، 36، 41، 70، 98، 106) فيُعرض تفسير البغوي مع التنبيه على ذلك، ونص تنوير المقباس غير متوفر في المصدر لآيات السورة فيُعرض تفسير القرطبي مع التنبيه على ذلك، ولا يُملأ أي نقص بكلام من عندنا. المعاني: غريب القرآن للخضيري والميسر في الغريب، مع مفردات ألفاظ القرآن للراغب الأصفهاني مرجعًا للجذر. الإعراب: الإعراب الميسر والجدول في إعراب القرآن — خاص بسورة الكهف فقط. أسباب النزول: القصة المشهورة كما ذكرها أهل التفسير في كتبهم. الصوت: البنا والمنشاوي آية آية عبر EveryAyah، وخالد الجليل وحسن صالح بالسورة الكاملة فقط عبر mp3quran.',
+          'القرآن الكريم بالنص العثماني والترجمة الإنجليزية (صحيح إنترناشيونال) عبر AlQuran Cloud API. التفسير: ثلاثة مستويات، بالنص كما ورد في طبعاتها دون تغيير: المختصرات: التفسير الميسر والجلالين؛ المتوسطات: التفسير الوسيط والبغوي؛ المطولات: تفسير القرطبي. الترجمة الإنجليزية الموجزة المصاحبة للتفسير الميسر فقط هي صياغة موجزة بالإنجليزية وليست ترجمة منشورة. المعاني: غريب القرآن للخضيري والميسر في الغريب، مع مفردات ألفاظ القرآن للراغب الأصفهاني مرجعًا للجذر. الإعراب: الإعراب الميسر والجدول في إعراب القرآن — خاص بسورة الكهف فقط. أسباب النزول: القصة المشهورة كما ذكرها أهل التفسير في كتبهم. الصوت: البنا والمنشاوي آية آية عبر EveryAyah، وخالد الجليل وحسن صالح بالسورة الكاملة فقط عبر mp3quran.',
       'en':
-          'The Holy Quran in Uthmani script with the Sahih International English translation (via AlQuran Cloud API). Tafsir: three tiers, two tafsirs per tier, quoted exactly as in their editions: concise — Tafsir al-Muyassar and al-Jalalayn; medium — Tafsir al-Waseet and al-Baghawi; long — Tafsir al-Qurtubi and Tanwir al-Miqbas. The concise English text shown with al-Muyassar is only a concise English rendering, not a published translation. Note: the al-Waseet text is unavailable from the source for some verses (20, 30, 31, 36, 41, 70, 98, 106), so al-Baghawi is shown for those verses with a note; the Tanwir al-Miqbas text is unavailable from the source for the verses of this surah, so al-Qurtubi is shown with a note; no gap is ever filled with our own words. Meanings: Gharib Al-Quran by Al-Khudairi and Al-Muyassar fi Al-Gharib, with Mufradat Alfaz Al-Quran by Al-Raghib Al-Asfahani as the root reference. I\'rab: Al-I\'rab Al-Muyassar and Al-Jadwal fi I\'rab Al-Quran — Al-Kahf only. Reasons of revelation: the well-known narration as reported by the people of tafsir in their books. Audio: Al-Banna and Al-Minshawi verse by verse via EveryAyah; Khaled Al-Jalil and Hassan Saleh full-surah only via mp3quran.'
+          'The Holy Quran in Uthmani script with the Sahih International English translation (via AlQuran Cloud API). Tafsir: three tiers, quoted exactly as in their editions: concise — Tafsir al-Muyassar and al-Jalalayn; medium — Tafsir al-Waseet and al-Baghawi; long — Tafsir al-Qurtubi. The concise English text shown with al-Muyassar is only a concise English rendering, not a published translation. Meanings: Gharib Al-Quran by Al-Khudairi and Al-Muyassar fi Al-Gharib, with Mufradat Alfaz Al-Quran by Al-Raghib Al-Asfahani as the root reference. I\'rab: Al-I\'rab Al-Muyassar and Al-Jadwal fi I\'rab Al-Quran — Al-Kahf only. Reasons of revelation: the well-known narration as reported by the people of tafsir in their books. Audio: Al-Banna and Al-Minshawi verse by verse via EveryAyah; Khaled Al-Jalil and Hassan Saleh full-surah only via mp3quran.'
     },
     'tapHint': {
       'ar': 'اضغط على أي آية — أو اضغط مطولًا — لاختيار ما تريد رؤيته لها',
@@ -108,11 +108,6 @@ class AppStrings {
     'tierConcise': {'ar': 'المختصرات', 'en': 'Concise'},
     'tierMedium': {'ar': 'المتوسطات', 'en': 'Medium'},
     'tierLong': {'ar': 'المطولات', 'en': 'Long'},
-    'tafsirUnavailable': {
-      'ar': 'نص هذا التفسير غير متوفر في المصدر لهذه الآية، ويُعرض التفسير الآخر في المستوى نفسه.',
-      'en':
-          'This tafsir text is unavailable from the source for this verse; the other tafsir in the same tier is shown instead.'
-    },
     'arabicOnly': {'ar': 'النص بالعربية فقط', 'en': 'Arabic text only'},
     'englishRendering': {
       'ar': 'صياغة موجزة بالإنجليزية (وليست ترجمة منشورة)',
