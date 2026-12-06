@@ -1,14 +1,36 @@
 #!/usr/bin/env python3
-"""Regenerate assets/data/verses.json for Anwar Al-Kahf v1.0.0.
+"""Regenerate assets/data/verses.json for Anwar Al-Kahf v1.1.0.
 
 Inputs (data-raw/):
   ar.json, en.json, taf.json  — AlQuran Cloud: Surah 18, Uthmani Arabic,
                                  Sahih International English, Tafsir al-Muyassar
+  taf_jalalayn.json, taf_waseet.json, taf_baghawi.json,
+  taf_qurtubi.json — AlQuran Cloud tafsir editions
   meanings.json                — circle's word meanings, organised by verse
   commands.json                — circle's commands/prohibitions, by verse
   range_1_28 / 29_55 / 56_82 / 83_110.json
                                — English tafsir rendering + key-word i'rab
-Validates: 110 verses, no empty Arabic/English/tafsir, i'rab >= 2 per verse.
+Outputs per verse: Uthmani text, English translation, Mushaf page (293-304),
+  tafsir in three tiers (Muyassar + Jalalayn / Waseet + Baghawi /
+  Qurtubi only), meanings with source labels, commands, i'rab.
+
+Accuracy rule (user, 6 Dec 2026): tafsir texts are copied VERBATIM from
+their editions — never paraphrased, never filled in. Empty content is
+removed entirely (user: "الفاضي بلاش منه خالص"): an edition with no
+text for a verse is simply not offered for that verse, and no gap note
+is shown anywhere in the app.
+  * ar.waseet is empty for ayahs 20, 30, 31, 36, 41, 70, 98, 106
+    (AlQuran Cloud returns only "\\n") — kept empty; the app offers
+    only al-Baghawi for those verses.
+  * ar.miqbas is empty for ALL 110 ayahs from AlQuran Cloud, so
+    Tanwir al-Miqbas was removed from the app entirely (taf_miqbas.json
+    is no longer loaded) — the long tier is al-Qurtubi only.
+  * No combined-passage issue in the four remaining editions (verified
+    6 Dec 2026: ayahs 2!=3 and 23!=24 in every edition).
+The existing TAFSIR_SPLIT override for ar.muyassar (ayahs 2-3, 23-24)
+is preserved: direct extracts from the same passage, nothing reworded.
+Validates: 110 verses, no empty Arabic/English/Muyassar tafsir,
+i'rab >= 2 per verse.
 Run from the project root:  python3 data-raw/merge_verses.py
 """
 import json
@@ -51,14 +73,30 @@ TAFSIR_SPLIT = {
          "right conduct."),
 }
 
+# Source label for the v1.0.0 word meanings (circle's extraction from the
+# two named references). No new entries are invented in v1.1.0; Mufradat
+# Alfaz Al-Quran by Al-Raghib is cited as the root-search reference.
+MEANING_SOURCE = "غريب القرآن للخضيري / الميسر في الغريب"
+
+
+def tafsir_map(filename):
+    """numberInSurah -> verbatim text ('' when the edition has none)."""
+    data = load(filename)["data"]["ayahs"]
+    return {a["numberInSurah"]: (a["text"] or "").strip()
+            for a in data}
+
 
 def main():
-    ar = {a["numberInSurah"]: a["text"]
+    ar = {a["numberInSurah"]: (a["text"], a["page"])
           for a in load("ar.json")["data"]["ayahs"]}
     en = {a["numberInSurah"]: a["text"]
           for a in load("en.json")["data"]["ayahs"]}
     taf = {a["numberInSurah"]: a["text"]
            for a in load("taf.json")["data"]["ayahs"]}
+    jalalayn = tafsir_map("taf_jalalayn.json")
+    waseet = tafsir_map("taf_waseet.json")
+    baghawi = tafsir_map("taf_baghawi.json")
+    qurtubi = tafsir_map("taf_qurtubi.json")
     meanings = load("meanings.json")["meanings"]
     cmds = load("commands.json")["items"]
     ranges = {}
@@ -70,7 +108,7 @@ def main():
     bism = "بِسۡمِ ٱللَّهِ ٱلرَّحۡمَـٰنِ ٱلرَّحِیمِ "
     verses = []
     for n in range(1, 111):
-        txt = ar[n]
+        txt, page = ar[n]
         if n == 1:
             assert txt.startswith(bism), "ayah 1 bismillah prefix missing"
             txt = txt[len(bism):]
@@ -80,9 +118,16 @@ def main():
         if n in TAFSIR_SPLIT:
             tafsir_ar, tafsir_en = TAFSIR_SPLIT[n]
         verses.append({
-            "n": n, "ar": txt, "en": en[n],
+            "n": n, "ar": txt, "en": en[n], "page": page,
             "tafsirAr": tafsir_ar, "tafsirEn": tafsir_en,
-            "meanings": meanings.get(str(n), []),
+            "tafsirJalalayn": jalalayn.get(n, ""),
+            "tafsirWaseet": waseet.get(n, ""),
+            "tafsirBaghawi": baghawi.get(n, ""),
+            "tafsirQurtubi": qurtubi.get(n, ""),
+            "meanings": [
+                {**m, "src": MEANING_SOURCE}
+                for m in meanings.get(str(n), [])
+            ],
             "commands": [{"ar": c["ar"], "en": c["en"]}
                          for c in cmds if n in c["ayahs"]],
             "irab": vs["irab"],
@@ -104,12 +149,18 @@ def main():
                 problems.append(f"v{v['n']} empty {field}")
         if len(v["irab"]) < 2:
             problems.append(f"v{v['n']} irab < 2")
+        if v["page"] < 293 or v["page"] > 304:
+            problems.append(f"v{v['n']} bad page {v['page']}")
     if problems:
         print("FAILED:", problems)
         sys.exit(1)
     print(f"OK: {len(verses)} verses written to {target}")
     print("meanings words:", sum(len(v["meanings"]) for v in verses),
           "| commands:", sum(len(v["commands"]) for v in verses))
+    print("pages:", {p: sum(1 for v in verses if v["page"] == p)
+                     for p in range(293, 305)})
+    print("waseet empty:",
+          [v["n"] for v in verses if not v["tafsirWaseet"]])
 
 
 if __name__ == "__main__":
