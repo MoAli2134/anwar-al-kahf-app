@@ -10,5 +10,11 @@ void main() async {
   } catch (_) {
     state.verses = [];
   }
+  // Restore theme, reciter, icon choice and user notes (shared_prefs).
+  try {
+    await state.init();
+  } catch (_) {
+    // Defaults apply if stored settings cannot be read.
+  }
   runApp(AnwarApp(state: state));
 }

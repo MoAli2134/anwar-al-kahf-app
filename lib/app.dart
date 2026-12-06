@@ -4,6 +4,9 @@ import 'data/models.dart';
 import 'l10n/strings.dart';
 import 'screens/splash_screen.dart';
 import 'services/audio_service.dart';
+import 'services/icon_service.dart';
+import 'services/settings_service.dart';
+import 'services/user_notes_service.dart';
 
 /// App colours (approved design): dark green, gold, cream for reading.
 class AppColors {
@@ -15,17 +18,166 @@ class AppColors {
   static const Color ink = Color(0xFF1E2A24);
 }
 
-/// App state: language (Arabic default, English toggle switches ALL screens)
-/// and the shared audio service. Kept deliberately simple and synchronous so
-/// a language change rebuilds the whole widget tree instantly.
+/// Themes (v1.1.0). The Mushaf page itself stays cream in every theme —
+/// it is a page, and Quran text must stay readable with good contrast.
+enum AppTheme { deflt, light, dark, blue }
+
+class AppThemes {
+  static ThemeData themeFor(AppTheme theme) {
+    switch (theme) {
+      case AppTheme.light:
+        return _build(
+          scaffold: const Color(0xFFFBF8F1),
+          appBar: AppColors.green,
+          card: Colors.white,
+          text: AppColors.ink,
+          subtitle: Colors.black54,
+          brightness: Brightness.light,
+        );
+      case AppTheme.dark:
+        return _build(
+          scaffold: const Color(0xFF101815),
+          appBar: const Color(0xFF06231B),
+          card: const Color(0xFF1B2B23),
+          text: const Color(0xFFF7F1E3),
+          subtitle: const Color(0xFFB9C4B8),
+          brightness: Brightness.dark,
+        );
+      case AppTheme.blue:
+        return _build(
+          scaffold: const Color(0xFFEAF2F8),
+          appBar: const Color(0xFF0B2239),
+          card: Colors.white,
+          text: const Color(0xFF0B2239),
+          subtitle: const Color(0xFF5A6B7A),
+          brightness: Brightness.light,
+        );
+      case AppTheme.deflt:
+        return _build(
+          scaffold: AppColors.cream,
+          appBar: AppColors.green,
+          card: Colors.white,
+          text: AppColors.ink,
+          subtitle: Colors.black54,
+          brightness: Brightness.light,
+        );
+    }
+  }
+
+  static ThemeData _build({
+    required Color scaffold,
+    required Color appBar,
+    required Color card,
+    required Color text,
+    required Color subtitle,
+    required Brightness brightness,
+  }) {
+    return ThemeData(
+      useMaterial3: true,
+      brightness: brightness,
+      fontFamily: 'Tajawal',
+      scaffoldBackgroundColor: scaffold,
+      colorScheme: ColorScheme(
+        brightness: brightness,
+        primary: AppColors.green,
+        onPrimary: Colors.white,
+        secondary: AppColors.gold,
+        onSecondary: AppColors.green,
+        error: Colors.red,
+        onError: Colors.white,
+        surface: card,
+        onSurface: text,
+      ),
+      appBarTheme: AppBarTheme(
+        backgroundColor: appBar,
+        foregroundColor: Colors.white,
+        centerTitle: true,
+        titleTextStyle: const TextStyle(
+          fontFamily: 'Tajawal',
+          fontWeight: FontWeight.bold,
+          fontSize: 20,
+          color: Colors.white,
+        ),
+      ),
+      cardTheme: CardTheme(
+        color: card,
+        elevation: 2,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(14),
+          side: const BorderSide(color: AppColors.gold, width: 0.6),
+        ),
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: AppColors.green,
+          foregroundColor: Colors.white,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+        ),
+      ),
+      textTheme: TextTheme(
+        bodyMedium: TextStyle(fontFamily: 'Tajawal', color: text),
+        bodyLarge: TextStyle(fontFamily: 'Tajawal', color: text),
+        titleMedium: const TextStyle(
+          fontFamily: 'Tajawal',
+          fontWeight: FontWeight.bold,
+          color: AppColors.green,
+        ),
+      ),
+    );
+  }
+}
+
+/// App state: language (Arabic default, English toggle switches ALL
+/// screens), theme, reciter, launcher-icon variant and the shared audio
+/// + user-notes services. Language, theme, reciter and icon choices
+/// persist in shared_preferences and are restored on startup.
 class AppState extends ChangeNotifier {
   String _lang = 'ar';
   String get lang => _lang;
   bool get isArabic => _lang == 'ar';
   final AudioService audio;
+  final UserNotesStore notes;
+  final SettingsStore settings;
+  final IconService icons;
   List<Verse> verses = [];
+  AppTheme _theme = AppTheme.deflt;
+  AppTheme get theme => _theme;
+  String _iconVariant = 'default';
+  String get iconVariant => _iconVariant;
 
-  AppState({AudioService? audio}) : audio = audio ?? RealAudioService();
+  AppState({
+    AudioService? audio,
+    UserNotesStore? notes,
+    SettingsStore? settings,
+    IconService? icons,
+  })  : audio = audio ?? RealAudioService(),
+        notes = notes ?? SharedPrefsUserNotesStore(),
+        settings = settings ?? SharedPrefsSettingsStore(),
+        icons = icons ?? MethodChannelIconService() {
+    this.notes.addListener(notifyListeners);
+    this.settings.addListener(notifyListeners);
+  }
+
+  /// Restore persisted choices (call once before runApp).
+  Future<void> init() async {
+    await notes.load();
+    final themeId = settings.getString('theme');
+    if (themeId != null) {
+      _theme = AppTheme.values.firstWhere(
+        (t) => t.name == themeId,
+        orElse: () => AppTheme.deflt,
+      );
+    }
+    _iconVariant = settings.getString('icon') ?? 'default';
+    final reciterId = settings.getString('reciter');
+    if (reciterId != null) {
+      final found = reciters.where((r) => r.id == reciterId);
+      if (found.isNotEmpty) await audio.setReciter(found.first);
+    }
+    notifyListeners();
+  }
 
   void setLanguage(String lang) {
     if (lang != _lang && (lang == 'ar' || lang == 'en')) {
@@ -35,6 +187,25 @@ class AppState extends ChangeNotifier {
   }
 
   void toggleLanguage() => setLanguage(isArabic ? 'en' : 'ar');
+
+  Future<void> setTheme(AppTheme theme) async {
+    _theme = theme;
+    await settings.setString('theme', theme.name);
+    notifyListeners();
+  }
+
+  Future<void> setReciter(Reciter reciter) async {
+    await audio.setReciter(reciter);
+    await settings.setString('reciter', reciter.id);
+    notifyListeners();
+  }
+
+  Future<void> setIconVariant(String variant) async {
+    _iconVariant = variant;
+    await icons.setVariant(variant);
+    await settings.setString('icon', variant);
+    notifyListeners();
+  }
 
   String t(String key) => AppStrings.get(key, _lang);
 }
@@ -59,54 +230,7 @@ class AnwarApp extends StatelessWidget {
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
           ],
-          theme: ThemeData(
-            useMaterial3: true,
-            fontFamily: 'Tajawal',
-            scaffoldBackgroundColor: AppColors.cream,
-            colorScheme: const ColorScheme.light(
-              primary: AppColors.green,
-              secondary: AppColors.gold,
-              surface: AppColors.cream,
-              onPrimary: Colors.white,
-            ),
-            appBarTheme: const AppBarTheme(
-              backgroundColor: AppColors.green,
-              foregroundColor: Colors.white,
-              centerTitle: true,
-              titleTextStyle: TextStyle(
-                fontFamily: 'Tajawal',
-                fontWeight: FontWeight.bold,
-                fontSize: 20,
-                color: Colors.white,
-              ),
-            ),
-            cardTheme: CardTheme(
-              color: Colors.white,
-              elevation: 2,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(14),
-                side: const BorderSide(color: AppColors.gold, width: 0.6),
-              ),
-            ),
-            elevatedButtonTheme: ElevatedButtonThemeData(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.green,
-                foregroundColor: Colors.white,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-              ),
-            ),
-            textTheme: const TextTheme(
-              bodyMedium: TextStyle(fontFamily: 'Tajawal', color: AppColors.ink),
-              bodyLarge: TextStyle(fontFamily: 'Tajawal', color: AppColors.ink),
-              titleMedium: TextStyle(
-                fontFamily: 'Tajawal',
-                fontWeight: FontWeight.bold,
-                color: AppColors.green,
-              ),
-            ),
-          ),
+          theme: AppThemes.themeFor(state.theme),
           home: SplashScreen(state: state),
         );
       },
@@ -180,6 +304,27 @@ Widget languageButton(AppState state) {
         fontWeight: FontWeight.bold,
         fontSize: 16,
         color: Colors.white,
+      ),
+    ),
+  );
+}
+
+/// Badge marking a user-added entry, always shown distinctly.
+Widget myAdditionBadge(AppState s) {
+  return Container(
+    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+    decoration: BoxDecoration(
+      color: AppColors.gold.withOpacity(0.25),
+      borderRadius: BorderRadius.circular(8),
+      border: Border.all(color: AppColors.gold),
+    ),
+    child: Text(
+      s.t('myAddition'),
+      style: const TextStyle(
+        fontFamily: 'Tajawal',
+        fontWeight: FontWeight.bold,
+        fontSize: 12,
+        color: AppColors.green,
       ),
     ),
   );
