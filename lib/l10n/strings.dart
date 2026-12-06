@@ -1,6 +1,11 @@
 /// Bilingual UI strings. Arabic is the default language; English is a full
 /// toggle that switches every screen instantly (lesson from Mo House: the
 /// language switch must rebuild the whole app, not just the nav bar).
+///
+/// Accuracy rule (user, 6 Dec 2026): Quran text is verbatim Uthmani from
+/// the data file; tafsir texts are verbatim from their named editions;
+/// meanings come only from the named references. This file holds only UI
+/// wording and the asbab story prose — never Quran or tafsir wording.
 class AppStrings {
   static const Map<String, Map<String, String>> _s = {
     'appTitle': {'ar': 'أنوار الكهف', 'en': 'Anwar Al-Kahf'},
@@ -16,8 +21,8 @@ class AppStrings {
     'commands': {'ar': 'الأوامر والنواهي', 'en': 'Commands & Prohibitions'},
     'irab': {'ar': 'الإعراب', 'en': "I'rab (Grammar)"},
     'conclusion': {'ar': 'الخاتمة', 'en': 'Conclusion'},
-    'notes': {'ar': 'تنبيهات وتصحيحات', 'en': 'Notes & Corrections'},
     'sources': {'ar': 'المصادر', 'en': 'Sources'},
+    'settings': {'ar': 'الإعدادات', 'en': 'Settings'},
     'search': {'ar': 'ابحث في الآيات والمعاني…', 'en': 'Search verses and meanings…'},
     'ayah': {'ar': 'الآية', 'en': 'Verse'},
     'playAudio': {'ar': 'تشغيل الصوت', 'en': 'Play audio'},
@@ -31,27 +36,32 @@ class AppStrings {
     'downloaded': {'ar': 'تم التحميل — يعمل دون إنترنت', 'en': 'Downloaded — works offline'},
     'downloading': {'ar': 'جار التحميل…', 'en': 'Downloading…'},
     'reciter': {
-      'ar': 'بصوت الشيخ محمود علي البنا — حفص عن عاصم، مرتل',
-      'en': "Recited by Sheikh Mahmoud Ali Al-Banna — Hafs 'an 'Asim, Murattal"
+      'ar': 'القراء: محمود علي البنا، محمد صديق المنشاوي، خالد الجليل، حسن صالح',
+      'en':
+          'Reciters: Mahmoud Ali Al-Banna, Muhammad Siddiq Al-Minshawi, Khaled Al-Jalil, Hassan Saleh'
+    },
+    'chooseReciter': {'ar': 'اختر القارئ', 'en': 'Choose the reciter'},
+    'fullSurahOnly': {
+      'ar': 'تشغيل السورة كاملة (لا توجد تلاوة آية آية لهذا القارئ)',
+      'en': 'Plays the whole surah (no verse-by-verse audio for this reciter)'
     },
     'chooseForAyah': {'ar': 'ماذا تريد أن ترى لهذه الآية؟', 'en': 'What would you like to see for this verse?'},
-    'noAsbab': {
-      'ar': 'لم يثبت سبب نزول خاص صحيح لهذه الآية.',
-      'en': 'No authentic specific report is established for this verse.'
-    },
-    'noCommand': {
-      'ar': 'لا يوجد أمر مباشر في هذه الآية.',
-      'en': 'No direct command in this verse.'
-    },
-    'noMeanings': {
-      'ar': 'لا توجد كلمة غريبة مسجلة لهذه الآية في استخراجات المجلس.',
-      'en': "No word-meaning entry is recorded for this verse in the circle's extraction."
-    },
-    'asbabIntro': {
+    // Asbab: ONE story for the whole surah (v1.1.0). The story below is
+    // the well-known narration as reported in tafsir books: Quraysh sent
+    // two men to the rabbis of Madinah, who told them to ask the Prophet
+    // about three matters; he promised an answer the next day, revelation
+    // was delayed for a while, then the surah was revealed. No dates,
+    // numbers or names are added beyond that narration.
+    'asbabStory': {
       'ar':
-          'سورة الكهف سورة مكية، عدد آياتها 110. أما أسباب النزول الخاصة بآياتها فلا يثبت لها سبب خاص صحيح بسند متصل؛ فالقصة المشهورة عن سؤال قريش عن أصحاب الكهف وذي القرنين تُذكر في كتب التفسير، لكنها ليست حديثا صحيحا بسند متصل، ولذلك لا نعرضها هنا كخبر ثابت، التزاما بمنهج التحقق. ومن ثم فكل آية في هذا القسم مكتوب تحتها: لم يثبت سبب نزول خاص صحيح.',
+          'ذكر أهل التفسير أن قريشًا أرسلت رجلين إلى أحبار اليهود بالمدينة ليسألوهم عن أمر محمد صلى الله عليه وسلم، فأشار عليهم الأحبار أن يسألوه عن ثلاثة أمور: عن فتية كانوا في الدهر الأول، وعن رجل بلغ مشارق الأرض ومغاربها، وعن الروح؛ فإن أخبرهم بذلك فهو نبي. فلما سألوه قال لهم إنه سيخبرهم غدًا، ولم يستثنِ، فتأخر نزول الوحي مدة، ثم نزلت سورة الكهف، وفيها خبر الفتية وخبر ذي القرنين، وجاء فيها النهي عن أن يقول الإنسان لشيء إنه فاعله غدًا إلا أن يشاء الله، وذلك في الآيتين 23 و24 من السورة.',
       'en':
-          'Surah Al-Kahf is a Makki surah of 110 verses. As for specific reasons of revelation for its verses, no authentic specific report with a connected, sound chain is established; the well-known story about Quraysh asking about the People of the Cave and Dhul-Qarnayn is mentioned in tafsir books, but it is not an authentic hadith with a connected chain, so it is not presented here as an established report. Every verse in this section therefore states: no authentic specific report is established.'
+          'The people of tafsir report that Quraysh sent two men to the Jewish rabbis in Madinah to ask them about Muhammad (peace be upon him). The rabbis advised them to ask him about three matters: about some youths who lived in ancient times, about a man who reached the east and the west of the earth, and about the Ruh (the spirit); if he told them about these, then he is a prophet. When they asked him, he said he would tell them tomorrow, without adding "if Allah wills", and revelation was delayed for a while. Then Surah Al-Kahf was revealed, containing the story of the youths and the story of Dhul-Qarnayn, and in it came the prohibition against a person saying about something that he will do it tomorrow except if Allah wills — verses 23 and 24 of the surah.'
+    },
+    'asbabNote': {
+      'ar': 'هذه القصة هي الرواية المشهورة كما ذكرها أهل التفسير في كتبهم.',
+      'en':
+          'This story is the well-known narration as reported by the people of tafsir in their books.'
     },
     'introText': {
       'ar':
@@ -65,54 +75,15 @@ class AppStrings {
       'en':
           'We ask Allah to make the Quran the spring of our hearts and the light of our chests, to grant us action by what is in it, to keep us firm upon the truth until we meet Him, and to make this work sincerely for His noble Face.'
     },
-    'correction1': {
-      'ar':
-          'قول «يا أيها الذين آمنوا لا تسألوا عن أشياء» من سورة المائدة آية 101، وليس من الكهف. والنهي الوارد في الكهف هو: «فلا تمار فيهم إلا مراء ظاهرا ولا تستفت فيهم منهم أحدا» آية 22.',
-      'en':
-          '"O you who believe, do not ask about things" is from Surah al-Ma\'idah, verse 101, not from Al-Kahf. The prohibition in Al-Kahf is: "Do not argue about them except with an obvious argument, and do not ask any of them about them" (verse 22).'
-    },
-    'correction2': {
-      'ar':
-          'قول «فلا يأمن مكر الله إلا القوم الخاسرون» من سورة الأعراف آية 99، وليس من الكهف. والمعنى نفسه في الكهف في الآيات 103-105 عن الأخسرين أعمالا.',
-      'en':
-          '"None feel secure from Allah\'s plan except the losing people" is from Surah al-A\'raf, verse 99, not from Al-Kahf. The same meaning appears in Al-Kahf, verses 103-105, about those greatest in loss by their deeds.'
-    },
-    'correction3': {
-      'ar': 'اللبث في الكهف 309 سنة، آية 25: «ثلاث مائة سنين وازدادوا تسعا».',
-      'en': 'The stay in the cave was 309 years — verse 25: "three hundred years, adding nine".'
-    },
-    'correction4': {
-      'ar':
-          'قوله «الذي يراك حين تقوم» من سورة الشعراء 218-219. وفي الكهف مراقبة الله في آية 26: «أبصر به وأسمع»، وفي آية 49 في كتاب الأعمال.',
-      'en':
-          '"Who sees you when you stand" is from Surah ash-Shu\'ara\', verses 218-219. In Al-Kahf, Allah\'s watchfulness is in verse 26 ("How perfect is His sight and hearing") and verse 49 (the record of deeds).'
-    },
-    'correction5': {
-      'ar':
-          'قصة الرجلين الآيات 32-44: سبب هلاك الجنة في النص هو الكبر والشرك وإنكار البعث ونسبة النعمة للنفس، ولم يذكر النص أنه منع الصدقة والإنفاق بعينه. الإنفاق والصدقة فضيلة عامة في الإسلام، لكن لا تنسب للقصة ما ليس فيها.',
-      'en':
-          'The story of the two men (verses 32-44): the cause of the garden\'s ruin in the text is pride, shirk, denial of the Hour, and attributing the blessing to himself; the text does not say he withheld charity as such. Giving and charity are general virtues in Islam, but they should not be attributed to this story beyond what the text says.'
-    },
-    'correction6': {
-      'ar': 'قول «كانوا من علية القوم» لم يرد في القرآن؛ ووصفهم في القرآن: «إنهم فتية آمنوا بربهم» آية 13.',
-      'en':
-          'The claim that they were "from the elite of the people" is not in the Quran; their description in the Quran is: "Indeed, they were youths who believed in their Lord" (verse 13).'
-    },
-    'correction7': {
-      'ar':
-          'الشورى في قصة ذي القرنين: الآية 95 «فأعينوني بقوة» تدل على التعاون وطلب العون في الخير، وليست نصا صريحا بلفظ الشورى.',
-      'en':
-          'Consultation in the story of Dhul-Qarnayn: verse 95, "Help me with strength", indicates cooperation and seeking help in good — it is not an explicit text using the word shura.'
-    },
     'sourcesText': {
       'ar':
-          'القرآن الكريم بالنص العثماني والترجمة الإنجليزية (صحيح إنترناشيونال) عبر AlQuran Cloud API. التفسير المختصر: التفسير الميسر. المعاني: غريب القرآن للخضيري والميسر في الغريب — خاص بسورة الكهف فقط. الإعراب: الإعراب الميسر والجدول في إعراب القرآن — خاص بسورة الكهف فقط. أسباب النزول: أسباب النزول للواحدي — خاص بسورة الكهف فقط، ولا يعرض إلا ما ثبت صحيحا. البحث بالجذر: مفردات ألفاظ القرآن للراغب الأصفهاني — خاص بكلمات الكهف فقط. الصوت: الشيخ محمود علي البنا، حفص عن عاصم، مرتل، عبر EveryAyah (ملف لكل آية) مع ملف السورة الكاملة من mp3quran كاحتياطي.',
+          'القرآن الكريم بالنص العثماني والترجمة الإنجليزية (صحيح إنترناشيونال) عبر AlQuran Cloud API. التفسير: ثلاثة مستويات، تفسيران في كل مستوى، بالنص كما ورد في طبعاتها دون تغيير: المختصرات: التفسير الميسر والجلالين؛ المتوسطات: التفسير الوسيط والبغوي؛ المطولات: تفسير القرطبي وتنوير المقباس. الترجمة الإنجليزية الموجزة المصاحبة للتفسير الميسر فقط هي صياغة موجزة بالإنجليزية وليست ترجمة منشورة. ملاحظة: نص التفسير الوسيط غير متوفر في المصدر لبعض الآيات (20، 30، 31، 36، 41، 70، 98، 106) فيُعرض تفسير البغوي مع التنبيه على ذلك، ونص تنوير المقباس غير متوفر في المصدر لآيات السورة فيُعرض تفسير القرطبي مع التنبيه على ذلك، ولا يُملأ أي نقص بكلام من عندنا. المعاني: غريب القرآن للخضيري والميسر في الغريب، مع مفردات ألفاظ القرآن للراغب الأصفهاني مرجعًا للجذر. الإعراب: الإعراب الميسر والجدول في إعراب القرآن — خاص بسورة الكهف فقط. أسباب النزول: القصة المشهورة كما ذكرها أهل التفسير في كتبهم. الصوت: البنا والمنشاوي آية آية عبر EveryAyah، وخالد الجليل وحسن صالح بالسورة الكاملة فقط عبر mp3quran.',
       'en':
-          'The Holy Quran in Uthmani script with the Sahih International English translation (via AlQuran Cloud API). Concise tafsir: Tafsir al-Muyassar. Meanings: Gharib Al-Quran by Al-Khudairi and Al-Muyassar fi Al-Gharib — Al-Kahf only. I\'rab: Al-I\'rab Al-Muyassar and Al-Jadwal fi I\'rab Al-Quran — Al-Kahf only. Asbab: Asbab al-Nuzul by Al-Wahidi — Al-Kahf only, presenting only what is authentically established. Root search: Mufradat Alfaz Al-Quran by Al-Raghib Al-Asfahani — Al-Kahf words only. Audio: Sheikh Mahmoud Ali Al-Banna, Hafs \'an \'Asim, Murattal, via EveryAyah (one file per verse), with the full-surah file from mp3quran as fallback.'
+          'The Holy Quran in Uthmani script with the Sahih International English translation (via AlQuran Cloud API). Tafsir: three tiers, two tafsirs per tier, quoted exactly as in their editions: concise — Tafsir al-Muyassar and al-Jalalayn; medium — Tafsir al-Waseet and al-Baghawi; long — Tafsir al-Qurtubi and Tanwir al-Miqbas. The concise English text shown with al-Muyassar is only a concise English rendering, not a published translation. Note: the al-Waseet text is unavailable from the source for some verses (20, 30, 31, 36, 41, 70, 98, 106), so al-Baghawi is shown for those verses with a note; the Tanwir al-Miqbas text is unavailable from the source for the verses of this surah, so al-Qurtubi is shown with a note; no gap is ever filled with our own words. Meanings: Gharib Al-Quran by Al-Khudairi and Al-Muyassar fi Al-Gharib, with Mufradat Alfaz Al-Quran by Al-Raghib Al-Asfahani as the root reference. I\'rab: Al-I\'rab Al-Muyassar and Al-Jadwal fi I\'rab Al-Quran — Al-Kahf only. Reasons of revelation: the well-known narration as reported by the people of tafsir in their books. Audio: Al-Banna and Al-Minshawi verse by verse via EveryAyah; Khaled Al-Jalil and Hassan Saleh full-surah only via mp3quran.'
     },
     'tapHint': {
-      'ar': 'اضغط على أي آية لاختيار ما تريد رؤيته لها',
-      'en': 'Tap any verse to choose what to see for it'
+      'ar': 'اضغط على أي آية — أو اضغط مطولًا — لاختيار ما تريد رؤيته لها',
+      'en': 'Tap any verse — or long-press it — to choose what to see for it'
     },
     'playFullSurah': {'ar': 'تشغيل السورة كاملة', 'en': 'Play the whole surah'},
     'allVerses': {'ar': 'كل الآيات', 'en': 'All verses'},
@@ -126,6 +97,61 @@ class AppStrings {
     'noResults': {'ar': 'لا توجد نتائج', 'en': 'No results'},
     'language': {'ar': 'اللغة', 'en': 'Language'},
     'backCover': {'ar': 'الغلاف الخلفي', 'en': 'Back cover'},
+    // Mushaf view
+    'mushafView': {'ar': 'عرض المصحف', 'en': 'Mushaf view'},
+    'listView': {'ar': 'عرض القائمة', 'en': 'List view'},
+    'juz': {'ar': 'الجزء الخامس عشر', 'en': 'Juz 15'},
+    'hizb': {'ar': 'الحزب ٣٠', 'en': 'Hizb 30'},
+    'page': {'ar': 'الصفحة', 'en': 'Page'},
+    'goToPage': {'ar': 'انتقل إلى صفحة', 'en': 'Go to page'},
+    // Tafsir tiers
+    'tierConcise': {'ar': 'المختصرات', 'en': 'Concise'},
+    'tierMedium': {'ar': 'المتوسطات', 'en': 'Medium'},
+    'tierLong': {'ar': 'المطولات', 'en': 'Long'},
+    'tafsirUnavailable': {
+      'ar': 'نص هذا التفسير غير متوفر في المصدر لهذه الآية، ويُعرض التفسير الآخر في المستوى نفسه.',
+      'en':
+          'This tafsir text is unavailable from the source for this verse; the other tafsir in the same tier is shown instead.'
+    },
+    'arabicOnly': {'ar': 'النص بالعربية فقط', 'en': 'Arabic text only'},
+    'englishRendering': {
+      'ar': 'صياغة موجزة بالإنجليزية (وليست ترجمة منشورة)',
+      'en': 'Concise English rendering (not a published translation)'
+    },
+    // User additions
+    'myAddition': {'ar': 'من إضافتي', 'en': 'My addition'},
+    'addNote': {'ar': 'أضف من عندك', 'en': 'Add my note'},
+    'addEntry': {'ar': 'إضافة', 'en': 'Add'},
+    'noteType': {'ar': 'نوع الإضافة', 'en': 'Entry type'},
+    'typeMeaning': {'ar': 'معنى كلمة', 'en': 'Word meaning'},
+    'typeTafsir': {'ar': 'ملاحظة تفسيرية', 'en': 'Tafsir note'},
+    'typeCommand': {'ar': 'أمر أو نهي', 'en': 'Command / prohibition'},
+    'typeIrab': {'ar': 'ملاحظة إعرابية', 'en': 'I\'rab note'},
+    'typeNote': {'ar': 'ملاحظة عامة', 'en': 'General note'},
+    'noteTextAr': {'ar': 'النص بالعربية', 'en': 'Text in Arabic'},
+    'noteTextEn': {'ar': 'النص بالإنجليزية (اختياري)', 'en': 'Text in English (optional)'},
+    'noteWord': {'ar': 'الكلمة', 'en': 'Word'},
+    'pickVerse': {'ar': 'اختر الآية', 'en': 'Choose the verse'},
+    'save': {'ar': 'حفظ', 'en': 'Save'},
+    'cancel': {'ar': 'إلغاء', 'en': 'Cancel'},
+    'edit': {'ar': 'تعديل', 'en': 'Edit'},
+    'delete': {'ar': 'حذف', 'en': 'Delete'},
+    'deleteConfirm': {'ar': 'هل تريد حذف هذه الإضافة؟', 'en': 'Delete this addition?'},
+    'close': {'ar': 'إغلاق', 'en': 'Close'},
+    // Themes & icon
+    'theme': {'ar': 'المظهر', 'en': 'Theme'},
+    'themeDefault': {'ar': 'الافتراضي (أخضر وذهبي)', 'en': 'Default (green & gold)'},
+    'themeLight': {'ar': 'فاتح', 'en': 'Light'},
+    'themeDark': {'ar': 'داكن', 'en': 'Dark'},
+    'themeBlue': {'ar': 'أزرق', 'en': 'Blue'},
+    'appIcon': {'ar': 'أيقونة التطبيق', 'en': 'App icon'},
+    'iconDefault': {'ar': 'ذهبي على أخضر', 'en': 'Gold on green'},
+    'iconCream': {'ar': 'أخضر على بيج', 'en': 'Green on cream'},
+    'iconGold': {'ar': 'ذهبي فقط', 'en': 'Gold only'},
+    'iconNote': {
+      'ar': 'يتغير شكل الأيقونة على الشاشة الرئيسية عند اختيارها.',
+      'en': 'The home-screen icon changes when you pick one.'
+    },
   };
 
   static String get(String key, String lang) =>
