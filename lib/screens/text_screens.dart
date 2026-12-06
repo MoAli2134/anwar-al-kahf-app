@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import '../app.dart';
 
-enum TextKind { intro, conclusion, notes, sources }
+enum TextKind { intro, conclusion, sources }
 
-/// Static text screens: intro, conclusion, the seven corrections,
-/// and the sources list.
+/// Static text screens: intro, conclusion and the sources list.
+/// (v1.1.0: the Notes & Corrections section was deleted entirely.)
+/// Cover images are shown whole with BoxFit.contain — no cropped edges.
 class TextScreen extends StatelessWidget {
   final AppState state;
   final TextKind kind;
@@ -16,11 +17,28 @@ class TextScreen extends StatelessWidget {
         return 'intro';
       case TextKind.conclusion:
         return 'conclusion';
-      case TextKind.notes:
-        return 'notes';
       case TextKind.sources:
         return 'sources';
     }
+  }
+
+  /// A full image, uncropped, on a matching background.
+  Widget _fullImage(String asset) {
+    return Container(
+      color: AppColors.green,
+      padding: const EdgeInsets.all(8),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(10),
+        child: AspectRatio(
+          aspectRatio: 0.774, // cover / back-cover ratio
+          child: Image.asset(
+            asset,
+            fit: BoxFit.contain,
+            errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+          ),
+        ),
+      ),
+    );
   }
 
   @override
@@ -34,15 +52,7 @@ class TextScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
         children: [
-          if (kind == TextKind.intro)
-            ClipRRect(
-              borderRadius: BorderRadius.circular(14),
-              child: Image.asset(
-                'assets/images/cover.png',
-                fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) => const SizedBox.shrink(),
-              ),
-            ),
+          if (kind == TextKind.intro) _fullImage('assets/images/cover.png'),
           if (kind == TextKind.intro) const SizedBox(height: 16),
           if (kind == TextKind.intro || kind == TextKind.conclusion)
             Card(
@@ -54,37 +64,6 @@ class TextScreen extends StatelessWidget {
                 ),
               ),
             ),
-          if (kind == TextKind.notes)
-            ...List.generate(7, (i) {
-              final key = 'correction${i + 1}';
-              return Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: Card(
-                  child: Padding(
-                    padding: const EdgeInsets.all(14),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          '${i + 1}',
-                          style: const TextStyle(
-                            fontFamily: 'Tajawal',
-                            fontWeight: FontWeight.bold,
-                            fontSize: 18,
-                            color: AppColors.gold,
-                          ),
-                        ),
-                        const SizedBox(height: 6),
-                        Text(
-                          s.t(key),
-                          style: const TextStyle(fontFamily: 'Tajawal', fontSize: 15, height: 1.6),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              );
-            }),
           if (kind == TextKind.sources)
             Card(
               child: Padding(
@@ -97,14 +76,7 @@ class TextScreen extends StatelessWidget {
             ),
           if (kind == TextKind.conclusion) ...[
             const SizedBox(height: 16),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(14),
-              child: Image.asset(
-                'assets/images/back_cover.png',
-                fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) => const SizedBox.shrink(),
-              ),
-            ),
+            _fullImage('assets/images/back_cover.png'),
           ],
         ],
       ),

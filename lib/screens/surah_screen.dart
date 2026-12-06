@@ -1,11 +1,49 @@
+import 'dart:async';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import '../app.dart';
 import '../data/models.dart';
+import '../widgets/add_note_dialog.dart';
+import '../widgets/tafsir_viewer.dart';
+import 'asbab_screen.dart';
 
-/// The Surah screen: all 110 verses, Arabic + English. Tapping a verse
-/// shows a small menu to choose what to see for THAT verse only:
-/// Play audio, Meanings, Tafsir, Asbab, Commands/Prohibitions, I'rab.
-/// Audio is verse-by-verse by Sheikh Mahmoud Ali Al-Banna with highlighting.
+/// A tap recognizer for one Mushaf verse that opens the ayah menu on BOTH
+/// a short tap and a long-press. The long-press is detected with a timer
+/// started on pointer-down: if the finger is still down after 450ms the
+/// menu opens; if the finger lifts or drags (scroll) first, the timer is
+/// cancelled, so scrolling the page never opens the menu.
+class _VerseTapRecognizer extends TapGestureRecognizer {
+  final VoidCallback onLongPressMenu;
+  Timer? _timer;
+  bool _longPressed = false;
+
+  _VerseTapRecognizer({required this.onLongPressMenu}) {
+    onTapDown = (_) {
+      _longPressed = false;
+      _timer?.cancel();
+      _timer = Timer(const Duration(milliseconds: 450), () {
+        _longPressed = true;
+        onLongPressMenu();
+      });
+    };
+    onTapUp = (_) => _timer?.cancel();
+    onTapCancel = () => _timer?.cancel();
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  /// True when the last tap was actually a long-press (already handled).
+  bool get consumedByLongPress => _longPressed;
+}
+
+/// The Surah screen (v1.1.0): a Mushaf page view — pages 293-304,
+/// continuous Uthmani text with ornate verse-end markers, Juz 15 / Hizb 30
+/// header — plus the verse-list view (toggle), a reciter picker, and the
+/// tap-ayah menu (tap or long-press on any verse).
 class SurahScreen extends StatefulWidget {
   final AppState state;
   final int? initialAyah;
@@ -20,23 +58,87 @@ class _SurahScreenState extends State<SurahScreen> {
   bool _isPlaying = false;
   bool _downloading = false;
   bool _downloaded = false;
+  bool _mushafMode = true;
+  late int _page;
+  late final PageController _pageController;
+  final Map<int, _VerseTapRecognizer> _recognizers = {};
 
   @override
   void initState() {
     super.initState();
+    final initial = widget.initialAyah ?? 1;
+    final verse =
+        widget.state.verses.where((v) => v.n == initial).firstOrNull;
+    _page = verse?.page ?? 293;
+    _pageController = PageController(initialPage: _page - 293);
     widget.state.audio.currentAyah.listen((n) {
       if (mounted) setState(() => _playingAyah = n);
     });
     widget.state.audio.isPlaying.listen((p) {
       if (mounted) setState(() => _isPlaying = p);
     });
-    widget.state.audio.isFullSurahDownloaded.then((v) {
-      if (mounted) setState(() => _downloaded = v);
+    widget.state.audio.reciterChanged.listen((_) {
+      if (mounted) _refreshDownloaded();
     });
+    _refreshDownloaded();
+  }
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    for (final r in _recognizers.values) {
+      r.dispose();
+    }
+    super.dispose();
+  }
+
+  Future<void> _refreshDownloaded() async {
+    final v = await widget.state.audio.isFullSurahDownloaded;
+    if (mounted) setState(() => _downloaded = v);
+  }
+
+  _VerseTapRecognizer _recognizerFor(Verse v) {
+    return _recognizers.putIfAbsent(v.n, () {
+      final rec = _VerseTapRecognizer(
+        onLongPressMenu: () => _showAyahMenu(v),
+      );
+      rec.onTap = () {
+        if (!rec.consumedByLongPress) _showAyahMenu(v);
+      };
+      return rec;
+    });
+  }
+
+  void _goToPage(int page) {
+    if (page < 293 || page > 304) return;
+    _pageController.animateToPage(
+      page - 293,
+      duration: const Duration(milliseconds: 300),
+      curve: Curves.easeInOut,
+    );
   }
 
   Future<void> _showAyahMenu(Verse v) async {
     final s = widget.state;
+    final reciter = s.audio.reciter;
+    final userNotes = s.notes.forVerse(v.n);
+    bool hasType(String type) =>
+        userNotes.any((n) => n.type == type);
+    final entries = <(String, String, IconData)>[
+      (
+        reciter.hasPerAyah ? 'playAudio' : 'playFullSurah',
+        'audio',
+        Icons.play_circle_filled
+      ),
+      if (v.meanings.isNotEmpty || hasType('meaning'))
+        ('meanings', 'meanings', Icons.spellcheck),
+      ('tafsir', 'tafsir', Icons.lightbulb),
+      ('asbab', 'asbab', Icons.history_edu),
+      if (v.commands.isNotEmpty || hasType('command'))
+        ('commands', 'commands', Icons.rule),
+      ('irab', 'irab', Icons.account_tree),
+      ('addNote', 'add', Icons.add_circle_outline),
+    ];
     final choice = await showModalBottomSheet<String>(
       context: context,
       shape: const RoundedRectangleBorder(
@@ -67,14 +169,7 @@ class _SurahScreenState extends State<SurahScreen> {
                 ),
               ),
               const SizedBox(height: 8),
-              for (final entry in <(String, String, IconData)>[
-                ('playAudio', 'audio', Icons.play_circle_filled),
-                ('meanings', 'meanings', Icons.spellcheck),
-                ('tafsir', 'tafsir', Icons.lightbulb),
-                ('asbab', 'asbab', Icons.history_edu),
-                ('commands', 'commands', Icons.rule),
-                ('irab', 'irab', Icons.account_tree),
-              ])
+              for (final entry in entries)
                 ListTile(
                   key: Key('ayahMenu_${entry.$2}'),
                   leading: Icon(entry.$3, color: AppColors.green),
@@ -95,6 +190,17 @@ class _SurahScreenState extends State<SurahScreen> {
       await widget.state.audio.playAyah(v.n);
       return;
     }
+    if (choice == 'asbab') {
+      await Navigator.push(
+        context,
+        MaterialPageRoute(builder: (_) => AsbabScreen(state: s)),
+      );
+      return;
+    }
+    if (choice == 'add') {
+      await showAddNoteDialog(context, s, verse: v.n);
+      return;
+    }
     await showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -106,7 +212,7 @@ class _SurahScreenState extends State<SurahScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: Text(s.isArabic ? 'إغلاق' : 'Close'),
+            child: Text(s.t('close')),
           ),
         ],
       ),
@@ -116,9 +222,24 @@ class _SurahScreenState extends State<SurahScreen> {
   Widget _ayahDetailContent(Verse v, String choice) {
     final s = widget.state;
     final isAr = s.isArabic;
+    final userNotes = s.notes.forVerse(v.n);
+    Widget userNotesFor(String type) {
+      final list = userNotes.where((n) => n.type == type).toList();
+      if (list.isEmpty) return const SizedBox.shrink();
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (final n in list)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: userNoteCard(context, s, n),
+            ),
+        ],
+      );
+    }
+
     switch (choice) {
       case 'meanings':
-        if (v.meanings.isEmpty) return Text(s.t('noMeanings'));
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -136,28 +257,21 @@ class _SurahScreenState extends State<SurahScreen> {
                             color: AppColors.green)),
                     Text(isAr ? m.ar : m.en,
                         style: const TextStyle(fontFamily: 'Tajawal')),
+                    if (m.source.isNotEmpty)
+                      Text(m.source,
+                          style: const TextStyle(
+                              fontFamily: 'Tajawal',
+                              fontSize: 12,
+                              color: Colors.black54)),
                   ],
                 ),
               ),
+            userNotesFor('meaning'),
           ],
         );
       case 'tafsir':
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(v.tafsirAr,
-                textDirection: TextDirection.rtl,
-                style: const TextStyle(fontFamily: 'Tajawal', fontSize: 15)),
-            const SizedBox(height: 10),
-            Text(v.tafsirEn,
-                style: const TextStyle(fontFamily: 'Tajawal', fontSize: 15)),
-          ],
-        );
-      case 'asbab':
-        return Text(s.t('noAsbab'),
-            style: const TextStyle(fontFamily: 'Tajawal'));
+        return TafsirViewer(state: s, verse: v);
       case 'commands':
-        if (v.commands.isEmpty) return Text(s.t('noCommand'));
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -167,6 +281,7 @@ class _SurahScreenState extends State<SurahScreen> {
                 child: Text('• ${isAr ? c.ar : c.en}',
                     style: const TextStyle(fontFamily: 'Tajawal')),
               ),
+            userNotesFor('command'),
           ],
         );
       case 'irab':
@@ -190,6 +305,7 @@ class _SurahScreenState extends State<SurahScreen> {
                   ],
                 ),
               ),
+            userNotesFor('irab'),
           ],
         );
       default:
@@ -206,6 +322,13 @@ class _SurahScreenState extends State<SurahScreen> {
         title: Text(s.t('surah')),
         actions: [
           IconButton(
+            key: const Key('mushafToggleButton'),
+            tooltip: _mushafMode ? s.t('listView') : s.t('mushafView'),
+            icon: Icon(_mushafMode ? Icons.list : Icons.auto_stories,
+                color: Colors.white),
+            onPressed: () => setState(() => _mushafMode = !_mushafMode),
+          ),
+          IconButton(
             key: const Key('downloadButton'),
             tooltip: s.t('download'),
             icon: Icon(
@@ -217,8 +340,7 @@ class _SurahScreenState extends State<SurahScreen> {
                 : () async {
                     final messenger = ScaffoldMessenger.of(context);
                     setState(() => _downloading = true);
-                    final ok =
-                        await widget.state.audio.downloadFullSurah();
+                    final ok = await widget.state.audio.downloadFullSurah();
                     if (mounted) {
                       setState(() {
                         _downloading = false;
@@ -256,8 +378,6 @@ class _SurahScreenState extends State<SurahScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    // FittedBox: the label must never overflow on narrow
-                    // screens (or with wide test fonts); it scales down.
                     Flexible(
                       child: FittedBox(
                         fit: BoxFit.scaleDown,
@@ -288,86 +408,62 @@ class _SurahScreenState extends State<SurahScreen> {
                       ),
                   ],
                 ),
+                const SizedBox(height: 8),
+                // Reciter picker.
+                PopupMenuButton<String>(
+                  key: const Key('reciterPickerButton'),
+                  tooltip: s.t('chooseReciter'),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(Icons.person, color: AppColors.goldLight, size: 18),
+                      const SizedBox(width: 6),
+                      Flexible(
+                        child: Text(
+                          s.isArabic
+                              ? s.audio.reciter.nameAr
+                              : s.audio.reciter.nameEn,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                              color: Colors.white, fontFamily: 'Tajawal'),
+                        ),
+                      ),
+                      const Icon(Icons.arrow_drop_down, color: Colors.white),
+                    ],
+                  ),
+                  onSelected: (id) {
+                    final r = reciters.firstWhere((e) => e.id == id);
+                    s.setReciter(r);
+                    _refreshDownloaded();
+                  },
+                  itemBuilder: (_) => reciters
+                      .map((r) => PopupMenuItem<String>(
+                            key: Key('reciter_${r.id}'),
+                            value: r.id,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(s.isArabic ? r.nameAr : r.nameEn,
+                                    style: const TextStyle(fontFamily: 'Tajawal')),
+                                if (!r.hasPerAyah)
+                                  Text(s.t('fullSurahOnly'),
+                                      style: const TextStyle(
+                                          fontFamily: 'Tajawal', fontSize: 12)),
+                              ],
+                            ),
+                          ))
+                      .toList(),
+                ),
               ],
             ),
           ),
           Expanded(
             child: verses.isEmpty
                 ? Center(child: Text(s.t('noResults')))
-                : ListView.builder(
-                    padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
-                    itemCount: verses.length,
-                    itemBuilder: (context, i) {
-                      final v = verses[i];
-                      final playing = _playingAyah == v.n;
-                      return Card(
-                        key: Key('verseCard_${v.n}'),
-                        color: playing ? const Color(0xFFFFF3C4) : Colors.white,
-                        child: InkWell(
-                          onTap: () => _showAyahMenu(v),
-                          borderRadius: BorderRadius.circular(14),
-                          child: Padding(
-                            padding: const EdgeInsets.all(12),
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                verseBadge(v.n),
-                                const SizedBox(width: 10),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                                    children: [
-                                      Text(
-                                        v.ar,
-                                        textAlign: TextAlign.right,
-                                        textDirection: TextDirection.rtl,
-                                        style: const TextStyle(
-                                          fontFamily: 'Amiri',
-                                          fontSize: 21,
-                                          height: 1.9,
-                                          color: AppColors.ink,
-                                        ),
-                                      ),
-                                      const SizedBox(height: 6),
-                                      Text(
-                                        v.en,
-                                        style: const TextStyle(
-                                          fontFamily: 'Tajawal',
-                                          fontSize: 14,
-                                          color: Colors.black54,
-                                        ),
-                                      ),
-                                      const SizedBox(height: 4),
-                                      Row(
-                                        children: [
-                                          Icon(
-                                            playing && _isPlaying
-                                                ? Icons.volume_up
-                                                : Icons.play_circle_outline,
-                                            color: AppColors.green,
-                                            size: 20,
-                                          ),
-                                          const SizedBox(width: 4),
-                                          Text(
-                                            '${s.t('ayah')} ${v.n}',
-                                            style: const TextStyle(
-                                              fontFamily: 'Tajawal',
-                                              fontSize: 12,
-                                              color: AppColors.green,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      );
-                    },
-                  ),
+                : _mushafMode
+                    ? _mushafPages(verses)
+                    : _verseList(verses),
           ),
           if (_playingAyah != null) _playerBar(),
         ],
@@ -375,8 +471,267 @@ class _SurahScreenState extends State<SurahScreen> {
     );
   }
 
+  /// Mushaf page view: PageView of pages 293-304.
+  Widget _mushafPages(List<Verse> verses) {
+    return Column(
+      children: [
+        Expanded(
+          child: PageView.builder(
+            key: const Key('mushafPageView'),
+            controller: _pageController,
+            itemCount: 12,
+            onPageChanged: (i) => setState(() => _page = 293 + i),
+            itemBuilder: (context, i) {
+              final page = 293 + i;
+              final pageVerses =
+                  verses.where((v) => v.page == page).toList();
+              return _mushafPage(page, pageVerses);
+            },
+          ),
+        ),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+          color: AppColors.green,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              IconButton(
+                key: const Key('mushafPrevButton'),
+                tooltip: widget.state.t('previous'),
+                icon: const Icon(Icons.chevron_left, color: Colors.white),
+                onPressed: _page > 293 ? () => _goToPage(_page - 1) : null,
+              ),
+              Flexible(
+                child: PopupMenuButton<int>(
+                  key: const Key('mushafPagePicker'),
+                  tooltip: widget.state.t('goToPage'),
+                  onSelected: _goToPage,
+                  itemBuilder: (_) => List.generate(
+                    12,
+                    (i) => PopupMenuItem<int>(
+                      value: 293 + i,
+                      child: Text(
+                          '${widget.state.t('page')} ${arabicIndic(293 + i)}'),
+                    ),
+                  ),
+                  child: Text(
+                    '${widget.state.t('page')} ${arabicIndic(_page)}',
+                    style: const TextStyle(
+                        color: Colors.white, fontFamily: 'Tajawal'),
+                  ),
+                ),
+              ),
+              IconButton(
+                key: const Key('mushafNextButton'),
+                tooltip: widget.state.t('next'),
+                icon: const Icon(Icons.chevron_right, color: Colors.white),
+                onPressed: _page < 304 ? () => _goToPage(_page + 1) : null,
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  /// One Mushaf page: ornate header + continuous Uthmani text with
+  /// verse-end markers. The page background stays cream in every theme.
+  Widget _mushafPage(int page, List<Verse> pageVerses) {
+    final s = widget.state;
+    return Container(
+      color: AppColors.cream,
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 20),
+        child: Column(
+          children: [
+            // Ornate header: Surah name, Juz / Hizb / page.
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
+              decoration: BoxDecoration(
+                color: AppColors.cream,
+                border: Border.all(color: AppColors.gold, width: 1.5),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Column(
+                children: [
+                  Text(
+                    s.isArabic ? 'سُورَةُ الكَهۡفِ' : 'Surah Al-Kahf',
+                    style: const TextStyle(
+                      fontFamily: 'Amiri',
+                      fontWeight: FontWeight.bold,
+                      fontSize: 20,
+                      color: AppColors.green,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    '${s.t('juz')} | ${s.t('hizb')} | ${s.t('page')} ${arabicIndic(page)}',
+                    style: const TextStyle(
+                      fontFamily: 'Tajawal',
+                      fontSize: 13,
+                      color: AppColors.ink,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 12),
+            if (page == 293)
+              const Padding(
+                padding: EdgeInsets.only(bottom: 8),
+                child: Text(
+                  'بِسۡمِ ٱللَّهِ ٱلرَّحۡمَـٰنِ ٱلرَّحِیمِ',
+                  textAlign: TextAlign.center,
+                  textDirection: TextDirection.rtl,
+                  style: TextStyle(
+                    fontFamily: 'Amiri',
+                    fontSize: 24,
+                    color: AppColors.ink,
+                  ),
+                ),
+              ),
+            RichText(
+              key: Key('mushafPage_$page'),
+              textAlign: TextAlign.justify,
+              textDirection: TextDirection.rtl,
+              text: TextSpan(
+                style: const TextStyle(
+                  fontFamily: 'Amiri',
+                  fontSize: 22,
+                  height: 2.1,
+                  color: AppColors.ink,
+                ),
+                children: [
+                  for (final v in pageVerses) ...[
+                    TextSpan(
+                      text: '${v.ar.trim()} ',
+                      style: TextStyle(
+                        backgroundColor: _playingAyah == v.n
+                            ? const Color(0xFFFFF3C4)
+                            : null,
+                      ),
+                      recognizer: _recognizerFor(v),
+                    ),
+                    WidgetSpan(
+                      alignment: PlaceholderAlignment.middle,
+                      child: GestureDetector(
+                        onTap: () => _showAyahMenu(v),
+                        onLongPress: () => _showAyahMenu(v),
+                        child: Container(
+                          key: Key('verseMarker_${v.n}'),
+                          margin: const EdgeInsets.symmetric(horizontal: 2),
+                          padding: const EdgeInsets.all(3),
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            border: Border.all(color: AppColors.gold, width: 1.5),
+                            color: AppColors.gold.withOpacity(0.15),
+                          ),
+                          child: Text(
+                            arabicIndic(v.n),
+                            style: const TextStyle(
+                              fontFamily: 'Amiri',
+                              fontSize: 13,
+                              height: 1.0,
+                              color: AppColors.green,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    const TextSpan(text: ' '),
+                  ],
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// Verse-list view (v1.0.0 layout, kept reachable via the toggle).
+  Widget _verseList(List<Verse> verses) {
+    return ListView.builder(
+      padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
+      itemCount: verses.length,
+      itemBuilder: (context, i) {
+        final v = verses[i];
+        final playing = _playingAyah == v.n;
+        return Card(
+          key: Key('verseCard_${v.n}'),
+          color: playing ? const Color(0xFFFFF3C4) : null,
+          child: InkWell(
+            onTap: () => _showAyahMenu(v),
+            onLongPress: () => _showAyahMenu(v),
+            borderRadius: BorderRadius.circular(14),
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  verseBadge(v.n),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(
+                          v.ar,
+                          textAlign: TextAlign.right,
+                          textDirection: TextDirection.rtl,
+                          style: const TextStyle(
+                            fontFamily: 'Amiri',
+                            fontSize: 21,
+                            height: 1.9,
+                            color: AppColors.ink,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          v.en,
+                          style: const TextStyle(
+                            fontFamily: 'Tajawal',
+                            fontSize: 14,
+                            color: Colors.black54,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Row(
+                          children: [
+                            Icon(
+                              playing && _isPlaying
+                                  ? Icons.volume_up
+                                  : Icons.play_circle_outline,
+                              color: AppColors.green,
+                              size: 20,
+                            ),
+                            const SizedBox(width: 4),
+                            Text(
+                              '${widget.state.t('ayah')} ${v.n}',
+                              style: const TextStyle(
+                                fontFamily: 'Tajawal',
+                                fontSize: 12,
+                                color: AppColors.green,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
   Widget _playerBar() {
     final s = widget.state;
+    final fullMode = s.audio.isFullSurahMode;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
       decoration: const BoxDecoration(
@@ -392,7 +747,7 @@ class _SurahScreenState extends State<SurahScreen> {
             key: const Key('playerPrev'),
             tooltip: s.t('previous'),
             icon: const Icon(Icons.skip_previous, color: Colors.white),
-            onPressed: () => widget.state.audio.previous(),
+            onPressed: fullMode ? null : () => widget.state.audio.previous(),
           ),
           IconButton(
             key: const Key('playerPlayPause'),
@@ -414,11 +769,13 @@ class _SurahScreenState extends State<SurahScreen> {
             key: const Key('playerNext'),
             tooltip: s.t('next'),
             icon: const Icon(Icons.skip_next, color: Colors.white),
-            onPressed: () => widget.state.audio.next(),
+            onPressed: fullMode ? null : () => widget.state.audio.next(),
           ),
           Expanded(
             child: Text(
-              '${s.t('ayah')} $_playingAyah • ${s.t('reciter')}',
+              fullMode
+                  ? '${s.t('playFullSurah')} • ${s.isArabic ? s.audio.reciter.nameAr : s.audio.reciter.nameEn}'
+                  : '${s.t('ayah')} $_playingAyah • ${s.isArabic ? s.audio.reciter.nameAr : s.audio.reciter.nameEn}',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(fontFamily: 'Tajawal', color: Colors.white, fontSize: 13),

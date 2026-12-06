@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
 import '../app.dart';
 import '../data/models.dart';
+import '../screens/asbab_screen.dart';
+import '../screens/settings_screen.dart';
 import 'section_screen.dart';
 import 'surah_screen.dart';
 import 'text_screens.dart';
 
 /// Main menu in the final approved order:
 /// Intro, Surah + audio, Asbab, Meanings, Tafsir, Commands/Prohibitions,
-/// I'rab, Conclusion — plus Notes & Sources.
+/// I'rab, Conclusion — plus Sources and Settings.
+/// (v1.1.0: Notes & Corrections deleted entirely.)
 class HomeScreen extends StatefulWidget {
   final AppState state;
   const HomeScreen({super.key, required this.state});
@@ -42,7 +45,7 @@ class _HomeScreenState extends State<HomeScreen> {
         Navigator.push(context, MaterialPageRoute(builder: (_) => SurahScreen(state: s)));
       }),
       _MenuItem('asbab', Icons.history_edu, () {
-        Navigator.push(context, MaterialPageRoute(builder: (_) => SectionScreen(state: s, section: SectionKind.asbab)));
+        Navigator.push(context, MaterialPageRoute(builder: (_) => AsbabScreen(state: s)));
       }),
       _MenuItem('meanings', Icons.spellcheck, () {
         Navigator.push(context, MaterialPageRoute(builder: (_) => SectionScreen(state: s, section: SectionKind.meanings)));
@@ -59,11 +62,11 @@ class _HomeScreenState extends State<HomeScreen> {
       _MenuItem('conclusion', Icons.flag, () {
         Navigator.push(context, MaterialPageRoute(builder: (_) => TextScreen(state: s, kind: TextKind.conclusion)));
       }),
-      _MenuItem('notes', Icons.verified, () {
-        Navigator.push(context, MaterialPageRoute(builder: (_) => TextScreen(state: s, kind: TextKind.notes)));
-      }),
       _MenuItem('sources', Icons.source, () {
         Navigator.push(context, MaterialPageRoute(builder: (_) => TextScreen(state: s, kind: TextKind.sources)));
+      }),
+      _MenuItem('settings', Icons.settings, () {
+        Navigator.push(context, MaterialPageRoute(builder: (_) => SettingsScreen(state: s)));
       }),
     ];
 

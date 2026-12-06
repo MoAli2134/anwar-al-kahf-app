@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import '../app.dart';
 import '../data/models.dart';
+import '../widgets/add_note_dialog.dart';
+import '../widgets/tafsir_viewer.dart';
 
-enum SectionKind { asbab, meanings, tafsir, commands, irab }
+enum SectionKind { meanings, tafsir, commands, irab }
 
 /// Generic per-verse section screen, in the final approved order.
-/// Asbab: intro on the authenticity rule, then every verse states
-/// "No authentic specific report is established" (never inventing one).
+/// (v1.1.0: Asbab is a single surah-level story page, not a section.
+/// Meanings and Commands list ONLY verses that have an entry — verses
+/// with none are skipped entirely, with no placeholder text.)
 class SectionScreen extends StatefulWidget {
   final AppState state;
   final SectionKind section;
@@ -21,8 +24,6 @@ class _SectionScreenState extends State<SectionScreen> {
 
   String get _key {
     switch (widget.section) {
-      case SectionKind.asbab:
-        return 'asbab';
       case SectionKind.meanings:
         return 'meanings';
       case SectionKind.tafsir:
@@ -34,9 +35,40 @@ class _SectionScreenState extends State<SectionScreen> {
     }
   }
 
+  /// The note type this section accepts for user additions.
+  String get _noteType {
+    switch (widget.section) {
+      case SectionKind.meanings:
+        return 'meaning';
+      case SectionKind.tafsir:
+        return 'tafsir';
+      case SectionKind.commands:
+        return 'command';
+      case SectionKind.irab:
+        return 'irab';
+    }
+  }
+
+  /// Verses shown in this section: only verses with content (built-in
+  /// entries or the user's own entries). No empty placeholders.
   List<Verse> get _verses {
     final q = _query.trim().toLowerCase();
-    final all = widget.state.verses;
+    final notes = widget.state.notes;
+    bool hasContent(Verse v) {
+      switch (widget.section) {
+        case SectionKind.meanings:
+          return v.meanings.isNotEmpty ||
+              notes.forVerseAndType(v.n, 'meaning').isNotEmpty;
+        case SectionKind.commands:
+          return v.commands.isNotEmpty ||
+              notes.forVerseAndType(v.n, 'command').isNotEmpty;
+        case SectionKind.tafsir:
+        case SectionKind.irab:
+          return true;
+      }
+    }
+
+    final all = widget.state.verses.where(hasContent).toList();
     if (q.isEmpty) return all;
     return all.where((v) {
       return v.ar.contains(_query.trim()) ||
@@ -60,7 +92,7 @@ class _SectionScreenState extends State<SectionScreen> {
       // One scroll view for the whole screen (header + search + intro
       // card + all verse cards): the fixed header content alone can exceed
       // a short viewport in some languages, so a Column + Expanded
-      // ListView overflows. shrinkWrap keeps all 110 cards reachable.
+      // ListView overflows. shrinkWrap keeps all cards reachable.
       body: SingleChildScrollView(
         child: Column(
           children: [
@@ -84,20 +116,25 @@ class _SectionScreenState extends State<SectionScreen> {
                 ),
               ),
             ),
-            if (widget.section == SectionKind.asbab)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-                child: Card(
-                  child: Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: Text(
-                      s.t('asbabIntro'),
-                      style:
-                          const TextStyle(fontFamily: 'Tajawal', fontSize: 14),
-                    ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+              child: SizedBox(
+                width: double.infinity,
+                child: ElevatedButton.icon(
+                  key: const Key('sectionAddButton'),
+                  icon: const Icon(Icons.add),
+                  label: Text(s.t('addNote'),
+                      style: const TextStyle(fontFamily: 'Tajawal')),
+                  onPressed: () => showAddNoteDialog(
+                    context,
+                    s,
+                    verse: 1,
+                    pickVerse: true,
+                    type: _noteType,
                   ),
                 ),
               ),
+            ),
             ListView.builder(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
@@ -136,6 +173,13 @@ class _SectionScreenState extends State<SectionScreen> {
                         ),
                         const SizedBox(height: 8),
                         _sectionBody(v, isAr, s),
+                        // The user's own entries for this verse + section.
+                        for (final note in s.notes
+                            .forVerseAndType(v.n, _noteType))
+                          Padding(
+                            padding: const EdgeInsets.only(top: 8),
+                            child: userNoteCard(context, s, note),
+                          ),
                       ],
                     ),
                   ),
@@ -150,12 +194,7 @@ class _SectionScreenState extends State<SectionScreen> {
 
   Widget _sectionBody(Verse v, bool isAr, AppState s) {
     switch (widget.section) {
-      case SectionKind.asbab:
-        return Text(s.t('noAsbab'), style: const TextStyle(fontFamily: 'Tajawal'));
       case SectionKind.meanings:
-        if (v.meanings.isEmpty) {
-          return Text(s.t('noMeanings'), style: const TextStyle(fontFamily: 'Tajawal'));
-        }
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -176,6 +215,14 @@ class _SectionScreenState extends State<SectionScreen> {
                         ),
                       ),
                       TextSpan(text: isAr ? m.ar : m.en),
+                      if (m.source.isNotEmpty)
+                        TextSpan(
+                          text: ' — ${m.source}',
+                          style: const TextStyle(
+                              fontFamily: 'Tajawal',
+                              fontSize: 12,
+                              color: Colors.black54),
+                        ),
                     ],
                   ),
                 ),
@@ -183,21 +230,8 @@ class _SectionScreenState extends State<SectionScreen> {
           ],
         );
       case SectionKind.tafsir:
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(v.tafsirAr,
-                textDirection: TextDirection.rtl,
-                style: const TextStyle(fontFamily: 'Tajawal', fontSize: 15)),
-            const SizedBox(height: 8),
-            Text(v.tafsirEn,
-                style: const TextStyle(fontFamily: 'Tajawal', fontSize: 15)),
-          ],
-        );
+        return TafsirViewer(state: s, verse: v);
       case SectionKind.commands:
-        if (v.commands.isEmpty) {
-          return Text(s.t('noCommand'), style: const TextStyle(fontFamily: 'Tajawal'));
-        }
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import '../app.dart';
 import 'home_screen.dart';
 
-/// Splash: the full book cover, then the main menu.
+/// Splash: the FULL book cover (uncropped), then the main menu.
+/// BoxFit.contain on the green background: every edge of the cover stays
+/// visible on any screen size (v1.1.0 fix for the cropped cover).
 class SplashScreen extends StatefulWidget {
   final AppState state;
   const SplashScreen({super.key, required this.state});
@@ -33,17 +35,19 @@ class _SplashScreenState extends State<SplashScreen> {
       body: Stack(
         fit: StackFit.expand,
         children: [
-          Image.asset(
-            'assets/images/cover.png',
-            fit: BoxFit.cover,
-            errorBuilder: (_, __, ___) => const Center(
-              child: Text(
-                'أنوار الكهف',
-                style: TextStyle(
-                  fontFamily: 'Amiri',
-                  fontSize: 44,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.gold,
+          Center(
+            child: Image.asset(
+              'assets/images/cover.png',
+              fit: BoxFit.contain,
+              errorBuilder: (_, __, ___) => const Center(
+                child: Text(
+                  'أنوار الكهف',
+                  style: TextStyle(
+                    fontFamily: 'Amiri',
+                    fontSize: 44,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.gold,
+                  ),
                 ),
               ),
             ),
