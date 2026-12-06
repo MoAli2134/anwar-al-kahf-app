@@ -41,3 +41,8 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Release signing — NEVER commit the keystore or its passwords.
+# The keystore is supplied to GitHub Actions as secret KEYSTORE_BASE64.
+/android/app/release.keystore
+/android/key.properties

@@ -1,7 +1,7 @@
 name: anwar_al_kahf
 description: "Anwar Al-Kahf — a bilingual (Arabic/English) study app for Surah Al-Kahf: text, audio by Sheikh Mahmoud Ali Al-Banna, meanings, tafsir, asbab al-nuzul, commands/prohibitions and i'rab, verse by verse."
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.1.0+2
 
 environment:
   sdk: ^3.5.4
@@ -13,6 +13,7 @@ dependencies:
     sdk: flutter
   audioplayers: ^6.4.0
   path_provider: ^2.1.5
+  shared_preferences: ^2.2.3
   cupertino_icons: ^1.0.8
 
 dev_dependencies:
@@ -25,6 +26,9 @@ flutter:
   assets:
     - assets/images/cover.png
     - assets/images/back_cover.png
+    - assets/images/icon_default.png
+    - assets/images/icon_cream.png
+    - assets/images/icon_gold.png
     - assets/data/verses.json
   fonts:
     - family: Amiri
