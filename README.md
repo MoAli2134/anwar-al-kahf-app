@@ -63,27 +63,28 @@ locally on the phone (shared_preferences) and survive restarts; they are
 always shown distinctly labelled "من إضافتي / My addition" and can be edited
 or deleted. They are never presented as tafsir or as Quran/Sunnah.
 
-## Tafsir — three tiers, two tafsirs each (v1.1.0)
+## Tafsir — three tiers (v1.1.0)
 
 | Tier | Tafsirs |
 |---|---|
 | المختصرات (Concise) | Tafsir al-Muyassar + Tafsir al-Jalalayn |
 | المتوسطات (Medium) | Tafsir al-Waseet + Tafsir al-Baghawi |
-| المطولات (Long) | Tafsir al-Qurtubi + Tanwir al-Miqbas |
+| المطولات (Long) | Tafsir al-Qurtubi |
 
 All texts are copied **verbatim** from their editions (AlQuran Cloud,
 `https://api.alquran.cloud/v1/surah/18/<edition>`). The concise English text
 shown with al-Muyassar is a concise English rendering, not a published
-translation; the other five tafsirs are Arabic only, labelled as such.
-**Known gaps, shown honestly (never filled in):** the Tanwir al-Miqbas text
-is unavailable from the source for all 110 verses of this surah, so the long
-tier shows al-Qurtubi with a note; the al-Waseet text is missing for 8 verses
-(20, 30, 31, 36, 41, 70, 98, 106), so those show al-Baghawi with a note.
+translation; the other four tafsirs are Arabic only, labelled as such.
+**Empty content is removed entirely** (user instruction, 6 Dec 2026 —
+"الفاضي بلاش منه خالص"): Tanwir al-Miqbas is omitted completely because
+AlQuran Cloud returns no text for any verse of this surah, and al-Waseet
+is omitted on its 8 blank verses (20, 30, 31, 36, 41, 70, 98, 106), where
+only al-Baghawi is offered. No gap note is shown anywhere in the UI.
 
 ## Sources (Kahf-only extracts — the books themselves are NOT included)
 
 - Quran text (Uthmani) + Sahih International translation — AlQuran Cloud API
-- Tafsir: the six editions above, quoted exactly as in their editions
+- Tafsir: the five editions above, quoted exactly as in their editions
 - Meanings: **Gharib Al-Quran** by Al-Khudairi + **Al-Muyassar fi Al-Gharib**,
   with **Mufradat Alfaz Al-Quran** by Al-Raghib Al-Asfahani as the root
   reference
@@ -102,9 +103,9 @@ from the named editions — no paraphrasing, no rewording, no summarising that
 changes wording, no invented text to fill gaps; word meanings only from the
 named references; the asbab story only as narrated in tafsir books, without
 adding details, dialogue, or dates not verified; commands only as the circle
-extracted them. If a text is missing for a verse, the gap is shown honestly.
-User-added entries are the ONLY exception and are always labelled as the
-user's own addition.
+extracted them. An edition with no text for a verse is simply not
+offered for that verse; no gap note is shown. User-added entries are
+the ONLY exception and are always labelled as the user's own addition.
 
 ## Asbab change in v1.1.0
 
@@ -126,7 +127,8 @@ opens this surah-level story.
 3. Asbab: one surah-level story page (see above); per-verse placeholders
    removed.
 4. Meanings: source label per entry; verses with no meaning skipped.
-5. Tafsir: three tiers × two tafsirs (see above); gaps shown honestly.
+5. Tafsir: three tiers (concise: Muyassar + Jalalayn; medium: Waseet +
+   Baghawi; long: Qurtubi only); empty content removed entirely.
 6. Commands: verses with no command skipped (56 of 110 listed).
 7. Notes & Corrections section **deleted entirely**.
 8. User-added entries (see above), stored locally, labelled "من إضافتي".
@@ -154,7 +156,7 @@ lib/
   screens/             # splash, home, surah (Mushaf + list + ayah menu + player),
                        # asbab (single story), sections, settings, texts
   widgets/
-    tafsir_viewer.dart        # tier + edition picker with honest gap fallback
+    tafsir_viewer.dart        # tier + edition picker (only non-empty editions offered)
     add_note_dialog.dart      # add/edit user note dialog + user note card
 assets/
   images/cover.png, back_cover.png   # the book covers sent by the user
@@ -237,13 +239,14 @@ Public repo: **MoAli2134/anwar-al-kahf-app**.
 
 - `test/data_test.dart` — 110 verses complete, no empty fields, i'rab ≥ 2/verse,
   Mushaf pages 293–304, tafsir tier coverage (Jalalayn/Baghawi/Qurtubi 110,
-  Waseet 102 with its 8 known blanks, Miqbas 0 — stored empty on purpose),
-  reciter URL patterns (per-ayah only where verified), page ranges cover all
-  110 verses, Quran spot checks (v1, v90, v110).
+  Waseet 102 with its 8 blanks; Miqbas removed entirely), reciter URL
+  patterns (per-ayah only where verified), page ranges cover all 110 verses,
+  Quran spot checks (v1, v90, v110).
 - `test/widget_test.dart` — 25 widget tests at 320px and 800px in AR and EN:
   cover uncropped, Notes section absent, language toggle (all screens),
   Mushaf pages 293/294, tap + long-press ayah menu, list-view toggle,
   reciter picker (all 4) + per-ayah vs full-surah behaviour, asbab single
-  story page, meanings/commands skipping empty verses, tafsir tiers + gap
-  fallback, user-note add/edit/delete (fake store), themes (all 4, AR + EN),
-  icon picker (3 variants), narrow-width overflow sweep in AR and EN.
+  story page, meanings/commands skipping empty verses, tafsir tiers (only
+  non-empty editions offered, no gap notes), user-note add/edit/delete (fake
+  store), themes (all 4, AR + EN), icon picker (3 variants), narrow-width
+  overflow sweep in AR and EN.
