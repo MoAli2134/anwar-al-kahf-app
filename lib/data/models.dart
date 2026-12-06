@@ -56,8 +56,11 @@ class IrabEntry {
       );
 }
 
-/// Tafsir tiers (v1.1.0), two tafsirs per tier. All Arabic except the
-/// concise English rendering of al-Muyassar.
+/// Tafsir tiers (v1.1.0). Concise and medium have two tafsirs each;
+/// the long tier is al-Qurtubi only — Tanwir al-Miqbas was removed
+/// entirely (user: no empty content at all) because its source returns
+/// no text for any verse of this surah. All Arabic except the concise
+/// English rendering of al-Muyassar.
 enum TafsirTier { concise, medium, long }
 
 /// One tafsir edition inside a tier.
@@ -80,8 +83,6 @@ const List<TafsirEdition> tafsirEditions = [
       TafsirTier.medium),
   TafsirEdition('qurtubi', 'تفسير القرطبي', 'Tafsir al-Qurtubi',
       TafsirTier.long),
-  TafsirEdition('miqbas', 'تنوير المقباس', 'Tanwir al-Miqbas',
-      TafsirTier.long),
 ];
 
 /// A single verse of Surah Al-Kahf with all its study data.
@@ -96,7 +97,6 @@ class Verse {
   final String tafsirWaseet;
   final String tafsirBaghawi;
   final String tafsirQurtubi;
-  final String tafsirMiqbas; // Empty for Surah 18 from AlQuran Cloud (v1.1.0)
   final List<MeaningEntry> meanings;
   final List<CommandEntry> commands;
   final List<IrabEntry> irab;
@@ -112,7 +112,6 @@ class Verse {
     this.tafsirWaseet = '',
     this.tafsirBaghawi = '',
     this.tafsirQurtubi = '',
-    this.tafsirMiqbas = '',
     required this.meanings,
     required this.commands,
     required this.irab,
@@ -131,8 +130,6 @@ class Verse {
         return tafsirBaghawi;
       case 'qurtubi':
         return tafsirQurtubi;
-      case 'miqbas':
-        return tafsirMiqbas;
       default:
         return '';
     }
@@ -149,7 +146,6 @@ class Verse {
         tafsirWaseet: (j['tafsirWaseet'] as String?) ?? '',
         tafsirBaghawi: (j['tafsirBaghawi'] as String?) ?? '',
         tafsirQurtubi: (j['tafsirQurtubi'] as String?) ?? '',
-        tafsirMiqbas: (j['tafsirMiqbas'] as String?) ?? '',
         meanings: (j['meanings'] as List)
             .map((e) => MeaningEntry.fromJson(e as Map<String, dynamic>))
             .toList(),
