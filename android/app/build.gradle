@@ -5,6 +5,17 @@ plugins {
     id "dev.flutter.flutter-gradle-plugin"
 }
 
+// Fixed release signing (v1.1.0): the keystore is supplied by GitHub
+// Actions from secret KEYSTORE_BASE64; android/key.properties (also
+// generated in CI from secrets) holds the passwords. Locally, create
+// android/key.properties with storePassword / keyPassword / keyAlias /
+// storeFile=release.keystore. Never commit the keystore or key.properties.
+def keystoreProperties = new Properties()
+def keystorePropertiesFile = rootProject.file('key.properties')
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+}
+
 android {
     namespace = "com.anwaralkahf.anwar_al_kahf"
     compileSdk = flutter.compileSdkVersion
@@ -17,6 +28,15 @@ android {
 
     kotlinOptions {
         jvmTarget = JavaVersion.VERSION_1_8
+    }
+
+    signingConfigs {
+        release {
+            keyAlias = keystoreProperties['keyAlias']
+            keyPassword = keystoreProperties['keyPassword']
+            storeFile = keystoreProperties['storeFile'] ? file(keystoreProperties['storeFile']) : null
+            storePassword = keystoreProperties['storePassword']
+        }
     }
 
     defaultConfig {
@@ -32,9 +52,9 @@ android {
 
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.debug
+            // Fixed release key (v1.1.0): same applicationId + versionCode 2
+            // means later versions update in place automatically.
+            signingConfig = signingConfigs.release
         }
     }
 }
