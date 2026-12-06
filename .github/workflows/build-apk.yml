@@ -20,12 +20,16 @@ jobs:
         with:
           flutter-version: '3.24.5'
           channel: stable
-      # Fixed release signing (v1.1.0): decode the keystore from secret
-      # KEYSTORE_BASE64 and write android/key.properties from secrets.
-      # Required secrets: KEYSTORE_BASE64, KEY_ALIAS, KEY_PASSWORD,
-      # STORE_PASSWORD. The keystore itself is never committed.
-      - name: Decode release keystore
-        run: echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > android/app/release.keystore
+      # Fixed release signing (v1.1.0): the keystore is stored AES-256
+      # encrypted in the repo (android/app/release.keystore.enc) and
+      # decrypted here with the passphrase from secret
+      # KEYSTORE_PASSPHRASE. The keystore itself is never committed
+      # unencrypted. Required secrets: KEYSTORE_PASSPHRASE, KEY_ALIAS,
+      # KEY_PASSWORD, STORE_PASSWORD. (An earlier KEYSTORE_BASE64 secret
+      # was abandoned: its long value was corrupted when pasted, failing
+      # the build in run #69 with "base64: error: invalid input".)
+      - name: Decrypt release keystore
+        run: openssl enc -d -aes-256-cbc -pbkdf2 -in android/app/release.keystore.enc -out android/app/release.keystore -pass pass:"${{ secrets.KEYSTORE_PASSPHRASE }}"
       - name: Create key.properties
         run: |
           echo "storePassword=${{ secrets.STORE_PASSWORD }}" > android/key.properties
