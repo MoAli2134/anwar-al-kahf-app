@@ -163,6 +163,10 @@ class AppState extends ChangeNotifier {
   /// Restore persisted choices (call once before runApp).
   Future<void> init() async {
     await notes.load();
+    // v1.2.0: remove local copies of Mohamed's additions that are now
+    // baked into the data, so they are not shown twice. Other user
+    // notes survive untouched.
+    await notes.dedupeBakedAdditions();
     final themeId = settings.getString('theme');
     if (themeId != null) {
       _theme = AppTheme.values.firstWhere(
@@ -309,23 +313,70 @@ Widget languageButton(AppState state) {
   );
 }
 
+/// Background tint for Mohamed's additions (baked-in entries and his own
+/// user entries): clearly coloured in every theme, with readable text.
+Color additionTint(BuildContext context) =>
+    Theme.of(context).brightness == Brightness.dark
+        ? AppColors.gold.withOpacity(0.20)
+        : AppColors.goldLight.withOpacity(0.35);
+
+/// Text colour on top of [additionTint].
+Color additionTextColor(BuildContext context) =>
+    Theme.of(context).brightness == Brightness.dark
+        ? AppColors.cream
+        : AppColors.ink;
+
 /// Badge marking a user-added entry, always shown distinctly.
-Widget myAdditionBadge(AppState s) {
+Widget myAdditionBadge(BuildContext context, AppState s) {
+  final dark = Theme.of(context).brightness == Brightness.dark;
   return Container(
     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
     decoration: BoxDecoration(
-      color: AppColors.gold.withOpacity(0.25),
+      color: AppColors.gold.withOpacity(dark ? 0.35 : 0.25),
       borderRadius: BorderRadius.circular(8),
       border: Border.all(color: AppColors.gold),
     ),
     child: Text(
       s.t('myAddition'),
-      style: const TextStyle(
+      style: TextStyle(
         fontFamily: 'Tajawal',
         fontWeight: FontWeight.bold,
         fontSize: 12,
-        color: AppColors.green,
+        color: dark ? AppColors.goldLight : AppColors.green,
       ),
+    ),
+  );
+}
+
+/// One of Mohamed's baked-in additions (v1.2.0): coloured background +
+/// من إضافتي label, so it is clearly his addition, not a circle entry.
+/// No edit/delete — it is part of the app data now; he can still add his
+/// own further entries beside it.
+Widget bakedAdditionCard(BuildContext context, AppState s, int verse,
+    String text) {
+  return Container(
+    key: Key('bakedAddition_$verse'),
+    width: double.infinity,
+    padding: const EdgeInsets.all(12),
+    decoration: BoxDecoration(
+      color: additionTint(context),
+      borderRadius: BorderRadius.circular(12),
+      border: Border.all(color: AppColors.gold, width: 0.8),
+    ),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        myAdditionBadge(context, s),
+        const SizedBox(height: 6),
+        Text(
+          text,
+          style: TextStyle(
+            fontFamily: 'Tajawal',
+            fontSize: 15,
+            color: additionTextColor(context),
+          ),
+        ),
+      ],
     ),
   );
 }
