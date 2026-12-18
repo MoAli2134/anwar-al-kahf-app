@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../data/models.dart';
 
 /// A user-added entry, stored locally on the device (offline).
 /// [type] is one of: meaning, tafsir, command, irab, note.
@@ -48,6 +49,25 @@ abstract class UserNotesStore extends ChangeNotifier {
       notes.where((n) => n.verse == verse).toList();
   List<UserNote> forVerseAndType(int verse, String type) =>
       notes.where((n) => n.verse == verse && n.type == type).toList();
+
+  /// v1.2.0 migration: Mohamed's eight additions are now baked into the
+  /// commands data (see [mohamedBakedAdditions]), so the matching local
+  /// user notes on his phone would show each addition twice. Remove
+  /// local command notes that exactly match a baked-in addition (same
+  /// verse + same Arabic text). Every other user note is untouched.
+  /// Returns how many duplicates were removed. Safe to run every start:
+  /// once the duplicates are gone it is a no-op.
+  Future<int> dedupeBakedAdditions() async {
+    final duplicates = notes
+        .where((n) =>
+            n.type == 'command' &&
+            mohamedBakedAdditions[n.verse] == n.ar.trim())
+        .toList();
+    for (final note in duplicates) {
+      await remove(note.id);
+    }
+    return duplicates.length;
+  }
 }
 
 class SharedPrefsUserNotesStore extends UserNotesStore {
@@ -105,9 +125,12 @@ class SharedPrefsUserNotesStore extends UserNotesStore {
   }
 }
 
-/// In-memory store for widget tests (no plugin needed).
+/// In-memory store for widget tests (no plugin needed). [seed] stands in
+/// for entries already stored on the device (migration tests).
 class InMemoryUserNotesStore extends UserNotesStore {
-  List<UserNote> _notes = [];
+  List<UserNote> _notes;
+  InMemoryUserNotesStore([List<UserNote> seed = const []])
+      : _notes = List.of(seed);
   @override
   List<UserNote> get notes => List.unmodifiable(_notes);
   @override
