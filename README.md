@@ -1,17 +1,17 @@
 # أنوار الكهف — Anwar Al-Kahf
 
-A native Flutter Android app (v1.2.0) for studying **Surah Al-Kahf (110 verses)**:
+A native Flutter Android app (v1.2.1) for studying **Surah Al-Kahf (110 verses)**:
 Mushaf-style text, verse-by-verse audio from four reciters, word meanings,
 three tiers of tafsir, reasons of revelation, commands & prohibitions, and
 i'rab — whole app bilingual **Arabic / English** (Arabic default, EN toggle
 switches every screen instantly).
 
-## What is inside (v1.2.0)
+## What is inside (v1.2.1)
 
 | Section (final order) | Content |
 |---|---|
 | 1. Intro | Short intro (AR + EN) |
-| 2. The Surah + audio | Full-page Mushaf (pages 293–304 filling the screen like a printed mushaf, swipe to turn), continuous Uthmani text with ornate verse markers; list view also available |
+| 2. The Surah + audio | Full-page Mushaf (pages 293–304 each fitting the screen exactly like a printed mushaf page — auto-fitted text, no scrolling; swipe to turn; controls hidden until tapped), continuous Uthmani text with ornate verse markers; list view also available |
 | 3. Asbab al-Nuzul | ONE page for the whole surah: the well-known narration of its revelation as reported in tafsir books |
 | 4. Word meanings | 105 word entries across 74 verses (circle's extraction), each with its source label; verses with none are skipped |
 | 5. Tafsir | Three tiers, two tafsirs each (see below); Arabic verbatim, plus the concise English rendering of al-Muyassar |
@@ -149,6 +149,29 @@ opens this surah-level story.
 + Fixed release signing (see below): from v1.1.0 onward, updates install in
   place automatically.
 
+## What changed in v1.2.1 (18 Dec 2026)
+
+Mushaf page refined to Mohamed's reference picture of a printed page:
+
+1. Each page (293–304) fits the screen exactly — no scrolling right or
+   down. The verse font size auto-fits per page and screen size
+   (measured text layout, binary search; short pages cap larger, dense
+   pages shrink just enough), one-line header cartouche (surah name +
+   juz | hizb), Bismillah on page 293, gold verse-end markers,
+   centred page-number footer, cream page in every theme.
+2. Controls start hidden (clean page). Tapping an empty area of the
+   page toggles them; a small floating icon also opens them. Verse
+   tap/long-press menu, swipe page turns and playback highlighting
+   are unchanged. The controls overlay gained an add button.
+3. Floating gold add button (إضافة / Add) on the Meanings, Tafsir,
+   Commands & Prohibitions and I'rab screens, always visible while
+   scrolling, so an addition can be made for any verse — including
+   verses with no card in that section. The add dialog's verse picker
+   is now a − / + stepper plus a tappable grid of all 110 verses, type
+   pre-selected to the section but changeable; after saving, the
+   verse's card is scrolled into view with the entry labelled
+   من إضافتي. Per-card add buttons and ayah-menu "Add my note" remain.
+
 ## What changed in v1.2.0 (18 Dec 2026)
 
 1. Mohamed's 8 additions baked into Commands & Prohibitions, verbatim and
@@ -282,7 +305,7 @@ Public repo: **MoAli2134/anwar-al-kahf-app**.
   Waseet 102 with its 8 blanks; Miqbas removed entirely), reciter URL
   patterns (per-ayah only where verified), page ranges cover all 110 verses,
   Quran spot checks (v1, v90, v110).
-- `test/widget_test.dart` — 33 widget tests at 320px and 800px in AR and EN:
+- `test/widget_test.dart` — 37 widget tests at 320px and 800px in AR and EN:
   cover uncropped, Notes section absent, language toggle (all screens),
   Mushaf pages 293/294, tap + long-press ayah menu, list-view toggle,
   reciter picker (all 4) + per-ayah vs full-surah behaviour, asbab single
@@ -293,4 +316,13 @@ Public repo: **MoAli2134/anwar-al-kahf-app**.
   on vv 5/9/17/19, migration dedupe (fake store seeded with the 4
   duplicates + an unrelated note), per-card add button with multiple
   entries per verse, full-page mushaf (pages 293/294, controls hide/show,
-  swipe turns page, 320px AR + EN).
+  swipe turns page, 320px AR + EN); v1.2.1: controls hidden on entry,
+  empty-area tap and floating icon show/hide them, verse tap/long-press
+  menu with controls staying hidden, add button in the mushaf overlay,
+  floating add button in all four sections (add a command for a verse
+  with no card and the card appears scrolled into view, verse picker
+  grid reaches vv 1 and 110, 320px AR + EN).
+- `test/mushaf_fit_test.dart` — 6 tests with the real Amiri/Tajawal fonts
+  loaded: pages 293/303/304 fit 320x568, 360x640 and 390x844 in AR and
+  EN with no scrolling, every verse marker on screen, controls hidden,
+  and readable auto-fit font sizes.
