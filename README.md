@@ -1,21 +1,21 @@
 # أنوار الكهف — Anwar Al-Kahf
 
-A native Flutter Android app (v1.1.0) for studying **Surah Al-Kahf (110 verses)**:
+A native Flutter Android app (v1.2.0) for studying **Surah Al-Kahf (110 verses)**:
 Mushaf-style text, verse-by-verse audio from four reciters, word meanings,
 three tiers of tafsir, reasons of revelation, commands & prohibitions, and
 i'rab — whole app bilingual **Arabic / English** (Arabic default, EN toggle
 switches every screen instantly).
 
-## What is inside (v1.1.0)
+## What is inside (v1.2.0)
 
 | Section (final order) | Content |
 |---|---|
 | 1. Intro | Short intro (AR + EN) |
-| 2. The Surah + audio | Mushaf pages 293–304, continuous Uthmani text with ornate verse markers; list view also available |
+| 2. The Surah + audio | Full-page Mushaf (pages 293–304 filling the screen like a printed mushaf, swipe to turn), continuous Uthmani text with ornate verse markers; list view also available |
 | 3. Asbab al-Nuzul | ONE page for the whole surah: the well-known narration of its revelation as reported in tafsir books |
 | 4. Word meanings | 105 word entries across 74 verses (circle's extraction), each with its source label; verses with none are skipped |
 | 5. Tafsir | Three tiers, two tafsirs each (see below); Arabic verbatim, plus the concise English rendering of al-Muyassar |
-| 6. Commands & Prohibitions | 62 entries across 56 verses (circle's extraction); verses with none are skipped |
+| 6. Commands & Prohibitions | 70 entries across 60 verses: 62 circle entries + Mohamed's 8 additions baked in, coloured and labelled "من إضافتي" (vv 5, 9, 17, 19, 21, 24, 26, 28); verses with none are skipped |
 | 7. I'rab | 2–4 key words per verse, all 110 verses |
 | 8. Conclusion | Short conclusion (AR + EN) |
 | + Sources | Full source list |
@@ -56,12 +56,21 @@ Quran text keeps its contrast. Themes work together with the AR/EN toggle.
 activity-aliases toggled via a platform channel; the choice persists.
 
 **My additions (من إضافتي):** the user can add his own entries — from the
-"Add" button on any section screen (pick a verse, pick a type: meaning /
-tafsir note / command / i'rab / general note) or from the ayah menu ("Add my
-note" for that verse), in Arabic with optional English. Entries are stored
-locally on the phone (shared_preferences) and survive restarts; they are
-always shown distinctly labelled "من إضافتي / My addition" and can be edited
-or deleted. They are never presented as tafsir or as Quran/Sunnah.
+add button on **every ayah card** in the Meanings / Tafsir / Commands /
+I'rab sections (opens the dialog for that verse with the section's type
+pre-selected), from the "Add" button on any section screen (pick a verse,
+pick a type: meaning / tafsir note / command / i'rab / general note), from
+the ayah menu ("Add my note" for that verse), or from an ayah detail dialog
+— in Arabic with optional English. **Multiple entries per verse + type are
+supported.** Entries are stored locally on the phone (shared_preferences,
+key `user_notes_v1`) and survive restarts and updates; they are always
+shown in a coloured box distinctly labelled "من إضافتي / My addition"
+(all 4 themes) and can be edited or deleted. They are never presented as
+tafsir or as Quran/Sunnah. Mohamed's eight additions of 18 Dec 2026 (vv 5,
+9, 17, 19, 21, 24, 26, 28) are baked into the data itself, verbatim
+(including his line breaks), flagged `mine`, and shown the same coloured
+way; on first run the app removes the identical local copies from his
+phone so nothing shows twice — every other local note is left untouched.
 
 ## Tafsir — three tiers (v1.1.0)
 
@@ -139,6 +148,30 @@ opens this surah-level story.
 + Four themes in Settings, instant and persisted, working with AR/EN.
 + Fixed release signing (see below): from v1.1.0 onward, updates install in
   place automatically.
+
+## What changed in v1.2.0 (18 Dec 2026)
+
+1. Mohamed's 8 additions baked into Commands & Prohibitions, verbatim and
+   coloured + labelled "من إضافتي": v5 النهي عن الكذب; v9 الهجرة من ارض الكفر
+   اذا خيف علي الدين; v17 التدبر في ايات الله; v19 الطعام الطيب الحلال الوافر;
+   v21 الندب للاقتداء بهم / الايمان بان وعد الله حق / النهي عن النزاع;
+   v24 طلب الهداية من الله; v26 النهي عن اتخاذ الاولياء;
+   v28 الامر بالدعاء / النهي عن اتباع الهوي
+   (multi-line entries keep his line breaks; no English rendering
+   invented — shown in Arabic in both languages).
+   Migration: matching local user notes are removed on first run so they
+   never show twice; all other notes survive.
+2. Add/edit button on every ayah card (Commands, Meanings, Tafsir, I'rab)
+   opening the add dialog for that verse with the type pre-selected;
+   multiple user entries per verse + type; ayah detail dialogs gained the
+   same add button. The ayah-menu "Add my note" still works.
+3. Full-page Mushaf: the page fills the whole screen edge-to-edge like a
+   printed mushaf (larger Amiri, surah/juz/hizb header cartouche,
+   page-number footer, correct juz/hizb per page — Juz 16 / Hizb 31 from
+   page 302), swipe to turn pages 293–304, tap/long-press ayah menu and
+   playback highlighting preserved. Controls (play full surah, reciter,
+   download, list toggle, language, page navigation) are a hideable
+   overlay, visible by default; hide them for a completely clear page.
 
 ## Project layout
 
@@ -249,11 +282,15 @@ Public repo: **MoAli2134/anwar-al-kahf-app**.
   Waseet 102 with its 8 blanks; Miqbas removed entirely), reciter URL
   patterns (per-ayah only where verified), page ranges cover all 110 verses,
   Quran spot checks (v1, v90, v110).
-- `test/widget_test.dart` — 25 widget tests at 320px and 800px in AR and EN:
+- `test/widget_test.dart` — 33 widget tests at 320px and 800px in AR and EN:
   cover uncropped, Notes section absent, language toggle (all screens),
   Mushaf pages 293/294, tap + long-press ayah menu, list-view toggle,
   reciter picker (all 4) + per-ayah vs full-surah behaviour, asbab single
   story page, meanings/commands skipping empty verses, tafsir tiers (only
   non-empty editions offered, no gap notes), user-note add/edit/delete (fake
   store), themes (all 4, AR + EN), icon picker (3 variants), narrow-width
-  overflow sweep in AR and EN.
+  overflow sweep in AR and EN; v1.2.0: baked additions coloured + labelled
+  on vv 5/9/17/19, migration dedupe (fake store seeded with the 4
+  duplicates + an unrelated note), per-card add button with multiple
+  entries per verse, full-page mushaf (pages 293/294, controls hide/show,
+  swipe turns page, 320px AR + EN).
