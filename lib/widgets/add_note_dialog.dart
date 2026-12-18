@@ -142,7 +142,7 @@ class _AddNoteDialogState extends State<AddNoteDialog> {
             const SizedBox(height: 8),
             Row(
               children: [
-                myAdditionBadge(s),
+                myAdditionBadge(context, s),
                 const SizedBox(width: 6),
                 Expanded(
                   child: Text(
@@ -173,8 +173,10 @@ class _AddNoteDialogState extends State<AddNoteDialog> {
                     ? '${_word.text.trim()}: $ar'
                     : ar;
             final note = UserNote(
+              // Microseconds keep ids unique when several entries are
+              // added to the same verse in quick succession.
               id: widget.existing?.id ??
-                  DateTime.now().millisecondsSinceEpoch.toString(),
+                  DateTime.now().microsecondsSinceEpoch.toString(),
               verse: _verse,
               type: _type,
               ar: textAr,
@@ -216,14 +218,16 @@ Future<void> showAddNoteDialog(
   }
 }
 
-/// A user-added entry card with edit / delete actions.
+/// A user-added entry card with edit / delete actions. Coloured like the
+/// baked-in additions, readable in every theme.
 Widget userNoteCard(
   BuildContext context,
   AppState s,
   UserNote note,
 ) {
+  final textColor = additionTextColor(context);
   return Card(
-    color: AppColors.goldLight.withOpacity(0.35),
+    color: additionTint(context),
     child: Padding(
       padding: const EdgeInsets.all(12),
       child: Column(
@@ -231,12 +235,12 @@ Widget userNoteCard(
         children: [
           Row(
             children: [
-              myAdditionBadge(s),
+              myAdditionBadge(context, s),
               const Spacer(),
               IconButton(
                 key: Key('editNote_${note.id}'),
                 tooltip: s.t('edit'),
-                icon: const Icon(Icons.edit, size: 20),
+                icon: Icon(Icons.edit, size: 20, color: textColor),
                 onPressed: () => showAddNoteDialog(
                   context,
                   s,
@@ -248,7 +252,7 @@ Widget userNoteCard(
               IconButton(
                 key: Key('deleteNote_${note.id}'),
                 tooltip: s.t('delete'),
-                icon: const Icon(Icons.delete, size: 20),
+                icon: Icon(Icons.delete, size: 20, color: textColor),
                 onPressed: () async {
                   final ok = await showDialog<bool>(
                     context: context,
@@ -274,11 +278,13 @@ Widget userNoteCard(
           ),
           const SizedBox(height: 4),
           Text(note.ar,
-              style: const TextStyle(fontFamily: 'Tajawal', fontSize: 15)),
+              style: TextStyle(
+                  fontFamily: 'Tajawal', fontSize: 15, color: textColor)),
           if (note.en.isNotEmpty) ...[
             const SizedBox(height: 6),
             Text(note.en,
-                style: const TextStyle(fontFamily: 'Tajawal', fontSize: 14)),
+                style: TextStyle(
+                    fontFamily: 'Tajawal', fontSize: 14, color: textColor)),
           ],
         ],
       ),
