@@ -161,6 +161,26 @@ class _SectionScreenState extends State<SectionScreen> {
                                 color: AppColors.green,
                               ),
                             ),
+                            const Spacer(),
+                            // v1.2.0: add/edit on EVERY ayah card — opens
+                            // the add dialog for this verse with the
+                            // section's type pre-selected (command /
+                            // prohibition or note, etc.). Multiple user
+                            // entries per verse are supported; each stays
+                            // editable/deletable on its own card below.
+                            IconButton(
+                              key: Key(
+                                  'addToVerse_${widget.section.name}_${v.n}'),
+                              tooltip: s.t('addNote'),
+                              icon: const Icon(Icons.add_circle_outline,
+                                  color: AppColors.gold, size: 26),
+                              onPressed: () => showAddNoteDialog(
+                                context,
+                                s,
+                                verse: v.n,
+                                type: _noteType,
+                              ),
+                            ),
                           ],
                         ),
                         const SizedBox(height: 8),
@@ -236,11 +256,19 @@ class _SectionScreenState extends State<SectionScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             for (final c in v.commands)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 6),
-                child: Text('• ${isAr ? c.ar : c.en}',
-                    style: const TextStyle(fontFamily: 'Tajawal', fontSize: 15)),
-              ),
+              if (c.mine)
+                // Mohamed's baked-in addition: coloured + labelled.
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: bakedAdditionCard(context, s, v.n, c.text(isAr)),
+                )
+              else
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 6),
+                  child: Text('• ${c.text(isAr)}',
+                      style:
+                          const TextStyle(fontFamily: 'Tajawal', fontSize: 15)),
+                ),
           ],
         );
       case SectionKind.irab:
