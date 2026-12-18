@@ -80,6 +80,13 @@ void setNarrow(WidgetTester tester) {
   addTearDown(tester.view.reset);
 }
 
+/// v1.2.1: mushaf controls start hidden — reveal them via the small
+/// floating icon before tapping any control.
+Future<void> showMushafControls(WidgetTester tester) async {
+  await tester.tap(find.byKey(const Key('mushafControlsFab')));
+  await _settle(tester);
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -141,8 +148,8 @@ void main() {
       expect(find.byKey(const Key('mushafPage_293')), findsOneWidget);
       // The page header text also appears on the page-picker button.
       expect(find.textContaining('٢٩٣'), findsWidgets);
-      expect(find.text('بِسۡمِ ٱللَّهِ ٱلرَّحۡمَـٰنِ ٱلرَّحِیمِ'),
-          findsOneWidget);
+      expect(
+          find.text('بِسۡمِ ٱللَّهِ ٱلرَّحۡمَـٰنِ ٱلرَّحِیمِ'), findsOneWidget);
       expect(find.byKey(const Key('verseMarker_1')), findsOneWidget);
       expect(find.byKey(const Key('verseMarker_4')), findsOneWidget);
     });
@@ -151,6 +158,7 @@ void main() {
       final state = await makeState();
       await pumpHome(tester, state);
       await openMenuItem(tester, 'السورة');
+      await showMushafControls(tester);
       await tester.tap(find.byKey(const Key('mushafNextButton')));
       await _settle(tester);
       expect(find.byKey(const Key('mushafPage_294')), findsOneWidget);
@@ -178,10 +186,7 @@ void main() {
       final state = await makeState();
       await pumpHome(tester, state);
       await openMenuItem(tester, 'السورة');
-      // At 320px the verse-1 marker sits below the fold of the page
-      // scroll view: bring it on-screen first, then long-press it.
-      await tester.ensureVisible(find.byKey(const Key('verseMarker_1')));
-      await _settle(tester);
+      // v1.2.1: the page fits the screen, so the marker is on screen.
       await tester.longPress(find.byKey(const Key('verseMarker_1')));
       await _settle(tester);
       expect(find.text('الآية 1'), findsOneWidget);
@@ -196,8 +201,6 @@ void main() {
       await tester.tap(find.text('EN'));
       await _settle(tester);
       await openMenuItem(tester, 'The Surah');
-      await tester.ensureVisible(find.byKey(const Key('verseMarker_1')));
-      await _settle(tester);
       await tester.longPress(find.byKey(const Key('verseMarker_1')));
       await _settle(tester);
       expect(find.text('Verse 1'), findsOneWidget);
@@ -209,6 +212,7 @@ void main() {
       final state = await makeState();
       await pumpHome(tester, state);
       await openMenuItem(tester, 'السورة');
+      await showMushafControls(tester);
       await tester.tap(find.byKey(const Key('mushafToggleButton')));
       await _settle(tester);
       expect(find.byKey(const Key('verseCard_1')), findsOneWidget);
@@ -226,6 +230,7 @@ void main() {
       final state = await makeState();
       await pumpHome(tester, state);
       await openMenuItem(tester, 'السورة');
+      await showMushafControls(tester);
       await tester.tap(find.byKey(const Key('reciterPickerButton')));
       await _settle(tester);
       // Banna's name also shows in the player bar as the current reciter.
@@ -240,6 +245,7 @@ void main() {
       final state = await makeState();
       await pumpHome(tester, state);
       await openMenuItem(tester, 'السورة');
+      await showMushafControls(tester);
       await tester.tap(find.byKey(const Key('reciterPickerButton')));
       await _settle(tester);
       await tester.tap(find.text('محمد صديق المنشاوي'));
@@ -292,12 +298,10 @@ void main() {
       await tester.drag(find.byType(ListView), const Offset(0, -800));
       await _settle(tester);
       expect(find.textContaining('الرواية المشهورة'), findsOneWidget);
-      expect(find.text('لم يثبت سبب نزول خاص صحيح لهذه الآية.'),
-          findsNothing);
+      expect(find.text('لم يثبت سبب نزول خاص صحيح لهذه الآية.'), findsNothing);
     });
 
-    testWidgets('ayah menu Asbab opens the surah story page',
-        (tester) async {
+    testWidgets('ayah menu Asbab opens the surah story page', (tester) async {
       final state = await makeState();
       await pumpHome(tester, state);
       await openMenuItem(tester, 'السورة');
@@ -317,10 +321,8 @@ void main() {
       final state = await makeState();
       await pumpHome(tester, state);
       await openMenuItem(tester, 'معاني الكلمات');
-      expect(find.byKey(const Key('sectionVerse_meanings_1')),
-          findsOneWidget);
-      expect(find.byKey(const Key('sectionVerse_meanings_2')),
-          findsOneWidget);
+      expect(find.byKey(const Key('sectionVerse_meanings_1')), findsOneWidget);
+      expect(find.byKey(const Key('sectionVerse_meanings_2')), findsOneWidget);
       // Verse 3 has no word meaning: skipped entirely, no placeholder.
       expect(find.byKey(const Key('sectionVerse_meanings_3')), findsNothing);
       expect(find.text('لا توجد معانٍ'), findsNothing);
@@ -334,8 +336,7 @@ void main() {
       final state = await makeState();
       await pumpHome(tester, state);
       await openMenuItem(tester, 'الأوامر والنواهي');
-      expect(find.byKey(const Key('sectionVerse_commands_1')),
-          findsOneWidget);
+      expect(find.byKey(const Key('sectionVerse_commands_1')), findsOneWidget);
       expect(find.byKey(const Key('sectionVerse_commands_3')), findsNothing);
       expect(find.text('لا يوجد أمر مباشر'), findsNothing);
     });
@@ -348,10 +349,8 @@ void main() {
       await pumpHome(tester, state);
       await openMenuItem(tester, 'التفسير');
       // The section builds one TafsirViewer per verse card: use .first.
-      expect(find.byKey(const Key('tafsirTier_concise')).first,
-          findsOneWidget);
-      expect(find.byKey(const Key('tafsirTier_medium')).first,
-          findsOneWidget);
+      expect(find.byKey(const Key('tafsirTier_concise')).first, findsOneWidget);
+      expect(find.byKey(const Key('tafsirTier_medium')).first, findsOneWidget);
       expect(find.byKey(const Key('tafsirTier_long')).first, findsOneWidget);
       expect(find.text('المختصرات'), findsWidgets);
       expect(find.byKey(const Key('tafsirEdition_muyassar')).first,
@@ -361,15 +360,15 @@ void main() {
       // Medium tier: Waseet + Baghawi (verse 1 has both).
       await tester.tap(find.byKey(const Key('tafsirTier_medium')).first);
       await _settle(tester);
-      expect(find.byKey(const Key('tafsirEdition_waseet')).first,
-          findsOneWidget);
-      expect(find.byKey(const Key('tafsirEdition_baghawi')).first,
-          findsOneWidget);
+      expect(
+          find.byKey(const Key('tafsirEdition_waseet')).first, findsOneWidget);
+      expect(
+          find.byKey(const Key('tafsirEdition_baghawi')).first, findsOneWidget);
       // Long tier: Qurtubi only — al-Miqbas was removed entirely.
       await tester.tap(find.byKey(const Key('tafsirTier_long')).first);
       await _settle(tester);
-      expect(find.byKey(const Key('tafsirEdition_qurtubi')).first,
-          findsOneWidget);
+      expect(
+          find.byKey(const Key('tafsirEdition_qurtubi')).first, findsOneWidget);
       expect(find.byKey(const Key('tafsirEdition_miqbas')), findsNothing);
       // No gap note anywhere in the UI.
       expect(find.textContaining('غير متوفر'), findsNothing);
@@ -408,13 +407,11 @@ void main() {
       final state = await makeState();
       await pumpHome(tester, state);
       await openMenuItem(tester, 'معاني الكلمات');
-      await tester.tap(find.byKey(const Key('sectionAddButton')));
+      await tester.tap(find.byKey(const Key('sectionAddFab')));
       await _settle(tester);
-      // The dialog is open ('أضف من عندك' is also the section button's
-      // label, so assert on the dialog's text field instead).
+      // The dialog is open; assert on its text field.
       expect(find.byKey(const Key('noteArField')), findsOneWidget);
-      await tester.enterText(
-          find.byKey(const Key('noteWordField')), 'اختبار');
+      await tester.enterText(find.byKey(const Key('noteWordField')), 'اختبار');
       await tester.enterText(
           find.byKey(const Key('noteArField')), 'ملاحظة اختبارية');
       await tester.tap(find.byKey(const Key('noteSaveButton')));
@@ -445,8 +442,7 @@ void main() {
       expect(state.notes.forVerseAndType(1, 'meaning'), isEmpty);
     });
 
-    testWidgets('add a note from the ayah menu for that verse',
-        (tester) async {
+    testWidgets('add a note from the ayah menu for that verse', (tester) async {
       final state = await makeState();
       await pumpHome(tester, state);
       await openMenuItem(tester, 'السورة');
@@ -501,8 +497,8 @@ void main() {
       await pumpHome(tester, state);
       await openMenuItem(tester, 'الإعدادات');
       expect(find.byKey(const Key('icon_default')), findsOneWidget);
-      await _scrollTo(tester, find.byType(ListView),
-          find.byKey(const Key('icon_cream')));
+      await _scrollTo(
+          tester, find.byType(ListView), find.byKey(const Key('icon_cream')));
       expect(find.byKey(const Key('icon_cream')), findsOneWidget);
       expect(find.byKey(const Key('icon_gold')), findsOneWidget);
       await tester.tap(find.byKey(const Key('icon_cream')));
@@ -576,12 +572,10 @@ void main() {
         await tester.ensureVisible(baked);
         await _settle(tester);
         expect(baked, findsOneWidget, reason: 'verse ${entry.key} baked');
-        expect(
-            find.descendant(of: baked, matching: find.text(entry.value)),
+        expect(find.descendant(of: baked, matching: find.text(entry.value)),
             findsOneWidget,
             reason: 'verse ${entry.key} text verbatim');
-        expect(
-            find.descendant(of: baked, matching: find.text('من إضافتي')),
+        expect(find.descendant(of: baked, matching: find.text('من إضافتي')),
             findsOneWidget,
             reason: 'verse ${entry.key} labelled');
         // Coloured background (default theme tint).
@@ -620,17 +614,13 @@ void main() {
         UserNote(
             id: 'g', verse: 24, type: 'command', ar: 'طلب الهداية من الله'),
         UserNote(
-            id: 'h',
-            verse: 26,
-            type: 'command',
-            ar: 'النهي عن اتخاذ الاولياء'),
+            id: 'h', verse: 26, type: 'command', ar: 'النهي عن اتخاذ الاولياء'),
         UserNote(
             id: 'i',
             verse: 28,
             type: 'command',
             ar: 'الامر بالدعاء\nالنهي عن اتباع الهوي'),
-        UserNote(
-            id: 'e', verse: 10, type: 'command', ar: 'ملاحظة أخرى لا تمس'),
+        UserNote(id: 'e', verse: 10, type: 'command', ar: 'ملاحظة أخرى لا تمس'),
       ]);
       final state = await makeState(notes: store);
       // init() ran the migration: the 8 duplicates are gone, the
@@ -712,30 +702,43 @@ void main() {
     });
   });
 
-  group('v1.2.0 — full-page mushaf', () {
-    testWidgets('page fills screen, controls hide and return, swipe turns',
-        (tester) async {
+  group('v1.2.1 — mushaf controls hidden, tap or icon to show', () {
+    testWidgets(
+        'hidden on entry; empty tap shows/hides; icon opens; '
+        'swipe turns', (tester) async {
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
       final state = await makeState();
       await pumpHome(tester, state);
       await openMenuItem(tester, 'السورة');
       expect(find.byKey(const Key('mushafPage_293')), findsOneWidget);
       expect(find.byKey(const Key('mushafPageFooter_293')), findsOneWidget);
-      // Controls visible by default, overlaid on the page.
+      // Clean page: controls hidden, only the floating icon.
+      expect(find.byKey(const Key('playFullSurahButton')), findsNothing);
+      expect(find.byKey(const Key('reciterPickerButton')), findsNothing);
+      expect(find.byKey(const Key('mushafControlsFab')), findsOneWidget);
+      // Tap an empty area (header cartouche) to show the controls.
+      await tester.tapAt(const Offset(195, 34));
+      await _settle(tester);
       expect(find.byKey(const Key('playFullSurahButton')), findsOneWidget);
       expect(find.byKey(const Key('reciterPickerButton')), findsOneWidget);
-      // Hide them: the page is now completely clear.
+      expect(find.byKey(const Key('mushafAddButton')), findsOneWidget);
+      // Tap an empty area again (below the centred short page, above
+      // the page-nav bar) to hide them.
+      await tester.tapAt(const Offset(195, 724));
+      await _settle(tester);
+      expect(find.byKey(const Key('playFullSurahButton')), findsNothing);
+      expect(find.byKey(const Key('mushafControlsFab')), findsOneWidget);
+      // The floating icon opens them too; the chevron hides them.
+      await showMushafControls(tester);
+      expect(find.byKey(const Key('playFullSurahButton')), findsOneWidget);
       await tester.tap(find.byKey(const Key('mushafControlsToggle')));
       await _settle(tester);
       expect(find.byKey(const Key('playFullSurahButton')), findsNothing);
-      expect(find.byKey(const Key('mushafPage_293')), findsOneWidget);
-      // Bring them back with the handle.
-      await tester.tap(find.byKey(const Key('mushafControlsToggle')));
-      await _settle(tester);
-      expect(find.byKey(const Key('playFullSurahButton')), findsOneWidget);
-      // Swipe turns the page (RTL: drag right for the next page; the
-      // drag must pass half the 800px test viewport to snap over).
+      // Swipe still turns the page (RTL: drag right for the next page).
       await tester.drag(
-          find.byKey(const Key('mushafPageView')), const Offset(600, 0));
+          find.byKey(const Key('mushafPageView')), const Offset(300, 0));
       await _settle(tester);
       expect(find.byKey(const Key('mushafPage_294')), findsOneWidget);
       expect(find.byKey(const Key('mushafPageFooter_294')), findsOneWidget);
@@ -743,13 +746,58 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('full-page mushaf at 320px, AR and EN, no overflow',
+    testWidgets('verse tap and long-press open menu, controls stay hidden',
         (tester) async {
+      final state = await makeState();
+      await pumpHome(tester, state);
+      await openMenuItem(tester, 'السورة');
+      // Tap the verse marker: menu opens, controls do NOT toggle.
+      await tester.tap(find.byKey(const Key('verseMarker_1')));
+      await _settle(tester);
+      expect(find.text('الآية 1'), findsOneWidget);
+      expect(find.byKey(const Key('ayahMenu_tafsir')), findsOneWidget);
+      // Dismiss the sheet via its barrier.
+      await tester.tapAt(const Offset(10, 10));
+      await _settle(tester);
+      expect(find.byKey(const Key('playFullSurahButton')), findsNothing);
+      expect(find.byKey(const Key('mushafControlsFab')), findsOneWidget);
+      // Long-press the marker: same.
+      await tester.longPress(find.byKey(const Key('verseMarker_1')));
+      await _settle(tester);
+      expect(find.text('الآية 1'), findsOneWidget);
+      await tester.tapAt(const Offset(10, 10));
+      await _settle(tester);
+      expect(find.byKey(const Key('playFullSurahButton')), findsNothing);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('add button in mushaf overlay adds for any verse',
+        (tester) async {
+      final state = await makeState();
+      await pumpHome(tester, state);
+      await openMenuItem(tester, 'السورة');
+      await showMushafControls(tester);
+      await tester.tap(find.byKey(const Key('mushafAddButton')));
+      await _settle(tester);
+      // Dialog with verse picker (defaults to first verse of the page).
+      expect(find.byKey(const Key('noteVersePicker')), findsOneWidget);
+      expect(find.text('الآية 1'), findsOneWidget);
+      await tester.enterText(
+          find.byKey(const Key('noteArField')), 'إضافة من صفحة المصحف');
+      await tester.tap(find.byKey(const Key('noteSaveButton')));
+      await _settle(tester);
+      expect(state.notes.forVerse(1).length, 1);
+      expect(state.notes.forVerse(1).first.ar, 'إضافة من صفحة المصحف');
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('mushaf at 320px, AR and EN, no overflow', (tester) async {
       setNarrow(tester);
       final state = await makeState();
       await pumpHome(tester, state);
       await openMenuItem(tester, 'السورة');
       expect(find.byKey(const Key('mushafPage_293')), findsOneWidget);
+      expect(find.byKey(const Key('playFullSurahButton')), findsNothing);
       expect(tester.takeException(), isNull);
       await tester.drag(
           find.byKey(const Key('mushafPageView')), const Offset(300, 0));
@@ -767,6 +815,129 @@ void main() {
           find.byKey(const Key('mushafPageView')), const Offset(-300, 0));
       await _settle(tester);
       expect(find.byKey(const Key('mushafPage_294')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  });
+
+  group('v1.2.1 — floating add button on section screens', () {
+    testWidgets('FAB present in all four sections', (tester) async {
+      final state = await makeState();
+      await pumpHome(tester, state);
+      for (final title in [
+        'معاني الكلمات',
+        'التفسير',
+        'الأوامر والنواهي',
+        'الإعراب',
+      ]) {
+        await openMenuItem(tester, title);
+        expect(find.byKey(const Key('sectionAddFab')), findsOneWidget,
+            reason: title);
+        expect(find.text('إضافة'), findsOneWidget, reason: title);
+        await _goBack(tester);
+      }
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('add a command for a verse with no card; card appears',
+        (tester) async {
+      final state = await makeState();
+      await pumpHome(tester, state);
+      await openMenuItem(tester, 'الأوامر والنواهي');
+      // Verse 3 has no commands in the data: no card.
+      expect(find.byKey(const Key('sectionVerse_commands_3')), findsNothing);
+      await tester.tap(find.byKey(const Key('sectionAddFab')));
+      await _settle(tester);
+      // Type pre-selected to this section.
+      expect(find.text('أمر أو نهي'), findsOneWidget);
+      // Pick verse 3 from the grid.
+      await tester.tap(find.byKey(const Key('noteVersePicker')));
+      await _settle(tester);
+      await tester.tap(find.byKey(const Key('versePickCell_3')));
+      await _settle(tester);
+      expect(find.text('الآية 3'), findsOneWidget);
+      await tester.enterText(
+          find.byKey(const Key('noteArField')), 'إضافة محمد للآية الثالثة');
+      await tester.tap(find.byKey(const Key('noteSaveButton')));
+      await _settle(tester);
+      // The card now appears, scrolled into view, entry labelled his.
+      expect(find.byKey(const Key('sectionVerse_commands_3')), findsOneWidget);
+      expect(find.text('إضافة محمد للآية الثالثة'), findsOneWidget);
+      expect(find.text('من إضافتي'), findsWidgets);
+      final rect =
+          tester.getRect(find.byKey(const Key('sectionVerse_commands_3')));
+      expect(rect.top, greaterThanOrEqualTo(0));
+      expect(rect.bottom, lessThanOrEqualTo(600));
+      expect(state.notes.forVerseAndType(3, 'command').length, 1);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('verse picker reaches verse 110 and verse 1', (tester) async {
+      final state = await makeState();
+      await pumpHome(tester, state);
+      await openMenuItem(tester, 'الأوامر والنواهي');
+      await tester.tap(find.byKey(const Key('sectionAddFab')));
+      await _settle(tester);
+      await tester.tap(find.byKey(const Key('noteVersePicker')));
+      await _settle(tester);
+      final cell110 = find.byKey(const Key('versePickCell_110'));
+      await tester.scrollUntilVisible(cell110, 200,
+          scrollable: find.descendant(
+              of: find.byKey(const Key('versePickGrid')),
+              matching: find.byType(Scrollable)));
+      await _settle(tester);
+      await tester.tap(cell110);
+      await _settle(tester);
+      expect(
+          find.descendant(
+              of: find.byType(AlertDialog), matching: find.text('الآية 110')),
+          findsOneWidget);
+      // Stepper moves to the neighbouring verse.
+      await tester.tap(find.byKey(const Key('noteVersePrev')));
+      await _settle(tester);
+      expect(
+          find.descendant(
+              of: find.byType(AlertDialog), matching: find.text('الآية 109')),
+          findsOneWidget);
+      // And the grid reaches back to verse 1.
+      await tester.tap(find.byKey(const Key('noteVersePicker')));
+      await _settle(tester);
+      final cell1 = find.byKey(const Key('versePickCell_1'));
+      await tester.scrollUntilVisible(cell1, -200,
+          scrollable: find.descendant(
+              of: find.byKey(const Key('versePickGrid')),
+              matching: find.byType(Scrollable)));
+      await _settle(tester);
+      await tester.tap(cell1);
+      await _settle(tester);
+      expect(
+          find.descendant(
+              of: find.byType(AlertDialog), matching: find.text('الآية 1')),
+          findsOneWidget);
+      await tester.tap(find.text('إلغاء'));
+      await _settle(tester);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('section FAB at 320px, AR and EN, no overflow', (tester) async {
+      setNarrow(tester);
+      final state = await makeState();
+      await pumpHome(tester, state);
+      await openMenuItem(tester, 'الأوامر والنواهي');
+      expect(find.byKey(const Key('sectionAddFab')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      // Dialog with picker fits 320px too.
+      await tester.tap(find.byKey(const Key('sectionAddFab')));
+      await _settle(tester);
+      expect(find.byKey(const Key('noteVersePicker')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await tester.tap(find.text('إلغاء'));
+      await _settle(tester);
+      await _goBack(tester);
+      await tester.tap(find.text('EN'));
+      await _settle(tester);
+      await openMenuItem(tester, 'Commands & Prohibitions');
+      expect(find.byKey(const Key('sectionAddFab')), findsOneWidget);
+      expect(find.text('Add'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   });
