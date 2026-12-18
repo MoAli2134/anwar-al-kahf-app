@@ -40,12 +40,14 @@ class _VerseTapRecognizer extends TapGestureRecognizer {
   bool get consumedByLongPress => _longPressed;
 }
 
-/// The Surah screen (v1.2.0): a full-page Mushaf view — pages 293-304
-/// filling the whole screen like a printed mushaf, continuous Uthmani
-/// text with ornate verse-end markers, surah/juz/hizb header and a
-/// page-number footer, controls as a hideable overlay — plus the
-/// verse-list view (toggle), a reciter picker, and the tap-ayah menu
-/// (tap or long-press on any verse).
+/// The Surah screen (v1.2.1): a full-page Mushaf view — pages 293-304
+/// each fitting the whole screen exactly like a printed mushaf page
+/// (auto-fitted text, no scrolling), continuous Uthmani text with
+/// ornate verse-end markers, surah/juz/hizb header cartouche and a
+/// centred page-number footer. Controls start hidden (clean page);
+/// tapping an empty area of the page or the small floating icon shows
+/// them. Plus the verse-list view (toggle), a reciter picker, and the
+/// tap-ayah menu (tap or long-press on any verse).
 class SurahScreen extends StatefulWidget {
   final AppState state;
   final int? initialAyah;
@@ -61,10 +63,20 @@ class _SurahScreenState extends State<SurahScreen> {
   bool _downloading = false;
   bool _downloaded = false;
   bool _mushafMode = true;
-  // v1.2.0 full-page mushaf: controls overlay the page and can be hidden
-  // (tap the handle) so the page fills the whole screen like a printed
-  // mushaf. Visible by default so every control stays discoverable.
-  bool _controlsVisible = true;
+  // v1.2.1: controls start HIDDEN so the page is clean like the printed
+  // mushaf picture Mohamed sent. Tapping an empty area of the page (or
+  // the small floating icon) shows them; tapping empty area again (or
+  // the hide chevron) hides them.
+  bool _controlsVisible = false;
+  // Empty-area tap detection (v1.2.1): a Listener sees every pointer
+  // event without competing in the gesture arena, so verse taps,
+  // long-presses, swipes and control buttons keep working. A quick,
+  // still tap that did not open the ayah menu or hit a control toggles
+  // the controls after a short delay (cancelled if the menu opens).
+  Offset? _downPos;
+  DateTime? _downTime;
+  Timer? _toggleTimer;
+  bool _suppressToggle = false;
   late int _page;
   late final PageController _pageController;
   final Map<int, _VerseTapRecognizer> _recognizers = {};
@@ -73,8 +85,7 @@ class _SurahScreenState extends State<SurahScreen> {
   void initState() {
     super.initState();
     final initial = widget.initialAyah ?? 1;
-    final verse =
-        widget.state.verses.where((v) => v.n == initial).firstOrNull;
+    final verse = widget.state.verses.where((v) => v.n == initial).firstOrNull;
     _page = verse?.page ?? 293;
     _pageController = PageController(initialPage: _page - 293);
     widget.state.audio.currentAyah.listen((n) {
@@ -91,6 +102,7 @@ class _SurahScreenState extends State<SurahScreen> {
 
   @override
   void dispose() {
+    _toggleTimer?.cancel();
     _pageController.dispose();
     for (final r in _recognizers.values) {
       r.dispose();
@@ -147,11 +159,12 @@ class _SurahScreenState extends State<SurahScreen> {
   }
 
   Future<void> _showAyahMenu(Verse v) async {
+    _toggleTimer?.cancel();
+    _suppressToggle = true;
     final s = widget.state;
     final reciter = s.audio.reciter;
     final userNotes = s.notes.forVerse(v.n);
-    bool hasType(String type) =>
-        userNotes.any((n) => n.type == type);
+    bool hasType(String type) => userNotes.any((n) => n.type == type);
     final entries = <(String, String, IconData)>[
       (
         reciter.hasPerAyah ? 'playAudio' : 'playFullSurah',
@@ -240,7 +253,8 @@ class _SurahScreenState extends State<SurahScreen> {
       builder: (ctx) => AlertDialog(
         title: Text(
           '${s.t('ayah')} ${v.n} — ${s.t(choice)}',
-          style: const TextStyle(fontFamily: 'Tajawal', fontWeight: FontWeight.bold),
+          style: const TextStyle(
+              fontFamily: 'Tajawal', fontWeight: FontWeight.bold),
         ),
         content: SingleChildScrollView(child: _ayahDetailContent(v, choice)),
         actions: [
@@ -370,8 +384,9 @@ class _SurahScreenState extends State<SurahScreen> {
   Widget build(BuildContext context) {
     final s = widget.state;
     final verses = s.verses;
-    // v1.2.0: the mushaf view is a full page, edge to edge, with the
-    // controls as a hideable overlay (see _mushafScaffold).
+    // v1.2.1: the mushaf view is a full page, edge to edge, fitted to
+    // the screen with no scrolling; controls overlay it only when shown
+    // (see _mushafScaffold).
     if (_mushafMode && verses.isNotEmpty) {
       return _mushafScaffold(s, verses);
     }
@@ -409,7 +424,8 @@ class _SurahScreenState extends State<SurahScreen> {
                 Text(
                   s.t('tapHint'),
                   textAlign: TextAlign.center,
-                  style: const TextStyle(color: Colors.white70, fontFamily: 'Tajawal'),
+                  style: const TextStyle(
+                      color: Colors.white70, fontFamily: 'Tajawal'),
                 ),
                 const SizedBox(height: 8),
                 Row(
@@ -424,8 +440,7 @@ class _SurahScreenState extends State<SurahScreen> {
                             backgroundColor: AppColors.gold,
                             foregroundColor: AppColors.green,
                           ),
-                          onPressed: () =>
-                              widget.state.audio.playFullSurah(),
+                          onPressed: () => widget.state.audio.playFullSurah(),
                           icon: const Icon(Icons.play_arrow),
                           label: Text(s.t('playFullSurah'),
                               style: const TextStyle(
@@ -440,7 +455,8 @@ class _SurahScreenState extends State<SurahScreen> {
                         child: SizedBox(
                           width: 18,
                           height: 18,
-                          child: CircularProgressIndicator(color: AppColors.gold, strokeWidth: 2),
+                          child: CircularProgressIndicator(
+                              color: AppColors.gold, strokeWidth: 2),
                         ),
                       ),
                   ],
@@ -453,7 +469,8 @@ class _SurahScreenState extends State<SurahScreen> {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(Icons.person, color: AppColors.goldLight, size: 18),
+                      const Icon(Icons.person,
+                          color: AppColors.goldLight, size: 18),
                       const SizedBox(width: 6),
                       Flexible(
                         child: Text(
@@ -482,7 +499,8 @@ class _SurahScreenState extends State<SurahScreen> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(s.isArabic ? r.nameAr : r.nameEn,
-                                    style: const TextStyle(fontFamily: 'Tajawal')),
+                                    style:
+                                        const TextStyle(fontFamily: 'Tajawal')),
                                 if (!r.hasPerAyah)
                                   Text(s.t('fullSurahOnly'),
                                       style: const TextStyle(
@@ -506,59 +524,100 @@ class _SurahScreenState extends State<SurahScreen> {
     );
   }
 
-  /// Full-page mushaf (v1.2.0): the page fills the whole screen, cream
-  /// edge to edge, like a printed mushaf page. The controls (back, play
-  /// full surah, reciter picker, download, list-view toggle, language,
-  /// page navigation) overlay the page and can be hidden with the handle
-  /// at the top, so nothing eats page space. Swipe turns pages 293-304;
-  /// tap/long-press on a verse still opens the ayah menu; the playing
-  /// verse stays highlighted and the player bar stays reachable.
+  /// Full-page mushaf (v1.2.1): each page fits the whole screen exactly
+  /// like a printed mushaf page — no scrolling right or down. Controls
+  /// (back, play full surah, reciter picker, download, add addition,
+  /// list-view toggle, language, page navigation) start hidden and
+  /// overlay the page when shown via an empty-area tap or the floating
+  /// icon. Swipe turns pages 293-304; tap/long-press on a verse still
+  /// opens the ayah menu; the playing verse stays highlighted and the
+  /// player bar overlays at the bottom while playing.
   Widget _mushafScaffold(AppState s, List<Verse> verses) {
-    final topInset = _controlsVisible ? 124.0 : 12.0;
-    final bottomInset = (_controlsVisible ? 58.0 : 10.0) +
-        (_playingAyah != null ? 66.0 : 0.0);
     return Scaffold(
       backgroundColor: AppColors.cream,
-      body: Stack(
-        children: [
-          PageView.builder(
-            key: const Key('mushafPageView'),
-            controller: _pageController,
-            itemCount: 12,
-            onPageChanged: (i) => setState(() => _page = 293 + i),
-            itemBuilder: (context, i) {
-              final page = 293 + i;
-              final pageVerses =
-                  verses.where((v) => v.page == page).toList();
-              return _mushafPage(page, pageVerses, topInset, bottomInset);
-            },
-          ),
-          if (_controlsVisible)
-            Positioned(top: 0, left: 0, right: 0, child: _mushafTopBar(s))
-          else
+      body: Listener(
+        behavior: HitTestBehavior.translucent,
+        onPointerDown: (e) {
+          _downPos = e.position;
+          _downTime = DateTime.now();
+        },
+        onPointerUp: (e) {
+          final down = _downPos;
+          final t = _downTime;
+          _downPos = null;
+          _downTime = null;
+          final suppressed = _suppressToggle;
+          _suppressToggle = false;
+          if (down == null || t == null || suppressed) return;
+          if ((e.position - down).distance > 18) return; // swipe/drag
+          if (DateTime.now().difference(t) >
+              const Duration(milliseconds: 350)) {
+            return; // long-press
+          }
+          _toggleTimer?.cancel();
+          _toggleTimer = Timer(const Duration(milliseconds: 60), () {
+            if (mounted) {
+              setState(() => _controlsVisible = !_controlsVisible);
+            }
+          });
+        },
+        onPointerCancel: (_) {
+          _downPos = null;
+          _downTime = null;
+          _suppressToggle = false;
+        },
+        child: Stack(
+          children: [
+            PageView.builder(
+              key: const Key('mushafPageView'),
+              controller: _pageController,
+              itemCount: 12,
+              onPageChanged: (i) => setState(() => _page = 293 + i),
+              itemBuilder: (context, i) {
+                final page = 293 + i;
+                final pageVerses = verses.where((v) => v.page == page).toList();
+                return _mushafPage(page, pageVerses);
+              },
+            ),
+            if (_controlsVisible)
+              Positioned(
+                  top: 0,
+                  left: 0,
+                  right: 0,
+                  child: _noToggle(_mushafTopBar(s))),
             Positioned(
-              top: 0,
+              bottom: 0,
               left: 0,
               right: 0,
-              child: SafeArea(
-                bottom: false,
-                child: Center(child: _controlsHandle(s)),
+              child: _noToggle(
+                Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (_controlsVisible) _pageNavBar(s),
+                    if (_playingAyah != null) _playerBar(),
+                  ],
+                ),
               ),
             ),
-          Positioned(
-            bottom: 0,
-            left: 0,
-            right: 0,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (_controlsVisible) _pageNavBar(s),
-                if (_playingAyah != null) _playerBar(),
-              ],
-            ),
-          ),
-        ],
+            if (!_controlsVisible)
+              PositionedDirectional(
+                end: 14,
+                bottom: _playingAyah != null ? 86 : 16,
+                child: _noToggle(_controlsFab(s)),
+              ),
+          ],
+        ),
       ),
+    );
+  }
+
+  /// Marks a control surface: taps starting here never toggle the
+  /// controls (they are for the buttons themselves).
+  Widget _noToggle(Widget child) {
+    return Listener(
+      behavior: HitTestBehavior.translucent,
+      onPointerDown: (_) => _suppressToggle = true,
+      child: child,
     );
   }
 
@@ -643,12 +702,30 @@ class _SurahScreenState extends State<SurahScreen> {
                     ),
                   const SizedBox(width: 8),
                   Expanded(child: _reciterPicker(s)),
+                  // v1.2.1: add his own addition for any verse straight
+                  // from the page (verse picker covers 1-110).
+                  IconButton(
+                    key: const Key('mushafAddButton'),
+                    tooltip: s.t('addNote'),
+                    icon: const Icon(Icons.add_circle_outline,
+                        color: AppColors.goldLight),
+                    onPressed: () {
+                      final firstOnPage =
+                          s.verses.where((v) => v.page == _page).firstOrNull;
+                      showAddNoteDialog(
+                        context,
+                        s,
+                        verse: firstOnPage?.n ?? 1,
+                        pickVerse: true,
+                        type: 'note',
+                      );
+                    },
+                  ),
                   IconButton(
                     key: const Key('mushafControlsToggle'),
                     tooltip: s.t('hideControls'),
                     icon: const Icon(Icons.expand_less, color: Colors.white),
-                    onPressed: () =>
-                        setState(() => _controlsVisible = false),
+                    onPressed: () => setState(() => _controlsVisible = false),
                   ),
                 ],
               ),
@@ -659,22 +736,26 @@ class _SurahScreenState extends State<SurahScreen> {
     );
   }
 
-  /// Small handle at the top of the page that brings the controls back.
-  Widget _controlsHandle(AppState s) {
+  /// Small floating icon that opens the controls (v1.2.1). Shown only
+  /// while the controls are hidden; tapping an empty area of the page
+  /// does the same.
+  Widget _controlsFab(AppState s) {
     return Tooltip(
       message: s.t('showControls'),
       child: Material(
-        color: AppColors.green.withOpacity(0.85),
-        borderRadius:
-            const BorderRadius.vertical(bottom: Radius.circular(14)),
+        color: AppColors.green.withOpacity(0.88),
+        shape: const CircleBorder(
+          side: BorderSide(color: AppColors.gold, width: 1.5),
+        ),
+        elevation: 3,
         child: InkWell(
-          key: const Key('mushafControlsToggle'),
-          borderRadius:
-              const BorderRadius.vertical(bottom: Radius.circular(14)),
+          key: const Key('mushafControlsFab'),
+          customBorder: const CircleBorder(),
           onTap: () => setState(() => _controlsVisible = true),
-          child: const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 20, vertical: 2),
-            child: Icon(Icons.expand_more, color: Colors.white, size: 22),
+          child: const SizedBox(
+            width: 44,
+            height: 44,
+            child: Icon(Icons.expand_less, color: Colors.white, size: 26),
           ),
         ),
       ),
@@ -697,7 +778,8 @@ class _SurahScreenState extends State<SurahScreen> {
               s.isArabic ? s.audio.reciter.nameAr : s.audio.reciter.nameEn,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(color: Colors.white, fontFamily: 'Tajawal'),
+              style:
+                  const TextStyle(color: Colors.white, fontFamily: 'Tajawal'),
             ),
           ),
           const Icon(Icons.arrow_drop_down, color: Colors.white),
@@ -776,163 +858,241 @@ class _SurahScreenState extends State<SurahScreen> {
     );
   }
 
-  /// One full Mushaf page: cream edge to edge, ornate header (surah
-  /// name, juz, hizb), large justified Uthmani text with verse-end
-  /// markers, and the page number as a footer like a printed mushaf.
-  /// The page background stays cream in every theme.
-  Widget _mushafPage(int page, List<Verse> pageVerses, double topInset,
-      double bottomInset) {
+  /// One full Mushaf page (v1.2.1): cream edge to edge, header
+  /// cartouche (surah name, juz, hizb), auto-fitted justified Uthmani
+  /// text with verse-end markers, and the page number centred as a
+  /// footer like a printed mushaf. The whole page fits the screen
+  /// exactly — no scrolling right or down. Tapping an empty area
+  /// toggles the controls; tapping/long-pressing a verse opens its
+  /// menu. The page background stays cream in every theme.
+  Widget _mushafPage(int page, List<Verse> pageVerses) {
     final s = widget.state;
     final (juz, hizb) = mushafJuzHizb(page);
-    return Container(
-      color: AppColors.cream,
-      child: SafeArea(
-        child: Padding(
-          padding: EdgeInsets.fromLTRB(16, topInset, 16, bottomInset),
-          child: Column(
-            children: [
-              // Ornate header: Surah name, Juz / Hizb.
-              Container(
-                width: double.infinity,
-                padding:
-                    const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
-                decoration: BoxDecoration(
-                  color: AppColors.cream,
-                  border: Border.all(color: AppColors.gold, width: 1.5),
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Column(
+    final scaler = MediaQuery.textScalerOf(context);
+    const headerH = 48.0;
+    const footerH = 36.0;
+    const bismillahH = 42.0;
+    return Stack(
+      children: [
+        const Positioned.fill(child: ColoredBox(color: AppColors.cream)),
+        SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final textHeight = constraints.maxHeight -
+                    headerH -
+                    8 -
+                    (page == 293 ? bismillahH + 4 : 0) -
+                    8 -
+                    footerH;
+                final fontSize = _fitFontSize(
+                    page, pageVerses, constraints.maxWidth, textHeight, scaler);
+                return Column(
                   children: [
-                    Text(
-                      s.isArabic ? 'سُورَةُ الكَهۡفِ' : 'Surah Al-Kahf',
-                      style: const TextStyle(
-                        fontFamily: 'Amiri',
-                        fontWeight: FontWeight.bold,
-                        fontSize: 22,
-                        color: AppColors.green,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      '${s.t('juz$juz')} | ${s.t('hizb$hizb')}',
-                      style: const TextStyle(
-                        fontFamily: 'Tajawal',
-                        fontSize: 13,
-                        color: AppColors.ink,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 10),
-              if (page == 293)
-                const Padding(
-                  padding: EdgeInsets.only(bottom: 8),
-                  child: Text(
-                    'بِسۡمِ ٱللَّهِ ٱلرَّحۡمَـٰنِ ٱلرَّحِیمِ',
-                    textAlign: TextAlign.center,
-                    textDirection: TextDirection.rtl,
-                    style: TextStyle(
-                      fontFamily: 'Amiri',
-                      fontSize: 26,
-                      color: AppColors.ink,
-                    ),
-                  ),
-                ),
-              Expanded(
-                child: SingleChildScrollView(
-                  child: RichText(
-                    key: Key('mushafPage_$page'),
-                    textAlign: TextAlign.justify,
-                    textDirection: TextDirection.rtl,
-                    text: TextSpan(
-                      style: const TextStyle(
-                        fontFamily: 'Amiri',
-                        fontSize: 25,
-                        height: 2.05,
-                        color: AppColors.ink,
-                      ),
-                      children: [
-                        for (final v in pageVerses) ...[
-                          TextSpan(
-                            text: '${v.ar.trim()} ',
-                            style: TextStyle(
-                              backgroundColor: _playingAyah == v.n
-                                  ? const Color(0xFFFFF3C4)
-                                  : null,
-                            ),
-                            recognizer: _recognizerFor(v),
-                          ),
-                          WidgetSpan(
-                            alignment: PlaceholderAlignment.middle,
-                            child: GestureDetector(
-                              onTap: () => _showAyahMenu(v),
-                              onLongPress: () => _showAyahMenu(v),
-                              child: Container(
-                                key: Key('verseMarker_${v.n}'),
-                                margin:
-                                    const EdgeInsets.symmetric(horizontal: 2),
-                                padding: const EdgeInsets.all(3),
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  border: Border.all(
-                                      color: AppColors.gold, width: 1.5),
-                                  color: AppColors.gold.withOpacity(0.15),
-                                ),
+                    // Header cartouche, one line like the printed
+                    // mushaf: surah name + juz | hizb.
+                    SizedBox(
+                      height: headerH,
+                      child: Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        decoration: BoxDecoration(
+                          color: AppColors.cream,
+                          border: Border.all(color: AppColors.gold, width: 1.5),
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: Row(
+                          children: [
+                            Flexible(
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                alignment: AlignmentDirectional.centerStart,
                                 child: Text(
-                                  arabicIndic(v.n),
+                                  s.isArabic
+                                      ? 'سُورَةُ الكَهۡفِ'
+                                      : 'Surah Al-Kahf',
                                   style: const TextStyle(
                                     fontFamily: 'Amiri',
-                                    fontSize: 14,
-                                    height: 1.0,
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 20,
+                                    height: 1.2,
                                     color: AppColors.green,
                                   ),
                                 ),
                               ),
                             ),
-                          ),
-                          const TextSpan(text: ' '),
-                        ],
-                      ],
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                alignment: AlignmentDirectional.centerEnd,
+                                child: Text(
+                                  '${s.t('juz$juz')} | ${s.t('hizb$hizb')}',
+                                  style: const TextStyle(
+                                    fontFamily: 'Tajawal',
+                                    fontSize: 13,
+                                    color: AppColors.ink,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
+                    const SizedBox(height: 8),
+                    if (page == 293) ...[
+                      const SizedBox(
+                        height: bismillahH,
+                        child: Center(
+                          child: Text(
+                            'بِسۡمِ ٱللَّهِ ٱلرَّحۡمَـٰنِ ٱلرَّحِیمِ',
+                            textAlign: TextAlign.center,
+                            textDirection: TextDirection.rtl,
+                            style: TextStyle(
+                              fontFamily: 'Amiri',
+                              fontSize: 24,
+                              height: 1.3,
+                              color: AppColors.ink,
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                    ],
+                    Expanded(
+                      child: Center(
+                        // Safety net: measurement already fits the text
+                        // to the area; scaleDown guarantees no overflow
+                        // (and no scroll) even if metrics differ.
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: SizedBox(
+                            width: constraints.maxWidth,
+                            child: RichText(
+                              key: Key('mushafPage_$page'),
+                              textAlign: TextAlign.justify,
+                              textDirection: TextDirection.rtl,
+                              textScaler: scaler,
+                              text: _mushafSpan(pageVerses, fontSize, scaler),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    // Centred page-number footer, like a printed mushaf.
+                    SizedBox(
+                      height: footerH,
+                      child: Row(
+                        key: Key('mushafPageFooter_$page'),
+                        children: [
+                          const Expanded(
+                              child:
+                                  Divider(color: AppColors.gold, thickness: 1)),
+                          Container(
+                            margin: const EdgeInsets.symmetric(horizontal: 10),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 14, vertical: 3),
+                            decoration: BoxDecoration(
+                              border:
+                                  Border.all(color: AppColors.gold, width: 1.2),
+                              borderRadius: BorderRadius.circular(12),
+                              color: AppColors.gold.withOpacity(0.12),
+                            ),
+                            child: Text(
+                              arabicIndic(page),
+                              style: const TextStyle(
+                                fontFamily: 'Amiri',
+                                fontWeight: FontWeight.bold,
+                                fontSize: 16,
+                                height: 1.1,
+                                color: AppColors.green,
+                              ),
+                            ),
+                          ),
+                          const Expanded(
+                              child:
+                                  Divider(color: AppColors.gold, thickness: 1)),
+                        ],
+                      ),
+                    ),
+                  ],
+                );
+              },
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  /// Auto-fitted font size for a page, cached per page/size/scaler.
+  final Map<String, double> _fitCache = {};
+
+  double _fitFontSize(int page, List<Verse> pageVerses, double width,
+      double height, TextScaler scaler) {
+    final key =
+        '$page|${width.toStringAsFixed(1)}|${height.toStringAsFixed(1)}|${scaler.scale(10)}';
+    return _fitCache.putIfAbsent(
+        key, () => mushafFitFontSize(pageVerses, width, height, scaler));
+  }
+
+  /// Rendered page text: justified Uthmani verses with ornate
+  /// verse-end markers. Tap/long-press on a verse (or its marker)
+  /// opens the ayah menu; the playing verse is highlighted.
+  TextSpan _mushafSpan(
+      List<Verse> pageVerses, double fontSize, TextScaler scaler) {
+    return TextSpan(
+      style: TextStyle(
+        fontFamily: 'Amiri',
+        fontSize: fontSize,
+        height: mushafLineHeight,
+        color: AppColors.ink,
+      ),
+      children: [
+        for (final v in pageVerses) ...[
+          TextSpan(
+            text: '${v.ar.trim()} ',
+            style: TextStyle(
+              backgroundColor:
+                  _playingAyah == v.n ? const Color(0xFFFFF3C4) : null,
+            ),
+            recognizer: _recognizerFor(v),
+          ),
+          WidgetSpan(
+            alignment: PlaceholderAlignment.middle,
+            child: GestureDetector(
+              onTap: () => _showAyahMenu(v),
+              onLongPress: () => _showAyahMenu(v),
+              child: Container(
+                key: Key('verseMarker_${v.n}'),
+                width: mushafMarkerSide(v.n, fontSize, scaler),
+                height: mushafMarkerSide(v.n, fontSize, scaler),
+                margin: const EdgeInsets.symmetric(horizontal: 2),
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(color: AppColors.gold, width: 1.5),
+                  color: AppColors.gold.withOpacity(0.15),
+                ),
+                child: Text(
+                  arabicIndic(v.n),
+                  textScaler: TextScaler.noScaling,
+                  style: TextStyle(
+                    fontFamily: 'Amiri',
+                    fontSize: mushafMarkerFontSize(fontSize, scaler),
+                    height: 1.0,
+                    color: AppColors.green,
                   ),
                 ),
               ),
-              const SizedBox(height: 8),
-              // Page-number footer, like a printed mushaf.
-              Row(
-                key: Key('mushafPageFooter_$page'),
-                children: [
-                  const Expanded(
-                      child: Divider(color: AppColors.gold, thickness: 1)),
-                  Container(
-                    margin: const EdgeInsets.symmetric(horizontal: 10),
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 12, vertical: 2),
-                    decoration: BoxDecoration(
-                      border: Border.all(color: AppColors.gold, width: 1.2),
-                      borderRadius: BorderRadius.circular(12),
-                      color: AppColors.gold.withOpacity(0.12),
-                    ),
-                    child: Text(
-                      arabicIndic(page),
-                      style: const TextStyle(
-                        fontFamily: 'Amiri',
-                        fontWeight: FontWeight.bold,
-                        fontSize: 16,
-                        height: 1.1,
-                        color: AppColors.green,
-                      ),
-                    ),
-                  ),
-                  const Expanded(
-                      child: Divider(color: AppColors.gold, thickness: 1)),
-                ],
-              ),
-            ],
+            ),
           ),
-        ),
-      ),
+          const TextSpan(text: ' '),
+        ],
+      ],
     );
   }
 
@@ -1064,7 +1224,8 @@ class _SurahScreenState extends State<SurahScreen> {
                   : '${s.t('ayah')} $_playingAyah • ${s.isArabic ? s.audio.reciter.nameAr : s.audio.reciter.nameEn}',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(fontFamily: 'Tajawal', color: Colors.white, fontSize: 13),
+              style: const TextStyle(
+                  fontFamily: 'Tajawal', color: Colors.white, fontSize: 13),
             ),
           ),
           IconButton(
@@ -1072,7 +1233,9 @@ class _SurahScreenState extends State<SurahScreen> {
             tooltip: s.t('repeat'),
             icon: Icon(
               Icons.repeat,
-              color: widget.state.audio.repeatOne ? AppColors.goldLight : Colors.white54,
+              color: widget.state.audio.repeatOne
+                  ? AppColors.goldLight
+                  : Colors.white54,
             ),
             onPressed: () async {
               await widget.state.audio.toggleRepeat();
@@ -1096,4 +1259,92 @@ class _SurahScreenState extends State<SurahScreen> {
       ),
     );
   }
+}
+
+/// Line-height factor for mushaf page text (v1.2.1 auto-fit).
+const double mushafLineHeight = 1.92;
+
+/// Verse-end marker number size for a page [fontSize], including the
+/// user's text scaling so the measured placeholder matches the
+/// rendered marker exactly.
+double mushafMarkerFontSize(double fontSize, TextScaler scaler) =>
+    scaler.scale((fontSize * 0.55).clamp(11.0, 16.0));
+
+/// Square side of a verse-end marker, measured from its number text.
+double mushafMarkerSide(int verse, double fontSize, TextScaler scaler) {
+  final mf = mushafMarkerFontSize(fontSize, scaler);
+  final tp = TextPainter(
+    text: TextSpan(
+      text: arabicIndic(verse),
+      style: TextStyle(fontFamily: 'Amiri', fontSize: mf, height: 1.0),
+    ),
+    textDirection: TextDirection.rtl,
+  )..layout();
+  final w = tp.width + 10; // padding + border + slack
+  final h = mf + 10;
+  return w > h ? w : h;
+}
+
+/// Measured height of a page's text at [fontSize] in [width], using
+/// placeholders sized exactly like the rendered verse-end markers.
+double _mushafTextHeight(
+    List<Verse> verses, double fontSize, double width, TextScaler scaler) {
+  final dims = <PlaceholderDimensions>[];
+  final children = <InlineSpan>[];
+  for (final v in verses) {
+    children.add(TextSpan(text: '${v.ar.trim()} '));
+    final side = mushafMarkerSide(v.n, fontSize, scaler);
+    dims.add(PlaceholderDimensions(
+      size: Size(side + 4, side), // + horizontal margins
+      alignment: PlaceholderAlignment.middle,
+      baseline: TextBaseline.alphabetic,
+    ));
+    children.add(WidgetSpan(
+      alignment: PlaceholderAlignment.middle,
+      baseline: TextBaseline.alphabetic,
+      child: SizedBox(width: side + 4, height: side),
+    ));
+    children.add(const TextSpan(text: ' '));
+  }
+  final tp = TextPainter(
+    text: TextSpan(
+      style: TextStyle(
+        fontFamily: 'Amiri',
+        fontSize: fontSize,
+        height: mushafLineHeight,
+        color: AppColors.ink,
+      ),
+      children: children,
+    ),
+    textAlign: TextAlign.justify,
+    textDirection: TextDirection.rtl,
+    textScaler: scaler,
+  );
+  tp.setPlaceholderDimensions(dims);
+  tp.layout(maxWidth: width);
+  return tp.height;
+}
+
+/// Largest font size (12-30) at which the page's text fits [width] x
+/// [height] with no scrolling. Binary search on measured text height;
+/// short pages cap at 30 so they don't look lost, dense pages shrink
+/// just enough to fit the screen exactly.
+double mushafFitFontSize(
+    List<Verse> verses, double width, double height, TextScaler scaler) {
+  const minSize = 12.0;
+  const maxSize = 30.0;
+  if (_mushafTextHeight(verses, maxSize, width, scaler) <= height) {
+    return maxSize;
+  }
+  var lo = minSize;
+  var hi = maxSize;
+  for (var i = 0; i < 14; i++) {
+    final mid = (lo + hi) / 2;
+    if (_mushafTextHeight(verses, mid, width, scaler) <= height) {
+      lo = mid;
+    } else {
+      hi = mid;
+    }
+  }
+  return lo;
 }

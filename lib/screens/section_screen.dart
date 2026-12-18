@@ -22,6 +22,10 @@ class SectionScreen extends StatefulWidget {
 class _SectionScreenState extends State<SectionScreen> {
   String _query = '';
 
+  /// Scroll targets per verse card, so a newly added entry (possibly
+  /// for a verse that had no card before) can be scrolled into view.
+  final Map<int, GlobalKey> _cardKeys = {};
+
   String get _key {
     switch (widget.section) {
       case SectionKind.meanings:
@@ -89,6 +93,46 @@ class _SectionScreenState extends State<SectionScreen> {
         title: Text(s.t(_key)),
         actions: [languageButton(s)],
       ),
+      // v1.2.1: a floating add button, always on screen while scrolling,
+      // so Mohamed can add his own entry for ANY verse — including
+      // verses with no card in this section (the dialog's verse picker
+      // covers 1-110 and the type is pre-selected to this section).
+      floatingActionButton: FloatingActionButton.extended(
+        key: const Key('sectionAddFab'),
+        backgroundColor: AppColors.gold,
+        foregroundColor: AppColors.green,
+        icon: const Icon(Icons.add),
+        label: Text(
+          s.t('addEntry'),
+          style: const TextStyle(
+              fontFamily: 'Tajawal', fontWeight: FontWeight.bold),
+        ),
+        onPressed: () async {
+          final note = await showAddNoteDialog(
+            context,
+            s,
+            verse: 1,
+            pickVerse: true,
+            type: _noteType,
+          );
+          if (note == null || !mounted) return;
+          // Make the new entry findable: clear any search filter, then
+          // scroll its card into view (it may have just appeared).
+          if (_query.isNotEmpty) setState(() => _query = '');
+          if (note.type != _noteType) return;
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            final ctx = _cardKeys[note.verse]?.currentContext;
+            if (ctx != null) {
+              Scrollable.ensureVisible(
+                ctx,
+                duration: const Duration(milliseconds: 350),
+                curve: Curves.easeInOut,
+                alignment: 0.1,
+              );
+            }
+          });
+        },
+      ),
       // One scroll view for the whole screen (header + search + intro
       // card + all verse cards): the fixed header content alone can exceed
       // a short viewport in some languages, so a Column + Expanded
@@ -116,91 +160,77 @@ class _SectionScreenState extends State<SectionScreen> {
                 ),
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-              child: SizedBox(
-                width: double.infinity,
-                child: ElevatedButton.icon(
-                  key: const Key('sectionAddButton'),
-                  icon: const Icon(Icons.add),
-                  label: Text(s.t('addNote'),
-                      style: const TextStyle(fontFamily: 'Tajawal')),
-                  onPressed: () => showAddNoteDialog(
-                    context,
-                    s,
-                    verse: 1,
-                    pickVerse: true,
-                    type: _noteType,
-                  ),
-                ),
-              ),
-            ),
             ListView.builder(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
-              padding: const EdgeInsets.fromLTRB(12, 8, 12, 16),
+              // Extra bottom padding so the floating add button never
+              // covers the last card.
+              padding: const EdgeInsets.fromLTRB(12, 8, 12, 96),
               itemCount: _verses.length,
               itemBuilder: (context, i) {
                 final v = _verses[i];
-                return Card(
-                  key: Key('sectionVerse_${widget.section.name}_${v.n}'),
-                  child: Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Row(
-                          children: [
-                            verseBadge(v.n),
-                            const SizedBox(width: 8),
-                            Text(
-                              '${s.t('ayah')} ${v.n}',
-                              style: const TextStyle(
-                                fontFamily: 'Tajawal',
-                                fontWeight: FontWeight.bold,
-                                color: AppColors.green,
+                return KeyedSubtree(
+                  key: _cardKeys.putIfAbsent(v.n, () => GlobalKey()),
+                  child: Card(
+                    key: Key('sectionVerse_${widget.section.name}_${v.n}'),
+                    child: Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Row(
+                            children: [
+                              verseBadge(v.n),
+                              const SizedBox(width: 8),
+                              Text(
+                                '${s.t('ayah')} ${v.n}',
+                                style: const TextStyle(
+                                  fontFamily: 'Tajawal',
+                                  fontWeight: FontWeight.bold,
+                                  color: AppColors.green,
+                                ),
                               ),
-                            ),
-                            const Spacer(),
-                            // v1.2.0: add/edit on EVERY ayah card — opens
-                            // the add dialog for this verse with the
-                            // section's type pre-selected (command /
-                            // prohibition or note, etc.). Multiple user
-                            // entries per verse are supported; each stays
-                            // editable/deletable on its own card below.
-                            IconButton(
-                              key: Key(
-                                  'addToVerse_${widget.section.name}_${v.n}'),
-                              tooltip: s.t('addNote'),
-                              icon: const Icon(Icons.add_circle_outline,
-                                  color: AppColors.gold, size: 26),
-                              onPressed: () => showAddNoteDialog(
-                                context,
-                                s,
-                                verse: v.n,
-                                type: _noteType,
+                              const Spacer(),
+                              // v1.2.0: add/edit on EVERY ayah card — opens
+                              // the add dialog for this verse with the
+                              // section's type pre-selected (command /
+                              // prohibition or note, etc.). Multiple user
+                              // entries per verse are supported; each stays
+                              // editable/deletable on its own card below.
+                              IconButton(
+                                key: Key(
+                                    'addToVerse_${widget.section.name}_${v.n}'),
+                                tooltip: s.t('addNote'),
+                                icon: const Icon(Icons.add_circle_outline,
+                                    color: AppColors.gold, size: 26),
+                                onPressed: () => showAddNoteDialog(
+                                  context,
+                                  s,
+                                  verse: v.n,
+                                  type: _noteType,
+                                ),
                               ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          v.ar,
-                          textAlign: TextAlign.right,
-                          textDirection: TextDirection.rtl,
-                          style: const TextStyle(
-                              fontFamily: 'Amiri', fontSize: 19, height: 1.9),
-                        ),
-                        const SizedBox(height: 8),
-                        _sectionBody(v, isAr, s),
-                        // The user's own entries for this verse + section.
-                        for (final note in s.notes
-                            .forVerseAndType(v.n, _noteType))
-                          Padding(
-                            padding: const EdgeInsets.only(top: 8),
-                            child: userNoteCard(context, s, note),
+                            ],
                           ),
-                      ],
+                          const SizedBox(height: 8),
+                          Text(
+                            v.ar,
+                            textAlign: TextAlign.right,
+                            textDirection: TextDirection.rtl,
+                            style: const TextStyle(
+                                fontFamily: 'Amiri', fontSize: 19, height: 1.9),
+                          ),
+                          const SizedBox(height: 8),
+                          _sectionBody(v, isAr, s),
+                          // The user's own entries for this verse + section.
+                          for (final note
+                              in s.notes.forVerseAndType(v.n, _noteType))
+                            Padding(
+                              padding: const EdgeInsets.only(top: 8),
+                              child: userNoteCard(context, s, note),
+                            ),
+                        ],
+                      ),
                     ),
                   ),
                 );
@@ -223,7 +253,10 @@ class _SectionScreenState extends State<SectionScreen> {
                 padding: const EdgeInsets.only(bottom: 8),
                 child: RichText(
                   text: TextSpan(
-                    style: const TextStyle(fontFamily: 'Tajawal', fontSize: 15, color: AppColors.ink),
+                    style: const TextStyle(
+                        fontFamily: 'Tajawal',
+                        fontSize: 15,
+                        color: AppColors.ink),
                     children: [
                       TextSpan(
                         text: '${m.word}: ',
@@ -280,7 +313,10 @@ class _SectionScreenState extends State<SectionScreen> {
                 padding: const EdgeInsets.only(bottom: 8),
                 child: RichText(
                   text: TextSpan(
-                    style: const TextStyle(fontFamily: 'Tajawal', fontSize: 15, color: AppColors.ink),
+                    style: const TextStyle(
+                        fontFamily: 'Tajawal',
+                        fontSize: 15,
+                        color: AppColors.ink),
                     children: [
                       TextSpan(
                         text: '${e.word}: ',
