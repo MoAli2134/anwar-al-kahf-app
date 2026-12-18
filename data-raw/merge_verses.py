@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regenerate assets/data/verses.json for Anwar Al-Kahf v1.1.0.
+"""Regenerate assets/data/verses.json for Anwar Al-Kahf v1.2.0.
 
 Inputs (data-raw/):
   ar.json, en.json, taf.json  — AlQuran Cloud: Surah 18, Uthmani Arabic,
@@ -29,8 +29,16 @@ is shown anywhere in the app.
     6 Dec 2026: ayahs 2!=3 and 23!=24 in every edition).
 The existing TAFSIR_SPLIT override for ar.muyassar (ayahs 2-3, 23-24)
 is preserved: direct extracts from the same passage, nothing reworded.
+v1.2.0: Mohamed's own eight additions (from his 18 Dec 2026 screenshots,
+where he had added them himself in the app — four first, then four more
+the same day with "ضيف") are baked into the commands data verbatim,
+including his line breaks, flagged "mine": true, and shown in the app
+in a distinct colour labelled من إضافتي. They are his additions, not
+the circle's original entries, and no English rendering is invented for
+them (the app shows his Arabic text in both languages). The app removes
+the matching local user notes on first run so they do not appear twice.
 Validates: 110 verses, no empty Arabic/English/Muyassar tafsir,
-i'rab >= 2 per verse.
+i'rab >= 2 per verse, Mohamed's additions present exactly once each.
 Run from the project root:  python3 data-raw/merge_verses.py
 """
 import json
@@ -77,6 +85,23 @@ TAFSIR_SPLIT = {
 # two named references). No new entries are invented in v1.1.0; Mufradat
 # Alfaz Al-Quran by Al-Raghib is cited as the root-search reference.
 MEANING_SOURCE = "غريب القرآن للخضيري / الميسر في الغريب"
+
+# Mohamed's own additions (v1.2.0), verbatim from his 18 Dec 2026
+# screenshots — do not reword. Flagged "mine" in the output so the app
+# renders them in a distinct colour labelled من إضافتي. No English
+# rendering is invented; the app shows his Arabic text in both languages.
+MOHAMED_ADDITIONS = {
+    5: "النهي عن الكذب",
+    9: "الهجرة من ارض الكفر اذا خيف علي الدين",
+    17: "التدبر في ايات الله",
+    19: "الطعام الطيب الحلال الوافر",
+    # Second batch, same day ("ضيف"). Multi-line entries are single
+    # entries with his line breaks kept exactly.
+    21: "الندب للاقتداء بهم\nالايمان بان وعد الله حق\nالنهي عن النزاع",
+    24: "طلب الهداية من الله",
+    26: "النهي عن اتخاذ الاولياء",
+    28: "الامر بالدعاء\nالنهي عن اتباع الهوي",
+}
 
 
 def tafsir_map(filename):
@@ -129,7 +154,10 @@ def main():
                 for m in meanings.get(str(n), [])
             ],
             "commands": [{"ar": c["ar"], "en": c["en"]}
-                         for c in cmds if n in c["ayahs"]],
+                         for c in cmds if n in c["ayahs"]]
+                        + ([{"ar": MOHAMED_ADDITIONS[n], "en": "",
+                             "mine": True}]
+                           if n in MOHAMED_ADDITIONS else []),
             "irab": vs["irab"],
         })
 
@@ -151,6 +179,12 @@ def main():
             problems.append(f"v{v['n']} irab < 2")
         if v["page"] < 293 or v["page"] > 304:
             problems.append(f"v{v['n']} bad page {v['page']}")
+    for n, text in MOHAMED_ADDITIONS.items():
+        mine = [c for c in verses[n - 1]["commands"] if c.get("mine")]
+        if len(mine) != 1 or mine[0]["ar"] != text:
+            problems.append(f"v{n} Mohamed addition missing/duplicated")
+    if sum(1 for v in verses for c in v["commands"] if c.get("mine")) != 8:
+        problems.append("Mohamed additions count != 8")
     if problems:
         print("FAILED:", problems)
         sys.exit(1)
