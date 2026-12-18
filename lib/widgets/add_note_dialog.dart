@@ -66,38 +66,178 @@ class _AddNoteDialogState extends State<AddNoteDialog> {
     super.dispose();
   }
 
+  /// Verse picker (v1.2.1): − / + stepper for neighbouring verses and a
+  /// tappable field opening a grid of all 110 verse numbers, so a verse
+  /// with no card in a section is still easy to reach.
+  Widget _versePickerRow(AppState s) {
+    // Compact custom field (not InputDecorator) so the row fits a
+    // 320px dialog: caption above, stepper buttons at 36px.
+    Widget stepButton(
+        Key key, String tooltip, IconData icon, VoidCallback? onPressed) {
+      return IconButton(
+        key: key,
+        tooltip: tooltip,
+        icon: Icon(icon, color: AppColors.green, size: 24),
+        padding: EdgeInsets.zero,
+        constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
+        onPressed: onPressed,
+      );
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          s.t('pickVerse'),
+          style: const TextStyle(
+              fontFamily: 'Tajawal', fontSize: 12, color: Colors.black54),
+        ),
+        const SizedBox(height: 4),
+        Row(
+          children: [
+            stepButton(
+              const Key('noteVersePrev'),
+              s.t('previous'),
+              Icons.remove_circle_outline,
+              _verse > 1 ? () => setState(() => _verse -= 1) : null,
+            ),
+            Expanded(
+              child: InkWell(
+                key: const Key('noteVersePicker'),
+                borderRadius: BorderRadius.circular(8),
+                onTap: () => _pickVerseFromGrid(s),
+                child: Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                  decoration: BoxDecoration(
+                    border: Border.all(color: Colors.black38),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          '${s.t('ayah')} $_verse',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                              fontFamily: 'Tajawal', fontSize: 16),
+                        ),
+                      ),
+                      const Icon(Icons.arrow_drop_down, size: 22),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            stepButton(
+              const Key('noteVerseNext'),
+              s.t('next'),
+              Icons.add_circle_outline,
+              _verse < 110 ? () => setState(() => _verse += 1) : null,
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Future<void> _pickVerseFromGrid(AppState s) async {
+    final picked = await showModalBottomSheet<int>(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
+      ),
+      builder: (ctx) {
+        // Start the grid near the current verse's row.
+        final controller = ScrollController(
+          initialScrollOffset: ((_verse - 1) ~/ 6) * 56.0,
+        );
+        return SafeArea(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+                child: Text(
+                  s.t('pickVerse'),
+                  style: const TextStyle(
+                    fontFamily: 'Tajawal',
+                    fontWeight: FontWeight.bold,
+                    fontSize: 17,
+                    color: AppColors.green,
+                  ),
+                ),
+              ),
+              Flexible(
+                child: GridView.builder(
+                  key: const Key('versePickGrid'),
+                  controller: controller,
+                  padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 6,
+                    mainAxisSpacing: 8,
+                    crossAxisSpacing: 8,
+                    childAspectRatio: 1.15,
+                  ),
+                  itemCount: 110,
+                  itemBuilder: (_, i) {
+                    final n = i + 1;
+                    final selected = n == _verse;
+                    return InkWell(
+                      key: Key('versePickCell_$n'),
+                      borderRadius: BorderRadius.circular(10),
+                      onTap: () => Navigator.pop(ctx, n),
+                      child: Container(
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: selected
+                              ? AppColors.gold
+                              : AppColors.gold.withOpacity(0.12),
+                          border: Border.all(color: AppColors.gold),
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: Text(
+                          '$n',
+                          style: TextStyle(
+                            fontFamily: 'Tajawal',
+                            fontWeight: FontWeight.bold,
+                            fontSize: 16,
+                            color: selected ? AppColors.green : AppColors.ink,
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+    if (picked != null && mounted) setState(() => _verse = picked);
+  }
+
   @override
   Widget build(BuildContext context) {
     final s = widget.state;
     final isEditing = widget.existing != null;
     return AlertDialog(
       title: Text(s.t(isEditing ? 'edit' : 'addNote'),
-          style: const TextStyle(fontFamily: 'Tajawal', fontWeight: FontWeight.bold)),
+          style: const TextStyle(
+              fontFamily: 'Tajawal', fontWeight: FontWeight.bold)),
       content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (widget.pickVerse)
-              DropdownButtonFormField<int>(
-                key: const Key('noteVersePicker'),
-                value: _verse,
-                decoration: InputDecoration(labelText: s.t('pickVerse')),
-                items: List.generate(
-                  110,
-                  (i) => DropdownMenuItem(
-                    value: i + 1,
-                    child: Text('${s.t('ayah')} ${i + 1}'),
-                  ),
-                ),
-                onChanged: (v) {
-                  if (v != null) setState(() => _verse = v);
-                },
-              ),
+            if (widget.pickVerse) _versePickerRow(s),
             if (widget.pickVerse) const SizedBox(height: 12),
             DropdownButtonFormField<String>(
               key: const Key('noteTypePicker'),
               value: _type,
+              isExpanded: true,
               decoration: InputDecoration(labelText: s.t('noteType')),
               items: _types
                   .map((t) => DropdownMenuItem(
@@ -168,10 +308,9 @@ class _AddNoteDialogState extends State<AddNoteDialog> {
             final ar = _ar.text.trim();
             if (ar.isEmpty) return;
             final en = _en.text.trim();
-            final textAr =
-                _type == 'meaning' && _word.text.trim().isNotEmpty
-                    ? '${_word.text.trim()}: $ar'
-                    : ar;
+            final textAr = _type == 'meaning' && _word.text.trim().isNotEmpty
+                ? '${_word.text.trim()}: $ar'
+                : ar;
             final note = UserNote(
               // Microseconds keep ids unique when several entries are
               // added to the same verse in quick succession.
@@ -192,7 +331,9 @@ class _AddNoteDialogState extends State<AddNoteDialog> {
 }
 
 /// Shows the dialog and saves the result into the notes store.
-Future<void> showAddNoteDialog(
+/// Returns the saved note (null when cancelled) so callers can scroll
+/// the new entry into view.
+Future<UserNote?> showAddNoteDialog(
   BuildContext context,
   AppState state, {
   required int verse,
@@ -210,12 +351,13 @@ Future<void> showAddNoteDialog(
       existing: existing,
     ),
   );
-  if (note == null) return;
+  if (note == null) return null;
   if (existing != null) {
     await state.notes.update(note);
   } else {
     await state.notes.add(note);
   }
+  return note;
 }
 
 /// A user-added entry card with edit / delete actions. Coloured like the
