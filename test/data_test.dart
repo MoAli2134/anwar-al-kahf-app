@@ -81,6 +81,22 @@ void main() {
     // Meanings carry their source label.
     expect(verses.expand((v) => v.meanings).every((m) => m.source.isNotEmpty),
         true);
+    // v1.2.0: Mohamed's eight additions baked in verbatim, flagged mine.
+    final mine = {
+      for (final v in verses)
+        for (final c in v.commands)
+          if (c.mine) v.n: c.ar,
+    };
+    expect(mine, mohamedBakedAdditions);
+    expect(verses.expand((v) => v.commands).length, 70);
+    expect(verses.where((v) => v.commands.isNotEmpty).length, 60);
+    // No English rendering is invented for his additions.
+    expect(
+        verses
+            .expand((v) => v.commands)
+            .where((c) => c.mine)
+            .every((c) => c.en.isEmpty),
+        true);
   });
 
   test('audio URLs follow the verified pattern', () {

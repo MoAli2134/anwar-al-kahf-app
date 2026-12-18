@@ -12,10 +12,10 @@ import 'package:flutter_test/flutter_test.dart';
 /// unreliable on this VM (second call never completed).
 late List<Verse> _verses;
 
-Future<AppState> makeState() async {
+Future<AppState> makeState({UserNotesStore? notes}) async {
   final state = AppState(
     audio: FakeAudioService(),
-    notes: InMemoryUserNotesStore(),
+    notes: notes ?? InMemoryUserNotesStore(),
     settings: InMemorySettingsStore(),
     icons: FakeIconService(),
   );
@@ -551,6 +551,222 @@ void main() {
       expect(tester.takeException(), isNull);
       await _goBack(tester);
       await openMenuItem(tester, 'Settings');
+      expect(tester.takeException(), isNull);
+    });
+  });
+
+  group('v1.2.0 — Mohamed additions baked in, coloured and labelled', () {
+    testWidgets('verses 5/9/17/19/21/24/26/28 show his additions in colour',
+        (tester) async {
+      final state = await makeState();
+      await pumpHome(tester, state);
+      await openMenuItem(tester, 'الأوامر والنواهي');
+      const expected = {
+        5: 'النهي عن الكذب',
+        9: 'الهجرة من ارض الكفر اذا خيف علي الدين',
+        17: 'التدبر في ايات الله',
+        19: 'الطعام الطيب الحلال الوافر',
+        21: 'الندب للاقتداء بهم\nالايمان بان وعد الله حق\nالنهي عن النزاع',
+        24: 'طلب الهداية من الله',
+        26: 'النهي عن اتخاذ الاولياء',
+        28: 'الامر بالدعاء\nالنهي عن اتباع الهوي',
+      };
+      for (final entry in expected.entries) {
+        final baked = find.byKey(Key('bakedAddition_${entry.key}'));
+        await tester.ensureVisible(baked);
+        await _settle(tester);
+        expect(baked, findsOneWidget, reason: 'verse ${entry.key} baked');
+        expect(
+            find.descendant(of: baked, matching: find.text(entry.value)),
+            findsOneWidget,
+            reason: 'verse ${entry.key} text verbatim');
+        expect(
+            find.descendant(of: baked, matching: find.text('من إضافتي')),
+            findsOneWidget,
+            reason: 'verse ${entry.key} labelled');
+        // Coloured background (default theme tint).
+        final container = tester.widget<Container>(baked);
+        final decoration = container.decoration! as BoxDecoration;
+        expect(decoration.color, AppColors.goldLight.withOpacity(0.35));
+      }
+      // Verse 19 keeps the circle's own entries beside his addition.
+      expect(find.textContaining('أكل الطعام الطيب الحلال'), findsWidgets);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('migration removes his local duplicates, keeps other notes',
+        (tester) async {
+      // Stand-in for his phone after v1.1.0: the same 8 entries stored
+      // as local user notes, plus one unrelated note that must survive.
+      final store = InMemoryUserNotesStore(const [
+        UserNote(id: 'a', verse: 5, type: 'command', ar: 'النهي عن الكذب'),
+        UserNote(
+            id: 'b',
+            verse: 9,
+            type: 'command',
+            ar: 'الهجرة من ارض الكفر اذا خيف علي الدين'),
+        UserNote(
+            id: 'c', verse: 17, type: 'command', ar: 'التدبر في ايات الله'),
+        UserNote(
+            id: 'd',
+            verse: 19,
+            type: 'command',
+            ar: 'الطعام الطيب الحلال الوافر'),
+        UserNote(
+            id: 'f',
+            verse: 21,
+            type: 'command',
+            ar: 'الندب للاقتداء بهم\nالايمان بان وعد الله حق\nالنهي عن النزاع'),
+        UserNote(
+            id: 'g', verse: 24, type: 'command', ar: 'طلب الهداية من الله'),
+        UserNote(
+            id: 'h',
+            verse: 26,
+            type: 'command',
+            ar: 'النهي عن اتخاذ الاولياء'),
+        UserNote(
+            id: 'i',
+            verse: 28,
+            type: 'command',
+            ar: 'الامر بالدعاء\nالنهي عن اتباع الهوي'),
+        UserNote(
+            id: 'e', verse: 10, type: 'command', ar: 'ملاحظة أخرى لا تمس'),
+      ]);
+      final state = await makeState(notes: store);
+      // init() ran the migration: the 8 duplicates are gone, the
+      // unrelated note survives untouched.
+      expect(state.notes.notes.length, 1);
+      expect(state.notes.notes.single.id, 'e');
+      await pumpHome(tester, state);
+      await openMenuItem(tester, 'الأوامر والنواهي');
+      final baked = find.byKey(const Key('bakedAddition_5'));
+      await tester.ensureVisible(baked);
+      await _settle(tester);
+      // Shown exactly once — the baked-in copy, not a duplicate.
+      expect(find.text('النهي عن الكذب'), findsOneWidget);
+      // A multi-line baked addition is also shown exactly once.
+      final baked21 = find.byKey(const Key('bakedAddition_21'));
+      await tester.ensureVisible(baked21);
+      await _settle(tester);
+      expect(
+          find.text(
+              'الندب للاقتداء بهم\nالايمان بان وعد الله حق\nالنهي عن النزاع'),
+          findsOneWidget);
+      // The unrelated note is still there on verse 10.
+      final other = find.text('ملاحظة أخرى لا تمس');
+      await tester.ensureVisible(other);
+      await _settle(tester);
+      expect(other, findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  });
+
+  group('v1.2.0 — per-ayah add/edit on every card', () {
+    testWidgets('card button opens dialog for that verse; multiple entries',
+        (tester) async {
+      final state = await makeState();
+      await pumpHome(tester, state);
+      await openMenuItem(tester, 'الأوامر والنواهي');
+      final addButton = find.byKey(const Key('addToVerse_commands_6'));
+      await tester.ensureVisible(addButton);
+      await _settle(tester);
+      await tester.tap(addButton);
+      await _settle(tester);
+      // Dialog opens for verse 6 with the command type pre-selected.
+      expect(find.byKey(const Key('noteArField')), findsOneWidget);
+      expect(find.text('أمر أو نهي'), findsOneWidget);
+      await tester.enterText(
+          find.byKey(const Key('noteArField')), 'إضافة أولى للآية ستة');
+      await tester.tap(find.byKey(const Key('noteSaveButton')));
+      await _settle(tester);
+      expect(find.text('إضافة أولى للآية ستة'), findsOneWidget);
+      expect(state.notes.forVerseAndType(6, 'command').length, 1);
+
+      // Add a SECOND entry to the same verse: both must coexist.
+      await tester.ensureVisible(addButton);
+      await _settle(tester);
+      await tester.tap(addButton);
+      await _settle(tester);
+      await tester.enterText(
+          find.byKey(const Key('noteArField')), 'إضافة ثانية للآية ستة');
+      await tester.tap(find.byKey(const Key('noteSaveButton')));
+      await _settle(tester);
+      expect(find.text('إضافة أولى للآية ستة'), findsOneWidget);
+      expect(find.text('إضافة ثانية للآية ستة'), findsOneWidget);
+      expect(state.notes.forVerseAndType(6, 'command').length, 2);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('every section card has an add button', (tester) async {
+      final state = await makeState();
+      await pumpHome(tester, state);
+      await openMenuItem(tester, 'معاني الكلمات');
+      expect(find.byKey(const Key('addToVerse_meanings_1')), findsOneWidget);
+      await _goBack(tester);
+      await openMenuItem(tester, 'التفسير');
+      expect(find.byKey(const Key('addToVerse_tafsir_1')), findsOneWidget);
+      await _goBack(tester);
+      await openMenuItem(tester, 'الإعراب');
+      expect(find.byKey(const Key('addToVerse_irab_1')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  });
+
+  group('v1.2.0 — full-page mushaf', () {
+    testWidgets('page fills screen, controls hide and return, swipe turns',
+        (tester) async {
+      final state = await makeState();
+      await pumpHome(tester, state);
+      await openMenuItem(tester, 'السورة');
+      expect(find.byKey(const Key('mushafPage_293')), findsOneWidget);
+      expect(find.byKey(const Key('mushafPageFooter_293')), findsOneWidget);
+      // Controls visible by default, overlaid on the page.
+      expect(find.byKey(const Key('playFullSurahButton')), findsOneWidget);
+      expect(find.byKey(const Key('reciterPickerButton')), findsOneWidget);
+      // Hide them: the page is now completely clear.
+      await tester.tap(find.byKey(const Key('mushafControlsToggle')));
+      await _settle(tester);
+      expect(find.byKey(const Key('playFullSurahButton')), findsNothing);
+      expect(find.byKey(const Key('mushafPage_293')), findsOneWidget);
+      // Bring them back with the handle.
+      await tester.tap(find.byKey(const Key('mushafControlsToggle')));
+      await _settle(tester);
+      expect(find.byKey(const Key('playFullSurahButton')), findsOneWidget);
+      // Swipe turns the page (RTL: drag right for the next page; the
+      // drag must pass half the 800px test viewport to snap over).
+      await tester.drag(
+          find.byKey(const Key('mushafPageView')), const Offset(600, 0));
+      await _settle(tester);
+      expect(find.byKey(const Key('mushafPage_294')), findsOneWidget);
+      expect(find.byKey(const Key('mushafPageFooter_294')), findsOneWidget);
+      expect(find.byKey(const Key('verseMarker_5')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('full-page mushaf at 320px, AR and EN, no overflow',
+        (tester) async {
+      setNarrow(tester);
+      final state = await makeState();
+      await pumpHome(tester, state);
+      await openMenuItem(tester, 'السورة');
+      expect(find.byKey(const Key('mushafPage_293')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await tester.drag(
+          find.byKey(const Key('mushafPageView')), const Offset(300, 0));
+      await _settle(tester);
+      expect(find.byKey(const Key('mushafPage_294')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await _goBack(tester);
+      await tester.tap(find.text('EN'));
+      await _settle(tester);
+      await openMenuItem(tester, 'The Surah');
+      expect(find.byKey(const Key('mushafPage_293')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      // LTR: drag left for the next page.
+      await tester.drag(
+          find.byKey(const Key('mushafPageView')), const Offset(-300, 0));
+      await _settle(tester);
+      expect(find.byKey(const Key('mushafPage_294')), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   });
