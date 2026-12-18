@@ -102,6 +102,12 @@ class AppStrings {
     'listView': {'ar': 'عرض القائمة', 'en': 'List view'},
     'juz': {'ar': 'الجزء الخامس عشر', 'en': 'Juz 15'},
     'hizb': {'ar': 'الحزب ٣٠', 'en': 'Hizb 30'},
+    'juz15': {'ar': 'الجزء الخامس عشر', 'en': 'Juz 15'},
+    'juz16': {'ar': 'الجزء السادس عشر', 'en': 'Juz 16'},
+    'hizb30': {'ar': 'الحزب ٣٠', 'en': 'Hizb 30'},
+    'hizb31': {'ar': 'الحزب ٣١', 'en': 'Hizb 31'},
+    'showControls': {'ar': 'إظهار الأدوات', 'en': 'Show controls'},
+    'hideControls': {'ar': 'إخفاء الأدوات', 'en': 'Hide controls'},
     'page': {'ar': 'الصفحة', 'en': 'Page'},
     'goToPage': {'ar': 'انتقل إلى صفحة', 'en': 'Go to page'},
     // Tafsir tiers
