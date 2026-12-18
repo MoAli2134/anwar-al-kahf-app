@@ -34,14 +34,42 @@ class MeaningEntry {
       };
 }
 
-/// One command / prohibition entry.
+/// One command / prohibition entry. [mine] marks Mohamed's own additions
+/// (v1.2.0, from his 18 Dec 2026 screenshots), baked into the data
+/// verbatim and rendered in a distinct colour labelled من إضافتي —
+/// clearly his, not the circle's original entries. No English rendering
+/// is invented for them: [en] is empty and the app shows his Arabic text
+/// in both languages.
 class CommandEntry {
   final String ar;
   final String en;
-  const CommandEntry({required this.ar, required this.en});
-  factory CommandEntry.fromJson(Map<String, dynamic> j) =>
-      CommandEntry(ar: j['ar'] as String, en: j['en'] as String);
+  final bool mine;
+  const CommandEntry({required this.ar, required this.en, this.mine = false});
+  factory CommandEntry.fromJson(Map<String, dynamic> j) => CommandEntry(
+        ar: j['ar'] as String,
+        en: (j['en'] as String?) ?? '',
+        mine: (j['mine'] as bool?) ?? false,
+      );
+
+  /// Text to show in the current language (Arabic when no English
+  /// rendering exists — Mohamed's additions).
+  String text(bool isArabic) => (isArabic || en.isEmpty) ? ar : en;
 }
+
+/// Mohamed's eight additions baked into the commands data in v1.2.0
+/// (verbatim incl. line breaks; verse -> Arabic text). Also used by the
+/// first-run migration that removes the matching local user notes from
+/// his phone so each addition is not shown twice.
+const Map<int, String> mohamedBakedAdditions = {
+  5: 'النهي عن الكذب',
+  9: 'الهجرة من ارض الكفر اذا خيف علي الدين',
+  17: 'التدبر في ايات الله',
+  19: 'الطعام الطيب الحلال الوافر',
+  21: 'الندب للاقتداء بهم\nالايمان بان وعد الله حق\nالنهي عن النزاع',
+  24: 'طلب الهداية من الله',
+  26: 'النهي عن اتخاذ الاولياء',
+  28: 'الامر بالدعاء\nالنهي عن اتباع الهوي',
+};
 
 /// One key-word i'rab entry.
 class IrabEntry {
@@ -185,6 +213,10 @@ const Map<int, List<int>> mushafPages = {
   303: [84, 97],
   304: [98, 110],
 };
+
+/// Juz / hizb for a Mushaf page of Al-Kahf (verified from ar.json:
+/// verses 1-74 are Juz 15 / Hizb 30, verses 75-110 Juz 16 / Hizb 31).
+(int, int) mushafJuzHizb(int page) => page <= 301 ? (15, 30) : (16, 31);
 
 /// One reciter. `perAyahBase` is null when no per-ayah files exist and
 /// the reciter is full-surah only.
