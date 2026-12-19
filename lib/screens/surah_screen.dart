@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../app.dart';
 import '../data/models.dart';
 import '../widgets/add_note_dialog.dart';
+import '../widgets/mushaf_ornaments.dart';
 import '../widgets/tafsir_viewer.dart';
 import 'asbab_screen.dart';
 
@@ -312,8 +313,8 @@ class _SurahScreenState extends State<SurahScreen> {
                   children: [
                     Text(m.word,
                         style: const TextStyle(
-                            fontFamily: 'Amiri',
-                            fontWeight: FontWeight.bold,
+                            fontFamily: 'ScheherazadeNew',
+                            fontWeight: FontWeight.w600,
                             fontSize: 18,
                             color: AppColors.green)),
                     Text(isAr ? m.ar : m.en,
@@ -363,8 +364,8 @@ class _SurahScreenState extends State<SurahScreen> {
                   children: [
                     Text(e.word,
                         style: const TextStyle(
-                            fontFamily: 'Amiri',
-                            fontWeight: FontWeight.bold,
+                            fontFamily: 'ScheherazadeNew',
+                            fontWeight: FontWeight.w600,
                             fontSize: 18,
                             color: AppColors.green)),
                     Text(isAr ? e.ar : e.en,
@@ -534,7 +535,7 @@ class _SurahScreenState extends State<SurahScreen> {
   /// player bar overlays at the bottom while playing.
   Widget _mushafScaffold(AppState s, List<Verse> verses) {
     return Scaffold(
-      backgroundColor: AppColors.cream,
+      backgroundColor: MushafColors.cream,
       body: Listener(
         behavior: HitTestBehavior.translucent,
         onPointerDown: (e) {
@@ -738,24 +739,26 @@ class _SurahScreenState extends State<SurahScreen> {
 
   /// Small floating icon that opens the controls (v1.2.1). Shown only
   /// while the controls are hidden; tapping an empty area of the page
-  /// does the same.
+  /// does the same. Kept small and cream/gold (v1.2.2) so the page
+  /// still looks like the printed-mushaf reference picture.
   Widget _controlsFab(AppState s) {
     return Tooltip(
       message: s.t('showControls'),
       child: Material(
-        color: AppColors.green.withOpacity(0.88),
+        color: MushafColors.cream.withOpacity(0.92),
         shape: const CircleBorder(
-          side: BorderSide(color: AppColors.gold, width: 1.5),
+          side: BorderSide(color: MushafColors.goldLine, width: 1.2),
         ),
-        elevation: 3,
+        elevation: 2,
         child: InkWell(
           key: const Key('mushafControlsFab'),
           customBorder: const CircleBorder(),
           onTap: () => setState(() => _controlsVisible = true),
           child: const SizedBox(
-            width: 44,
-            height: 44,
-            child: Icon(Icons.expand_less, color: Colors.white, size: 26),
+            width: 38,
+            height: 38,
+            child: Icon(Icons.expand_less,
+                color: MushafColors.numberInk, size: 22),
           ),
         ),
       ),
@@ -858,90 +861,41 @@ class _SurahScreenState extends State<SurahScreen> {
     );
   }
 
-  /// One full Mushaf page (v1.2.1): cream edge to edge, header
-  /// cartouche (surah name, juz, hizb), auto-fitted justified Uthmani
-  /// text with verse-end markers, and the page number centred as a
-  /// footer like a printed mushaf. The whole page fits the screen
-  /// exactly — no scrolling right or down. Tapping an empty area
-  /// toggles the controls; tapping/long-pressing a verse opens its
-  /// menu. The page background stays cream in every theme.
+  /// One full Mushaf page (v1.2.2): matched element by element to the
+  /// printed-mushaf reference picture Mohamed sent — warm cream page,
+  /// header cartouche with floral ornament ends (juz/hizb on the
+  /// right, surah name on the left), justified Scheherazade text
+  /// filling the page height with floral medallion verse markers, and
+  /// the page number centred in an ornate footer frame. The whole
+  /// page fits the screen exactly — no scrolling right or down.
+  /// Tapping an empty area toggles the controls; tapping/long-pressing
+  /// a verse opens its menu. The page stays cream in every theme.
   Widget _mushafPage(int page, List<Verse> pageVerses) {
     final s = widget.state;
-    final (juz, hizb) = mushafJuzHizb(page);
     final scaler = MediaQuery.textScalerOf(context);
-    const headerH = 48.0;
-    const footerH = 36.0;
-    const bismillahH = 42.0;
+    const headerH = 46.0;
+    const footerH = 38.0;
+    const bismillahH = 44.0;
     return Stack(
       children: [
-        const Positioned.fill(child: ColoredBox(color: AppColors.cream)),
+        const Positioned.fill(child: ColoredBox(color: MushafColors.cream)),
         SafeArea(
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
+            padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
             child: LayoutBuilder(
               builder: (context, constraints) {
                 final textHeight = constraints.maxHeight -
                     headerH -
-                    8 -
-                    (page == 293 ? bismillahH + 4 : 0) -
-                    8 -
+                    10 -
+                    (page == 293 ? bismillahH + 6 : 0) -
+                    10 -
                     footerH;
-                final fontSize = _fitFontSize(
+                final layout = _fitLayout(
                     page, pageVerses, constraints.maxWidth, textHeight, scaler);
                 return Column(
                   children: [
-                    // Header cartouche, one line like the printed
-                    // mushaf: surah name + juz | hizb.
-                    SizedBox(
-                      height: headerH,
-                      child: Container(
-                        width: double.infinity,
-                        padding: const EdgeInsets.symmetric(horizontal: 12),
-                        decoration: BoxDecoration(
-                          color: AppColors.cream,
-                          border: Border.all(color: AppColors.gold, width: 1.5),
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: Row(
-                          children: [
-                            Flexible(
-                              child: FittedBox(
-                                fit: BoxFit.scaleDown,
-                                alignment: AlignmentDirectional.centerStart,
-                                child: Text(
-                                  s.isArabic
-                                      ? 'سُورَةُ الكَهۡفِ'
-                                      : 'Surah Al-Kahf',
-                                  style: const TextStyle(
-                                    fontFamily: 'Amiri',
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 20,
-                                    height: 1.2,
-                                    color: AppColors.green,
-                                  ),
-                                ),
-                              ),
-                            ),
-                            const SizedBox(width: 10),
-                            Expanded(
-                              child: FittedBox(
-                                fit: BoxFit.scaleDown,
-                                alignment: AlignmentDirectional.centerEnd,
-                                child: Text(
-                                  '${s.t('juz$juz')} | ${s.t('hizb$hizb')}',
-                                  style: const TextStyle(
-                                    fontFamily: 'Tajawal',
-                                    fontSize: 13,
-                                    color: AppColors.ink,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 8),
+                    _headerCartouche(s, page),
+                    const SizedBox(height: 10),
                     if (page == 293) ...[
                       const SizedBox(
                         height: bismillahH,
@@ -951,15 +905,16 @@ class _SurahScreenState extends State<SurahScreen> {
                             textAlign: TextAlign.center,
                             textDirection: TextDirection.rtl,
                             style: TextStyle(
-                              fontFamily: 'Amiri',
-                              fontSize: 24,
+                              fontFamily: 'ScheherazadeNew',
+                              fontWeight: FontWeight.w600,
+                              fontSize: 25,
                               height: 1.3,
-                              color: AppColors.ink,
+                              color: MushafColors.ink,
                             ),
                           ),
                         ),
                       ),
-                      const SizedBox(height: 4),
+                      const SizedBox(height: 6),
                     ],
                     Expanded(
                       child: Center(
@@ -975,49 +930,14 @@ class _SurahScreenState extends State<SurahScreen> {
                               textAlign: TextAlign.justify,
                               textDirection: TextDirection.rtl,
                               textScaler: scaler,
-                              text: _mushafSpan(pageVerses, fontSize, scaler),
+                              text: _mushafSpan(pageVerses, layout, scaler),
                             ),
                           ),
                         ),
                       ),
                     ),
-                    const SizedBox(height: 8),
-                    // Centred page-number footer, like a printed mushaf.
-                    SizedBox(
-                      height: footerH,
-                      child: Row(
-                        key: Key('mushafPageFooter_$page'),
-                        children: [
-                          const Expanded(
-                              child:
-                                  Divider(color: AppColors.gold, thickness: 1)),
-                          Container(
-                            margin: const EdgeInsets.symmetric(horizontal: 10),
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 14, vertical: 3),
-                            decoration: BoxDecoration(
-                              border:
-                                  Border.all(color: AppColors.gold, width: 1.2),
-                              borderRadius: BorderRadius.circular(12),
-                              color: AppColors.gold.withOpacity(0.12),
-                            ),
-                            child: Text(
-                              arabicIndic(page),
-                              style: const TextStyle(
-                                fontFamily: 'Amiri',
-                                fontWeight: FontWeight.bold,
-                                fontSize: 16,
-                                height: 1.1,
-                                color: AppColors.green,
-                              ),
-                            ),
-                          ),
-                          const Expanded(
-                              child:
-                                  Divider(color: AppColors.gold, thickness: 1)),
-                        ],
-                      ),
-                    ),
+                    const SizedBox(height: 10),
+                    _pageFooter(page),
                   ],
                 );
               },
@@ -1028,28 +948,154 @@ class _SurahScreenState extends State<SurahScreen> {
     );
   }
 
-  /// Auto-fitted font size for a page, cached per page/size/scaler.
-  final Map<String, double> _fitCache = {};
+  /// Header cartouche like the reference picture: thin gold-brown
+  /// frame with a floral ornament at each end, juz/hizb on the right,
+  /// surah name on the left (same positions in both languages).
+  Widget _headerCartouche(AppState s, int page) {
+    final (juz, hizb) = mushafJuzHizb(page);
+    return SizedBox(
+      height: 46,
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          Positioned.fill(
+            left: 9,
+            right: 9,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              decoration: BoxDecoration(
+                color: MushafColors.cream,
+                border: Border.all(color: MushafColors.goldLine, width: 1.2),
+                borderRadius: BorderRadius.circular(9),
+              ),
+              child: Directionality(
+                textDirection: TextDirection.rtl,
+                child: Row(
+                  children: [
+                    Flexible(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: AlignmentDirectional.centerStart,
+                        child: Text(
+                          '${s.t('juz$juz')} | ${s.t('hizb$hizb')}',
+                          style: const TextStyle(
+                            fontFamily: 'ScheherazadeNew',
+                            fontSize: 16.5,
+                            height: 1.2,
+                            color: MushafColors.ink,
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Flexible(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: AlignmentDirectional.centerEnd,
+                        child: Text(
+                          s.isArabic ? 'سُورَةُ الكَهۡفِ' : 'Surah Al-Kahf',
+                          style: const TextStyle(
+                            fontFamily: 'ScheherazadeNew',
+                            fontWeight: FontWeight.w600,
+                            fontSize: 21,
+                            height: 1.2,
+                            color: MushafColors.ink,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          const Align(
+            alignment: Alignment.centerLeft,
+            child: OrnamentMedallion(size: 20),
+          ),
+          const Align(
+            alignment: Alignment.centerRight,
+            child: OrnamentMedallion(size: 20),
+          ),
+        ],
+      ),
+    );
+  }
 
-  double _fitFontSize(int page, List<Verse> pageVerses, double width,
+  /// Centred page-number footer in its ornate frame, like the
+  /// reference picture: floral ornament, framed book icon + number,
+  /// floral ornament.
+  Widget _pageFooter(int page) {
+    return SizedBox(
+      height: 38,
+      child: Row(
+        key: Key('mushafPageFooter_$page'),
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          const OrnamentMedallion(size: 18),
+          Container(
+            margin: const EdgeInsets.symmetric(horizontal: 6),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 3),
+            decoration: BoxDecoration(
+              color: MushafColors.cream,
+              border: Border.all(color: MushafColors.goldLine, width: 1.1),
+              borderRadius: BorderRadius.circular(7),
+            ),
+            child: Directionality(
+              textDirection: TextDirection.rtl,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(Icons.menu_book_outlined,
+                      size: 15, color: MushafColors.goldLine),
+                  const SizedBox(width: 6),
+                  Text(
+                    arabicIndic(page),
+                    style: const TextStyle(
+                      fontFamily: 'ScheherazadeNew',
+                      fontWeight: FontWeight.w600,
+                      fontSize: 17,
+                      height: 1.1,
+                      color: MushafColors.ink,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const OrnamentMedallion(size: 18),
+        ],
+      ),
+    );
+  }
+
+  /// Auto-fitted page layout, cached per page/size/scaler.
+  final Map<String, MushafLayout> _fitCache = {};
+
+  MushafLayout _fitLayout(int page, List<Verse> pageVerses, double width,
       double height, TextScaler scaler) {
     final key =
         '$page|${width.toStringAsFixed(1)}|${height.toStringAsFixed(1)}|${scaler.scale(10)}';
     return _fitCache.putIfAbsent(
-        key, () => mushafFitFontSize(pageVerses, width, height, scaler));
+      key,
+      () => mushafFitLayout(pageVerses, width, height, scaler,
+          openingPage: page == 293),
+    );
   }
 
-  /// Rendered page text: justified Uthmani verses with ornate
-  /// verse-end markers. Tap/long-press on a verse (or its marker)
-  /// opens the ayah menu; the playing verse is highlighted.
+  /// Rendered page text: justified Scheherazade verses with floral
+  /// medallion verse-end markers, like the printed mushaf. Tap or
+  /// long-press on a verse (or its marker) opens the ayah menu; the
+  /// playing verse is highlighted.
   TextSpan _mushafSpan(
-      List<Verse> pageVerses, double fontSize, TextScaler scaler) {
+      List<Verse> pageVerses, MushafLayout layout, TextScaler scaler) {
+    final side = mushafMarkerSide(layout.fontSize, scaler);
     return TextSpan(
       style: TextStyle(
-        fontFamily: 'Amiri',
-        fontSize: fontSize,
-        height: mushafLineHeight,
-        color: AppColors.ink,
+        fontFamily: 'ScheherazadeNew',
+        fontSize: layout.fontSize,
+        height: layout.lineHeight,
+        color: MushafColors.ink,
       ),
       children: [
         for (final v in pageVerses) ...[
@@ -1064,29 +1110,13 @@ class _SurahScreenState extends State<SurahScreen> {
           WidgetSpan(
             alignment: PlaceholderAlignment.middle,
             child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
               onTap: () => _showAyahMenu(v),
               onLongPress: () => _showAyahMenu(v),
               child: Container(
                 key: Key('verseMarker_${v.n}'),
-                width: mushafMarkerSide(v.n, fontSize, scaler),
-                height: mushafMarkerSide(v.n, fontSize, scaler),
                 margin: const EdgeInsets.symmetric(horizontal: 2),
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(color: AppColors.gold, width: 1.5),
-                  color: AppColors.gold.withOpacity(0.15),
-                ),
-                child: Text(
-                  arabicIndic(v.n),
-                  textScaler: TextScaler.noScaling,
-                  style: TextStyle(
-                    fontFamily: 'Amiri',
-                    fontSize: mushafMarkerFontSize(fontSize, scaler),
-                    height: 1.0,
-                    color: AppColors.green,
-                  ),
-                ),
+                child: VerseMedallion(verse: v.n, size: side),
               ),
             ),
           ),
@@ -1127,9 +1157,9 @@ class _SurahScreenState extends State<SurahScreen> {
                           textAlign: TextAlign.right,
                           textDirection: TextDirection.rtl,
                           style: const TextStyle(
-                            fontFamily: 'Amiri',
+                            fontFamily: 'ScheherazadeNew',
                             fontSize: 21,
-                            height: 1.9,
+                            height: 2.0,
                             color: AppColors.ink,
                           ),
                         ),
@@ -1261,39 +1291,39 @@ class _SurahScreenState extends State<SurahScreen> {
   }
 }
 
-/// Line-height factor for mushaf page text (v1.2.1 auto-fit).
-const double mushafLineHeight = 1.92;
+/// Fitted mushaf page layout (v1.2.2): font size and line-height
+/// factor chosen together so the justified text block fills the
+/// page height at printed-mushaf density, like the reference picture.
+typedef MushafLayout = ({
+  double fontSize,
+  double lineHeight,
+  int lines,
+  double blockHeight,
+});
 
-/// Verse-end marker number size for a page [fontSize], including the
-/// user's text scaling so the measured placeholder matches the
-/// rendered marker exactly.
-double mushafMarkerFontSize(double fontSize, TextScaler scaler) =>
-    scaler.scale((fontSize * 0.55).clamp(11.0, 16.0));
+/// Square side of a floral medallion verse marker for a page
+/// [fontSize], including the user's text scaling so the measured
+/// placeholder matches the rendered marker exactly.
+double mushafMarkerSide(double fontSize, TextScaler scaler) =>
+    (scaler.scale(fontSize) * 0.96).clamp(16.0, 32.0);
 
-/// Square side of a verse-end marker, measured from its number text.
-double mushafMarkerSide(int verse, double fontSize, TextScaler scaler) {
-  final mf = mushafMarkerFontSize(fontSize, scaler);
-  final tp = TextPainter(
-    text: TextSpan(
-      text: arabicIndic(verse),
-      style: TextStyle(fontFamily: 'Amiri', fontSize: mf, height: 1.0),
-    ),
-    textDirection: TextDirection.rtl,
-  )..layout();
-  final w = tp.width + 10; // padding + border + slack
-  final h = mf + 10;
-  return w > h ? w : h;
-}
-
-/// Measured height of a page's text at [fontSize] in [width], using
-/// placeholders sized exactly like the rendered verse-end markers.
-double _mushafTextHeight(
-    List<Verse> verses, double fontSize, double width, TextScaler scaler) {
+/// Measured page text at [fontSize]/[lineHeight] in [width], using
+/// placeholders sized exactly like the rendered medallion markers.
+/// Returns line count, block height, last-line width and the shortest
+/// non-last line width (for the fill/justification checks).
+({int lines, double height, double lastLineWidth, double shortestLineWidth})
+    mushafMeasurePage(
+  List<Verse> verses,
+  double fontSize,
+  double lineHeight,
+  double width,
+  TextScaler scaler,
+) {
+  final side = mushafMarkerSide(fontSize, scaler);
   final dims = <PlaceholderDimensions>[];
   final children = <InlineSpan>[];
   for (final v in verses) {
     children.add(TextSpan(text: '${v.ar.trim()} '));
-    final side = mushafMarkerSide(v.n, fontSize, scaler);
     dims.add(PlaceholderDimensions(
       size: Size(side + 4, side), // + horizontal margins
       alignment: PlaceholderAlignment.middle,
@@ -1309,10 +1339,10 @@ double _mushafTextHeight(
   final tp = TextPainter(
     text: TextSpan(
       style: TextStyle(
-        fontFamily: 'Amiri',
+        fontFamily: 'ScheherazadeNew',
         fontSize: fontSize,
-        height: mushafLineHeight,
-        color: AppColors.ink,
+        height: lineHeight,
+        color: MushafColors.ink,
       ),
       children: children,
     ),
@@ -1322,29 +1352,117 @@ double _mushafTextHeight(
   );
   tp.setPlaceholderDimensions(dims);
   tp.layout(maxWidth: width);
-  return tp.height;
+  final metrics = tp.computeLineMetrics();
+  var shortest = width;
+  for (var i = 0; i + 1 < metrics.length; i++) {
+    if (metrics[i].width < shortest) shortest = metrics[i].width;
+  }
+  return (
+    lines: metrics.length,
+    height: tp.height,
+    lastLineWidth: metrics.isEmpty ? 0 : metrics.last.width,
+    shortestLineWidth: metrics.length < 2 ? width : shortest,
+  );
 }
 
-/// Largest font size (12-30) at which the page's text fits [width] x
-/// [height] with no scrolling. Binary search on measured text height;
-/// short pages cap at 30 so they don't look lost, dense pages shrink
-/// just enough to fit the screen exactly.
-double mushafFitFontSize(
-    List<Verse> verses, double width, double height, TextScaler scaler) {
-  const minSize = 12.0;
-  const maxSize = 30.0;
-  if (_mushafTextHeight(verses, maxSize, width, scaler) <= height) {
-    return maxSize;
+/// Chooses font size + line-height factor so a dense page's justified
+/// text fills [height] at printed-mushaf density (line-height factor
+/// around 2.0, as in the reference picture), with the largest readable
+/// font. The opening page (293, Bismillah + 4 verses) caps the font
+/// and centres, like a mushaf opening page.
+MushafLayout mushafFitLayout(
+  List<Verse> verses,
+  double width,
+  double height,
+  TextScaler scaler, {
+  required bool openingPage,
+}) {
+  const baseFactor = 2.05;
+  if (openingPage) {
+    var lo = 12.0;
+    var hi = 30.0;
+    if (mushafMeasurePage(verses, hi, baseFactor, width, scaler).height <=
+        height) {
+      final m = mushafMeasurePage(verses, hi, baseFactor, width, scaler);
+      return (
+        fontSize: hi,
+        lineHeight: baseFactor,
+        lines: m.lines,
+        blockHeight: m.height,
+      );
+    }
+    for (var i = 0; i < 14; i++) {
+      final mid = (lo + hi) / 2;
+      if (mushafMeasurePage(verses, mid, baseFactor, width, scaler).height <=
+          height) {
+        lo = mid;
+      } else {
+        hi = mid;
+      }
+    }
+    final m = mushafMeasurePage(verses, lo, baseFactor, width, scaler);
+    return (
+      fontSize: lo,
+      lineHeight: baseFactor,
+      lines: m.lines,
+      blockHeight: m.height,
+    );
   }
-  var lo = minSize;
-  var hi = maxSize;
+
+  // Factor that would make the block exactly fill the height at a
+  // given font size (height scales almost linearly with the factor).
+  double factorToFill(double fontSize) {
+    final m = mushafMeasurePage(verses, fontSize, baseFactor, width, scaler);
+    return baseFactor * height / m.height;
+  }
+
+  // Binary-search the font size whose fill factor is the reference
+  // density, then check neighbours: prefer the largest font whose
+  // fill factor stays in the printed-mushaf range, with a bonus when
+  // the last line is reasonably full (no lone short last line).
+  var lo = 10.5;
+  var hi = 30.0;
   for (var i = 0; i < 14; i++) {
     final mid = (lo + hi) / 2;
-    if (_mushafTextHeight(verses, mid, width, scaler) <= height) {
-      lo = mid;
+    if (factorToFill(mid) > 2.08) {
+      lo = mid; // block too short: font can grow
     } else {
       hi = mid;
     }
   }
-  return lo;
+  final centre = (lo + hi) / 2;
+  double? bestSize;
+  var bestScore = -1.0;
+  for (var s = centre - 1.2; s <= centre + 1.2; s += 0.2) {
+    if (s < 10.5 || s > 30) continue;
+    final m = mushafMeasurePage(verses, s, baseFactor, width, scaler);
+    final f = baseFactor * height / m.height;
+    if (f < 1.90 || f > 2.32) continue;
+    final score = s + (m.lastLineWidth > width * 0.55 ? 1.5 : 0);
+    if (score > bestScore) {
+      bestScore = score;
+      bestSize = s;
+    }
+  }
+  final fontSize = bestSize ?? centre;
+
+  // Exact line-height factor so the measured block fills the height.
+  var fLo = 1.80;
+  var fHi = 2.45;
+  for (var i = 0; i < 14; i++) {
+    final mid = (fLo + fHi) / 2;
+    if (mushafMeasurePage(verses, fontSize, mid, width, scaler).height <=
+        height * 0.999) {
+      fLo = mid;
+    } else {
+      fHi = mid;
+    }
+  }
+  final m = mushafMeasurePage(verses, fontSize, fLo, width, scaler);
+  return (
+    fontSize: fontSize,
+    lineHeight: fLo,
+    lines: m.lines,
+    blockHeight: m.height,
+  );
 }

@@ -218,7 +218,9 @@ class _SectionScreenState extends State<SectionScreen> {
                             textAlign: TextAlign.right,
                             textDirection: TextDirection.rtl,
                             style: const TextStyle(
-                                fontFamily: 'Amiri', fontSize: 19, height: 1.9),
+                                fontFamily: 'ScheherazadeNew',
+                                fontSize: 19,
+                                height: 2.0),
                           ),
                           const SizedBox(height: 8),
                           _sectionBody(v, isAr, s),
@@ -261,8 +263,8 @@ class _SectionScreenState extends State<SectionScreen> {
                       TextSpan(
                         text: '${m.word}: ',
                         style: const TextStyle(
-                          fontFamily: 'Amiri',
-                          fontWeight: FontWeight.bold,
+                          fontFamily: 'ScheherazadeNew',
+                          fontWeight: FontWeight.w600,
                           fontSize: 17,
                           color: AppColors.green,
                         ),
@@ -321,8 +323,8 @@ class _SectionScreenState extends State<SectionScreen> {
                       TextSpan(
                         text: '${e.word}: ',
                         style: const TextStyle(
-                          fontFamily: 'Amiri',
-                          fontWeight: FontWeight.bold,
+                          fontFamily: 'ScheherazadeNew',
+                          fontWeight: FontWeight.w600,
                           fontSize: 17,
                           color: AppColors.green,
                         ),

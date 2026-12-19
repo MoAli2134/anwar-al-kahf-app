@@ -57,7 +57,9 @@ class AsbabScreen extends StatelessWidget {
                       textAlign: TextAlign.right,
                       textDirection: TextDirection.rtl,
                       style: const TextStyle(
-                          fontFamily: 'Amiri', fontSize: 20, height: 1.9),
+                          fontFamily: 'ScheherazadeNew',
+                          fontSize: 20,
+                          height: 2.0),
                     ),
                   ],
                 ),
