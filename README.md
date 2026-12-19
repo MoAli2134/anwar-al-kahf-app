@@ -1,17 +1,17 @@
 # أنوار الكهف — Anwar Al-Kahf
 
-A native Flutter Android app (v1.2.1) for studying **Surah Al-Kahf (110 verses)**:
+A native Flutter Android app (v1.2.2) for studying **Surah Al-Kahf (110 verses)**:
 Mushaf-style text, verse-by-verse audio from four reciters, word meanings,
 three tiers of tafsir, reasons of revelation, commands & prohibitions, and
 i'rab — whole app bilingual **Arabic / English** (Arabic default, EN toggle
 switches every screen instantly).
 
-## What is inside (v1.2.1)
+## What is inside (v1.2.2)
 
 | Section (final order) | Content |
 |---|---|
 | 1. Intro | Short intro (AR + EN) |
-| 2. The Surah + audio | Full-page Mushaf (pages 293–304 each fitting the screen exactly like a printed mushaf page — auto-fitted text, no scrolling; swipe to turn; controls hidden until tapped), continuous Uthmani text with ornate verse markers; list view also available |
+| 2. The Surah + audio | Full-page Mushaf (pages 293–304 each fitting the screen exactly like the printed-mushaf reference picture — justified Scheherazade New text filling the page height, no scrolling; swipe to turn; controls hidden until tapped), floral medallion verse markers, ornamented header cartouche and footer frame; list view also available |
 | 3. Asbab al-Nuzul | ONE page for the whole surah: the well-known narration of its revelation as reported in tafsir books |
 | 4. Word meanings | 105 word entries across 74 verses (circle's extraction), each with its source label; verses with none are skipped |
 | 5. Tafsir | Three tiers, two tafsirs each (see below); Arabic verbatim, plus the concise English rendering of al-Muyassar |
@@ -148,6 +148,32 @@ opens this surah-level story.
 + Four themes in Settings, instant and persisted, working with AR/EN.
 + Fixed release signing (see below): from v1.1.0 onward, updates install in
   place automatically.
+
+## What changed in v1.2.2 (19 Dec 2026)
+
+Mushaf page visual fix, matched element by element to Mohamed's
+printed-mushaf reference picture (page 303):
+
+1. Quran text now set in Scheherazade New (SIL, OFL 1.1; Regular +
+   SemiBold in assets/fonts) — much closer to the Madina mushaf look
+   than Amiri. Glyph coverage verified against every codepoint in the
+   verse text (dagger alif, pause marks, small high waw/ya, open
+   tanwin — all present). Verse text in the list view, section cards
+   and asbab quote uses it too.
+2. Justified text filling the page: font size and line-height factor
+   are fitted together so dense pages fill the text-area height at
+   printed-mushaf density (factor ~2.0), every line flush to both
+   margins; no empty gap before the footer. Opening page 293 caps
+   the font and centres.
+3. Floral medallion verse-end markers (layered gold petals around
+   the Arabic-Indic number, CustomPaint), header cartouche with
+   floral ornament ends (juz/hizb right, surah name left, as in the
+   picture), and the page number centred in an ornate footer frame
+   with book icon and ornament ends. Warm cream page, warm ink.
+4. Behaviour unchanged: page fits exactly with no scrolling,
+   controls hidden until empty-area tap or floating icon (now small
+   cream/gold), verse tap/long-press menu, swipe page turns,
+   playback highlighting, floating add button with verse picker.
 
 ## What changed in v1.2.1 (18 Dec 2026)
 
@@ -322,7 +348,9 @@ Public repo: **MoAli2134/anwar-al-kahf-app**.
   floating add button in all four sections (add a command for a verse
   with no card and the card appears scrolled into view, verse picker
   grid reaches vv 1 and 110, 320px AR + EN).
-- `test/mushaf_fit_test.dart` — 6 tests with the real Amiri/Tajawal fonts
-  loaded: pages 293/303/304 fit 320x568, 360x640 and 390x844 in AR and
-  EN with no scrolling, every verse marker on screen, controls hidden,
-  and readable auto-fit font sizes.
+- `test/mushaf_fit_test.dart` — 6 tests with the real Scheherazade
+  New/Amiri/Tajawal fonts loaded: pages 293/303/304 fit 320x568,
+  360x640 and 390x844 in AR and EN with no scrolling, every verse
+  marker on screen, controls hidden, dense pages filling the text
+  height at printed-mushaf density, and every non-last line justified
+  flush to both margins.
