@@ -724,9 +724,9 @@ void main() {
       expect(find.byKey(const Key('playFullSurahButton')), findsOneWidget);
       expect(find.byKey(const Key('reciterPickerButton')), findsOneWidget);
       expect(find.byKey(const Key('mushafAddButton')), findsOneWidget);
-      // Tap an empty area again (below the centred short page, above
-      // the page-nav bar) to hide them.
-      await tester.tapAt(const Offset(195, 724));
+      // Tap an empty area again (side margin, clear of verse text and
+      // of the control bars) to hide them.
+      await tester.tapAt(const Offset(8, 422));
       await _settle(tester);
       expect(find.byKey(const Key('playFullSurahButton')), findsNothing);
       expect(find.byKey(const Key('mushafControlsFab')), findsOneWidget);

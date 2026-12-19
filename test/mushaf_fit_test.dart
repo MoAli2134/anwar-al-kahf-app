@@ -9,15 +9,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// v1.2.1 mushaf page-fit tests. Kept in their own file because they
-/// load the real Amiri/Tajawal fonts: without them the test font's
-/// square glyphs make every page look far denser than on a phone, so
-/// auto-fit sizes would be meaningless.
+/// Mushaf page-fit tests (v1.2.1, extended v1.2.2). Kept in their own
+/// file because they load the real fonts: without them the test
+/// font's square glyphs make every page look far denser than on a
+/// phone, so auto-fit sizes would be meaningless.
 late List<Verse> _verses;
 
 Future<void> _loadFonts() async {
   const families = {
     'Amiri': ['Amiri-Regular', 'Amiri-Bold'],
+    'ScheherazadeNew': ['ScheherazadeNew-Regular', 'ScheherazadeNew-SemiBold'],
     'Tajawal': ['Tajawal-Regular', 'Tajawal-Medium', 'Tajawal-Bold'],
   };
   for (final entry in families.entries) {
@@ -75,12 +76,12 @@ void main() {
     _verses = await loadVerses();
   });
 
-  group('v1.2.1 — mushaf page fits screen, no scrolling', () {
-    // (viewport, minimum dense-page font size with real Amiri metrics)
+  group('v1.2.2 — mushaf page fits screen, fills height, justified', () {
+    // (viewport, minimum dense-page font size, Scheherazade metrics)
     const sizes = <(Size, double)>[
-      (Size(320, 568), 13.5),
-      (Size(360, 640), 16.0),
-      (Size(390, 844), 20.0),
+      (Size(320, 568), 12.5),
+      (Size(360, 640), 14.0),
+      (Size(390, 844), 17.0),
     ];
     // Short page, reference-picture page, longest page.
     const pages = <(int, int)>[(293, 1), (303, 84), (304, 98)];
@@ -124,12 +125,31 @@ void main() {
               expect(rect.bottom, lessThanOrEqualTo(size.height + 1),
                   reason: 'marker ${v.n} bottom at $size page $page');
             }
-            // Auto-fit size stays readable (real Amiri metrics).
-            final textH = size.height - 120 - (page == 293 ? 46 : 0);
-            final fontSize = mushafFitFontSize(
-                pageVerses, size.width - 28, textH, TextScaler.noScaling);
-            expect(fontSize, greaterThanOrEqualTo(page == 293 ? 28 : minFont),
+            // v1.2.2 layout: justified text filling the page height
+            // at printed-mushaf density (real Scheherazade metrics).
+            final textW = size.width - 32;
+            final textH = size.height - 124 - (page == 293 ? 50 : 0);
+            final layout = mushafFitLayout(
+                pageVerses, textW, textH, TextScaler.noScaling,
+                openingPage: page == 293);
+            expect(layout.fontSize,
+                greaterThanOrEqualTo(page == 293 ? 26 : minFont),
                 reason: 'font size page $page at $size');
+            expect(layout.blockHeight, lessThanOrEqualTo(textH + 1),
+                reason: 'block fits page $page at $size');
+            if (page != 293) {
+              // Dense pages fill the text area, no empty gap.
+              expect(layout.blockHeight, greaterThanOrEqualTo(textH * 0.97),
+                  reason: 'block fills page $page at $size');
+              expect(layout.lineHeight, inInclusiveRange(1.85, 2.35),
+                  reason: 'line density page $page at $size');
+            }
+            // Every line except the last is justified flush to both
+            // margins, like the printed mushaf.
+            final measured = mushafMeasurePage(pageVerses, layout.fontSize,
+                layout.lineHeight, textW, TextScaler.noScaling);
+            expect(measured.shortestLineWidth, greaterThanOrEqualTo(textW - 1),
+                reason: 'justified lines page $page at $size');
             expect(tester.takeException(), isNull);
           }
         });
